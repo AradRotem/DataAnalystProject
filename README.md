@@ -267,12 +267,18 @@ cd DataAnalystProject
 
 Cloning into `C:\` creates `C:\DataAnalystProject\`. That is the project's **default data location**, so the report refreshes without any configuration.
 
+> **"Filename too long" error?** Power BI generates some long file names inside `powerbi/…SemanticModel/`. Windows limits paths to 260 characters by default, so keep the project in a **short folder** (the parent path should be under ~140 characters, e.g. `C:\` or `C:\Projects\`), or enable long paths in Git once:
+> ```bash
+> git config --global core.longpaths true
+> ```
+
 **Option B – without Git (Download ZIP)**
 
 1. Open <https://github.com/AradRotem/DataAnalystProject>.
 2. Click the green **Code** button, then **Download ZIP**.
 3. Right-click the downloaded ZIP, choose **Extract All…**, and extract it to `C:\`.
 4. GitHub names the extracted folder `DataAnalystProject-main`. Rename it to **`DataAnalystProject`** so the path is `C:\DataAnalystProject\`. Otherwise, follow [How to Configure the Data Source](#how-to-configure-the-data-source).
+   Extracting to a short location such as `C:\` also avoids Windows' path-length limit (see the note above).
 
 ### Step 2 – Open the report
 
