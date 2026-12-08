@@ -1,0 +1,28 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: he-IL
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["DataFolder","inventory","calendar","data_dictionary","products","sales","stores"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table inventory
+ref table calendar
+ref table data_dictionary
+ref table products
+ref table sales
+ref table DateTableTemplate_a9670c91-1610-4dce-a9e0-2ce248b0a3c8
+ref table stores
+ref table LocalDateTable_b4816a4f-3ca5-42d6-bb21-34ad19bb062f
+ref table LocalDateTable_62b04ed9-154f-42e5-a12a-095c79d2f6df
+ref table MeasuresData
+
+ref cultureInfo en-US
+

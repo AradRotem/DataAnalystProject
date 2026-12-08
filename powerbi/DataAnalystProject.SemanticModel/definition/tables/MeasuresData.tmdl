@@ -1,0 +1,199 @@
+table MeasuresData
+	lineageTag: d320b18f-167a-4f91-add7-926498338765
+
+	measure 'Total COGS' =
+			
+			SUMX(
+			    Sales,
+			    Sales[Units] *
+			    RELATED(Products[Product_Cost])
+			)
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 9a382b85-7ef2-4f05-8990-23cc5b4efe2a
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Gross Profit' =
+			
+			[Total Revenue] - [Total COGS]
+		lineageTag: 4a714bc7-54ae-4a70-884d-668740231241
+
+	measure 'Total Revenue' =
+			
+			SUMX(
+			    Sales,
+			    Sales[Units] *
+			    RELATED(Products[Product_Price])
+			)
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: c28e3e60-bc73-43d4-963f-d38c60dc4dc6
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Gross Profit Margin' =
+			
+			DIVIDE(
+			    [Gross Profit],
+			    [Total Revenue]
+			)
+		lineageTag: 8c01f0df-54b8-4ac8-a8b5-930d92d58da6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revenue Previous Year' =
+			
+			CALCULATE(
+			    [Total Revenue],
+			    SAMEPERIODLASTYEAR('Calendar'[Date])
+			)
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: b5c515ee-f78b-473a-934f-5eccb39114d7
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'YoY Revenue Growth' =
+			
+			VAR PreviousRevenue = [Revenue Previous Year]
+			RETURN
+			    IF(
+			        ISBLANK(PreviousRevenue)
+			            || PreviousRevenue = 0,
+			        BLANK(),
+			        DIVIDE(
+			            [Total Revenue] - PreviousRevenue,
+			            PreviousRevenue
+			        )
+			    )
+		lineageTag: 6138bce2-7c2a-49b2-9287-c0c7566d11eb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Active Stores' =
+			
+			DISTINCTCOUNT(Sales[Store_ID])
+		formatString: 0
+		lineageTag: 458d8590-6826-41e5-ba0e-40887241085b
+
+	measure 'Profit per Store' =
+			
+			DIVIDE(
+			    [Gross Profit],
+			    [Active Stores]
+			)
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 134ef63b-9130-481c-b700-5146d173cade
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Total Inventory Records' =
+			
+			COUNTROWS(Inventory)
+		formatString: 0
+		lineageTag: f3830715-6f1f-4f5b-b309-60e6b0d5055f
+
+	measure 'Out of Stock Records' =
+			
+			CALCULATE(
+			    COUNTROWS(Inventory),
+			    Inventory[Stock_On_Hand] = 0
+			)
+		formatString: 0
+		lineageTag: 97889dc9-6e51-4568-9f29-8c39fe715e42
+
+	measure 'Out of Stock Rate' =
+			
+			DIVIDE(
+			    [Out of Stock Records],
+			    [Total Inventory Records]
+			)
+		lineageTag: e074179b-31be-4252-a848-c0d217f0c697
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Units Sold' =
+			
+			SUM(Sales[Units])
+		formatString: 0
+		lineageTag: 7a66b6de-0466-4eb8-a3f8-b2ccad2fdd65
+
+	measure 'Gross Profit Previous Year' =
+			
+			CALCULATE(
+			    [Gross Profit],
+			    SAMEPERIODLASTYEAR('Calendar'[Date])
+			)
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: afcbdcd2-5508-4724-8c0c-411c6052c223
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'YoY Profit Growth' =
+			
+			DIVIDE(
+			    [Gross Profit] - [Gross Profit Previous Year],
+			    [Gross Profit Previous Year]
+			)
+		lineageTag: 582ac3cc-8fc3-45af-8cfb-d068c5d4dce1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Category Profit Contribution' =
+			
+			DIVIDE(
+			    [Gross Profit],
+			    CALCULATE(
+			        [Gross Profit],
+			        REMOVEFILTERS(Products[Product_Category])
+			    )
+			)
+		lineageTag: 95222ebf-0267-43d3-bf7a-d8f1f0192f41
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Stock Units' =
+			
+			SUM(Inventory[Stock_On_Hand])
+		formatString: 0
+		lineageTag: 73797a54-6c6f-47f8-b811-d88a5b27dfe1
+
+	measure 'Profit Margin Previous Year' =
+			
+			CALCULATE(
+			    [Gross Profit Margin],
+			    SAMEPERIODLASTYEAR('Calendar'[Date])
+			)
+		lineageTag: 890587bb-d874-41ef-bf54-086a0f25ca65
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Profit Margin Change PP' =
+			
+			IF(
+			    NOT ISBLANK([Profit Margin Previous Year]),
+			    100 * (
+			        [Gross Profit Margin]
+			        - [Profit Margin Previous Year]
+			    )
+			)
+		lineageTag: 0a78d822-0e1a-40f0-b67d-a21bef09eed4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Column
+		isHidden
+		formatString: 0
+		lineageTag: ddb383bd-fbb5-4cad-abf0-93c829e9bfd0
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition MeasuresData = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = bcb20b9c7c8a46e9a489007beba83053
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "DataAnalystProject"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d07978a0-6468-4d82-b8ca-5ae2bb9469ce"
+  }
+}

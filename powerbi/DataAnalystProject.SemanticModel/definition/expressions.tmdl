@@ -1,0 +1,7 @@
+expression DataFolder = "C:\DataAnalystProject\data\raw\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: e2b04c1b-0d87-4ef3-95c9-070ff139499c
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

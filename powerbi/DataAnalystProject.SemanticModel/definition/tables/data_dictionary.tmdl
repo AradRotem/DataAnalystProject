@@ -1,0 +1,40 @@
+table data_dictionary
+	lineageTag: 45815475-e0e8-4db3-84fd-76171b1a372d
+
+	column Column1
+		dataType: string
+		lineageTag: 63e46574-d59f-48d7-ad08-a3399b7dc036
+		summarizeBy: none
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column2
+		dataType: string
+		lineageTag: 4697848a-c30c-4d41-a020-e59e6761afc2
+		summarizeBy: none
+		sourceColumn: Column2
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column3
+		dataType: string
+		lineageTag: 2b469782-cef2-46ff-b029-5af2e650b7af
+		summarizeBy: none
+		sourceColumn: Column3
+
+		annotation SummarizationSetBy = Automatic
+
+	partition data_dictionary = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "data_dictionary.csv"),[Delimiter=",", Columns=3, Encoding=1255, QuoteStyle=QuoteStyle.None]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}, {"Column2", type text}, {"Column3", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

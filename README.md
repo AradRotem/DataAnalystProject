@@ -1,0 +1,369 @@
+# Mexico Toy Sales – Power BI Sales & Profitability Dashboard
+
+![Power BI](https://img.shields.io/badge/Power%20BI-Desktop-F2C811?logo=powerbi&logoColor=black)
+![Power Query](https://img.shields.io/badge/Power%20Query-M-217346)
+![DAX](https://img.shields.io/badge/DAX-18%20measures-0078D4)
+![Format](https://img.shields.io/badge/Format-PBIP%20%2B%20PBIX-6E6E6E)
+
+A one-page Power BI dashboard on **829,262 sales transactions** from **50 toy stores** across **29 Mexican cities** (Jan 2022 – Sep 2023).
+It tracks revenue, gross profit, margin, store performance and inventory availability.
+
+Built as the final project of the **Data Analyst Program at the Hebrew University of Jerusalem**.
+
+---
+
+## Table of Contents
+1. [Project Overview](#project-overview)
+2. [Business Objectives](#business-objectives)
+3. [Business Questions](#business-questions)
+4. [Dataset](#dataset)
+5. [Tools & Technologies](#tools--technologies)
+6. [Data Cleaning & Preparation](#data-cleaning--preparation)
+7. [Exploratory Data Analysis](#exploratory-data-analysis)
+8. [Data Modeling](#data-modeling)
+9. [DAX Measures & KPIs](#dax-measures--kpis)
+10. [Dashboard Features](#dashboard-features)
+11. [Dashboard Screenshots](#dashboard-screenshots)
+12. [Key Findings](#key-findings)
+13. [Business Recommendations](#business-recommendations)
+14. [Repository Structure](#repository-structure)
+15. [Getting Started](#getting-started)
+16. [How to Configure the Data Source](#how-to-configure-the-data-source)
+17. [How to Refresh the Data](#how-to-refresh-the-data)
+18. [How to Modify the Project](#how-to-modify-the-project)
+19. [Limitations](#limitations)
+20. [Future Improvements](#future-improvements)
+21. [Author](#author)
+
+---
+
+## Project Overview
+
+**Maven Toys** is a (fictional) chain of toy stores in Mexico. The project takes the analyst's role: define the company's KPIs and success metrics, model the data, and build a dashboard to monitor them.
+
+The work covers the full analytics workflow:
+data loading and cleaning in **Power Query** → **star-schema** modeling → **DAX** KPIs including time intelligence → an interactive **Power BI** report → documented insights.
+
+## Business Objectives
+
+- Monitor **revenue and gross profit** over time.
+- Understand **profitability by product category** and product.
+- Compare **store performance** across location types (Airport, Commercial, Downtown, Residential).
+- Track **inventory availability** (stock on hand, out-of-stock rate).
+
+## Business Questions
+
+1. How do revenue and gross profit develop month by month, and is the business growing year over year?
+2. Which product categories generate the most revenue, and which are the most profitable (margin)?
+3. Which store location types generate the highest profit per store?
+4. Which stores hold the most stock relative to what they sell and earn?
+5. Where are stock-outs concentrated?
+
+## Dataset
+
+| File | Description | Rows |
+|---|---|---:|
+| `sales.csv` | Transactions: sale ID, date, store, product, units | 829,262 |
+| `products.csv` | 35 products in 5 categories, with unit cost and retail price (USD) | 35 |
+| `stores.csv` | 50 stores: name, city, location type, open date | 50 |
+| `inventory.csv` | Current stock on hand per store × product | 1,593 |
+| `calendar.csv` | Daily date table, 2022-01-01 → 2023-09-30 | 638 |
+| `data_dictionary.csv` | Field descriptions supplied with the dataset | 19 |
+
+**Source:** [Mexico Toy Sales – Maven Analytics Data Playground](https://mavenanalytics.io/data-playground/mexico-toy-sales), a sales and inventory dataset for a **fictitious** toy-store chain.
+**License (per the publisher's dataset page): Public Domain.** The CSV files are included unchanged in [`data/raw/`](data/raw/), so no separate download is needed.
+The dataset contains no personal or customer information.
+
+Full field-level documentation: [documentation/data_dictionary.md](documentation/data_dictionary.md)
+
+## Tools & Technologies
+
+| Tool | Used for |
+|---|---|
+| Power BI Desktop | Data model, report and visuals |
+| Power Query (M) | Data import, cleaning, type conversion, parameterised file paths |
+| DAX | 18 measures (revenue, COGS, profit, margin, YoY time intelligence, inventory KPIs), calculated date columns |
+| PBIP / TMDL / PBIR | Text-based project format for Git version control |
+| Git & GitHub | Version control and portfolio publishing |
+
+**Skills demonstrated:** data cleaning, dimensional (star-schema) modeling, DAX iterators (`SUMX` + `RELATED`), `CALCULATE` with filter modifiers (`REMOVEFILTERS`), time intelligence (`SAMEPERIODLASTYEAR`), safe division, KPI design, data visualisation, and business storytelling.
+
+## Data Cleaning & Preparation
+
+All preparation is done in Power Query:
+
+- Promoted headers and set explicit data types (integers, dates, fixed-decimal currency).
+- **Products:** stripped the `$` symbol from cost and price text (`"$9.99 "`), then converted to a currency type.
+- **Calendar:** parsed `M/d/yyyy` text dates with the **en-US** locale (independent of regional settings), removed duplicates, and removed the error row created by the un-promoted header.
+- **Portability:** every source query reads from one `DataFolder` parameter instead of a hard-coded path.
+- Validation on the raw data: no blank rows, duplicate sale IDs, orphan keys, non-positive units or dates outside the calendar.
+
+Details and full M code: [documentation/data_cleaning.md](documentation/data_cleaning.md)
+
+## Exploratory Data Analysis
+
+Profiling of the raw data:
+
+- **Period:** 2022-01-01 → 2023-09-30 (21 months; 2023 is partial).
+- **Volume:** 829,262 transactions and 1,090,565 units. 83.1% of transactions are single-unit.
+- **Catalogue:** 35 products in 5 categories, unit prices 2.99–39.99 and unit costs 1.99–34.99 (USD).
+- **Stores:** 50 stores in 29 cities. 29 Downtown, 12 Commercial, 6 Residential, 3 Airport. Opened between 1992 and 2016.
+- **Inventory snapshot:** 29,742 units on hand; 77 of 1,593 store × product combinations (4.83%) out of stock.
+
+## Data Modeling
+
+A **star schema**: two fact tables (`sales`, `inventory`) share the `products` and `stores` dimensions, and `sales` is linked to a dedicated `calendar` table.
+All relationships are **many-to-one** with **single-direction** filtering. Measures are kept in a separate `MeasuresData` table.
+
+```
+              calendar
+                 │ 1
+                 │
+                 ▼ *
+ products 1 ──► sales ◄── 1 stores
+     │ 1                     │ 1
+     └──────► inventory ◄────┘
+             *          *
+```
+
+Details: [documentation/data_model.md](documentation/data_model.md)
+
+## DAX Measures & KPIs
+
+| KPI | Measure | Logic |
+|---|---|---|
+| Revenue | `Total Revenue` | `SUMX(Sales, Sales[Units] * RELATED(Products[Product_Price]))` |
+| Cost | `Total COGS` | `SUMX(Sales, Sales[Units] * RELATED(Products[Product_Cost]))` |
+| Profit | `Gross Profit` | `[Total Revenue] - [Total COGS]` |
+| Margin | `Gross Profit Margin` | `DIVIDE([Gross Profit], [Total Revenue])` |
+| Volume | `Units Sold` | `SUM(Sales[Units])` |
+| Store efficiency | `Profit per Store` | `DIVIDE([Gross Profit], DISTINCTCOUNT(Sales[Store_ID]))` |
+| Growth | `YoY Revenue Growth`, `YoY Profit Growth`, `Profit Margin Change PP` | `SAMEPERIODLASTYEAR` comparisons |
+| Mix | `Category Profit Contribution` | Profit ÷ profit with `REMOVEFILTERS(Products[Product_Category])` |
+| Inventory | `Stock Units`, `Out of Stock Rate` | Stock on hand; share of records with zero stock |
+
+All 18 measures, with formulas and explanations: [documentation/dax_measures.md](documentation/dax_measures.md)
+
+## Dashboard Features
+
+One report page (1920 × 1080) with six visuals:
+
+| # | Visual | Type | Fields |
+|---|---|---|---|
+| 1 | Gross profit trend | Line chart | `Gross Profit` by `calendar[Year Month]` |
+| 2 | Revenue seasonality, year vs year | Line chart | `Total Revenue` by `Month Name`, one line per `Year` |
+| 3 | Margin by category | Clustered bar chart | `Gross Profit Margin` by `Product_Category` (sorted descending) |
+| 4 | Revenue vs profit by category | Clustered column chart | `Total Revenue` and `Gross Profit` by `Product_Category` |
+| 5 | Store stock vs sales | Matrix (drill-down) | `Stock Units`, `Units Sold`, `Gross Profit` by `Store_Name` → `Product_Name` |
+| 6 | Profit per store by location | Pie chart | `Profit per Store` by `Store_Location` |
+
+Interactivity: cross-filtering between visuals (click a category, store or location to filter the page) and drill-down from store to product in the matrix.
+The page has no slicers.
+
+## Dashboard Screenshots
+
+> 📸 **Screenshots pending.** No screenshots were included with the original project, and they cannot be generated without Power BI Desktop.
+> When they are captured, save them in `screenshots/` and uncomment the block below.
+
+<!--
+### Main dashboard
+![Main dashboard](screenshots/dashboard.png)
+
+### Data model
+![Data model](screenshots/data_model.png)
+
+### Power Query transformations
+![Power Query](screenshots/power_query.png)
+-->
+
+## Key Findings
+
+Calculated from the raw data with the same logic as the DAX measures. Values are in USD. Jan–Sep comparisons are used because 2023 is a partial year.
+
+| KPI (full period) | Value |
+|---|---:|
+| Total Revenue | 14,444,572 |
+| Gross Profit | 4,014,029 |
+| Gross Profit Margin | 27.79% |
+| Units Sold | 1,090,565 |
+| Profit per Store | 80,281 |
+| Out-of-Stock Rate | 4.83% |
+
+1. **Growth with shrinking margin.** Comparing Jan–Sep 2023 with Jan–Sep 2022, revenue grew **+30.9%** but gross profit grew only **+16.0%**. Margin fell from **29.55% to 26.20%** (−3.35 pp).
+2. **Product-mix shift.** Art & Crafts revenue more than tripled (+252%). Electronics, the highest-margin category (44.6% overall), **fell 27.8%** in revenue and 39.1% in profit.
+3. **Toys vs Electronics.** Toys earns 35.3% of revenue at the lowest margin (21.2%). Electronics earns 24.9% of profit from 15.6% of revenue.
+4. **Profit concentration.** One product, *Colorbuds*, earns **≈21% of total gross profit**. *Lego Bricks* earns 16.5% of revenue at a 12.5% margin.
+5. **Airport stores** earn **126k profit per store**, compared with ~77k for every other location type. This is based on only 3 stores.
+6. **Seasonality.** December 2022 was the most profitable month, with revenue 33% above November.
+7. **Stock-outs** are highest in **Toys (7.4%)** and **Residential stores (7.6%)**.
+
+Full analysis with supporting tables: [documentation/key_insights.md](documentation/key_insights.md)
+
+## Business Recommendations
+
+1. Investigate and recover the **Electronics** decline, the biggest lever on overall margin.
+2. Review **Art & Crafts** pricing and cost as it scales.
+3. Reduce dependence on a single product (**Colorbuds**) and grow other high-margin lines.
+4. Revisit **Lego Bricks** pricing or supplier cost.
+5. Prioritise replenishment for **Toys** and **Residential** stores.
+6. Evaluate the **Airport** format for expansion, after validating it on a larger sample.
+7. Plan stock and staffing around the **Q4 / December** peak.
+
+## Repository Structure
+
+```
+DataAnalystProject/
+│
+├── data/
+│   └── raw/                               # Original CSV files (unchanged, Public Domain)
+│       ├── calendar.csv
+│       ├── data_dictionary.csv
+│       ├── inventory.csv
+│       ├── products.csv
+│       ├── sales.csv
+│       └── stores.csv
+│
+├── powerbi/
+│   ├── DataAnalystProject.pbix            # Original report (binary snapshot, data included)
+│   ├── DataAnalystProject.pbip            # Power BI Project entry point (open this to edit/refresh)
+│   ├── DataAnalystProject.Report/         # Report definition (PBIR, JSON)
+│   └── DataAnalystProject.SemanticModel/  # Semantic model: tables, M queries, DAX (TMDL)
+│
+├── documentation/
+│   ├── data_dictionary.md
+│   ├── data_cleaning.md
+│   ├── data_model.md
+│   ├── dax_measures.md
+│   └── key_insights.md
+│
+├── README.md
+└── .gitignore
+```
+
+There is no `data/processed/` folder: all transformations run inside Power Query, so the cleaned data exists only in the model.
+
+## Getting Started
+
+### What you need
+
+| Requirement | Details |
+|---|---|
+| Operating system | **Windows** 10 or 11 (Power BI Desktop is Windows-only) |
+| Power BI Desktop | Free. Install from the [Microsoft Store](https://aka.ms/pbidesktopstore) or the [Microsoft Download Center](https://www.microsoft.com/download/details.aspx?id=58494). Use a recent version, since the project was saved with a late-2026 release. |
+| Git | *Optional.* Only needed to clone. You can download a ZIP instead. |
+| Accounts / credentials | **None.** No database, API, gateway, password or Power BI account is needed. |
+
+**Connection mode:** the model uses **Import** mode. Data is loaded from local CSV files into the model; there is no DirectQuery or live connection.
+
+### Step 1 – Download the project
+
+**Option A – with Git**
+
+```bash
+cd C:\
+git clone https://github.com/AradRotem/DataAnalystProject.git
+cd DataAnalystProject
+```
+
+Cloning into `C:\` creates `C:\DataAnalystProject\`. That is the project's **default data location**, so the report refreshes without any configuration.
+
+**Option B – without Git (Download ZIP)**
+
+1. Open <https://github.com/AradRotem/DataAnalystProject>.
+2. Click the green **Code** button, then **Download ZIP**.
+3. Right-click the downloaded ZIP, choose **Extract All…**, and extract it to `C:\`.
+4. GitHub names the extracted folder `DataAnalystProject-main`. Rename it to **`DataAnalystProject`** so the path is `C:\DataAnalystProject\`. Otherwise, follow [How to Configure the Data Source](#how-to-configure-the-data-source).
+
+### Step 2 – Open the report
+
+There are two ways to open the project:
+
+| File | Best for | Notes |
+|---|---|---|
+| `powerbi\DataAnalystProject.pbix` | **Just exploring** the dashboard | Data is already inside the file. Double-click to open, no setup. Do not refresh it (see below). |
+| `powerbi\DataAnalystProject.pbip` | **Refreshing, editing, version control** | Opens the text-based project (report + semantic model folders). Reads the CSVs through the `DataFolder` parameter. |
+
+If you open the `.pbip` and the visuals are empty or show errors, refresh the data ([Step 3](#how-to-refresh-the-data)). The cached data model is deliberately not stored in Git.
+
+### Step 3 – Explore the dashboard
+
+- Click a **category bar**, **store row** or **pie slice** to cross-filter all other visuals. Click it again to clear the filter.
+- In the store matrix, use the **expand (+)** icons or the drill-down arrows to go from **store → product**.
+- Hover over any data point for a tooltip with exact values.
+
+## How to Configure the Data Source
+
+All six tables are read from one Power Query **text parameter** called **`DataFolder`**.
+Power BI Desktop does not support relative file paths, so the folder must be an absolute path that **ends with a backslash**.
+
+| Default value |
+|---|
+| `C:\DataAnalystProject\data\raw\` |
+
+If your copy is somewhere else, for example `D:\Work\DataAnalystProject`:
+
+1. Open `powerbi\DataAnalystProject.pbip`.
+2. Go to **Home → Transform data → Edit parameters**.
+3. Change **DataFolder** to your folder, for example `D:\Work\DataAnalystProject\data\raw\`, including the final `\`.
+4. Click **OK**. If Power BI asks you to apply changes, click **Apply changes**.
+
+No credentials are needed. If Power BI asks for **privacy levels** for the local files, choose *Organizational* (or *Public*) and continue.
+
+## How to Refresh the Data
+
+1. Open `powerbi\DataAnalystProject.pbip`.
+2. Make sure `DataFolder` points to your `data\raw\` folder (see above).
+3. Click **Home → Refresh**. Loading the 829k-row sales table takes a few seconds to a minute.
+4. Check the reference totals after a successful refresh: Total Revenue **$14,444,572.35**, Gross Profit **$4,014,029.00**, Units Sold **1,090,565** (full period, no filters).
+
+To use **new data**, replace the CSV files in `data\raw\` with files that have the **same names and columns**, then refresh.
+
+> **About the `.pbix` file:** it is the original snapshot saved before the project was made portable. Its queries still point to the author's original local folder, so **refreshing the PBIX on another computer will fail**.
+> Use it for viewing only. To refresh, use the `.pbip`. If you need a refreshable `.pbix`, open the `.pbip` and use **File → Save as → Power BI file (*.pbix)**.
+
+## How to Modify the Project
+
+- **Edit visuals:** open the `.pbip`, change the report in *Report view*, then **File → Save**. Changes are written as JSON under `DataAnalystProject.Report/`.
+- **Edit or add DAX measures:** in *Data* or *Model view*, select the `MeasuresData` table, then **New measure** (or edit an existing one). Measures are stored in `DataAnalystProject.SemanticModel/definition/tables/MeasuresData.tmdl`.
+- **Edit Power Query steps:** **Home → Transform data**. Queries are stored in each table's `.tmdl` file.
+- **See exactly what changed:** because the PBIP is plain text, `git diff` shows every change to measures, queries and visuals.
+- **Save your own version:**
+  - *With Git:* fork this repository on GitHub, clone your fork, then commit and push your changes.
+  - *Without Git:* save your copy anywhere with **File → Save as**, as either `.pbip` or `.pbix`.
+
+Files such as `.pbi/cache.abf` and `.pbi/localSettings.json` are created automatically on your computer and are excluded by `.gitignore`. Do not commit them.
+
+### Interactive online version
+
+No public Power BI Service link is published. To share an interactive version, publish from Power BI Desktop (**Home → Publish**) to a workspace and share it with specific people.
+Avoid *Publish to web* unless you intend everything in the model to be public.
+
+## Limitations
+
+- **Currency label in the PBIX:** the PBIP model uses USD ($) formatting, matching the source data. The original `.pbix` snapshot still shows a **₪** symbol, a display-only issue that disappears when the PBIX is re-saved from the PBIP.
+- **Partial year:** 2023 covers Jan–Sep only. Full-year comparisons (e.g. the year lines in visual 2) overstate the decline.
+- **Static prices:** each product has one cost and price, with no history, discounts or returns.
+- **Inventory** is an undated snapshot, so it cannot be analysed over time.
+- **Pie chart of an average:** visual 6 shows *Profit per Store* (an average) as pie slices. The slice proportions compare averages, not shares of a total.
+- **Windows only:** Power BI Desktop does not run on macOS or Linux without a Windows virtual machine.
+- No customer, marketing or store-size data, so findings are descriptive, not causal.
+
+## Future Improvements
+
+- Add dashboard screenshots to the README.
+- Apply percentage formats to ratio measures.
+- Add KPI cards (Revenue, Profit, Margin, YoY growth) and slicers (Year, Category, City, Location).
+- Mark `calendar` as a date table, set `Month Name` to sort by `Month Number`, and turn off *Auto date/time*.
+- Add a second page for inventory analysis (out-of-stock rate by category and store, days of cover).
+- Publish to Power BI Service with scheduled refresh.
+
+## Author
+
+**Arad Rotem**: Data Analyst
+Data Analyst Program, Hebrew University of Jerusalem
+
+- GitHub: [@AradRotem](https://github.com/AradRotem)
+
+---
+
+*Dataset: Maven Analytics, Mexico Toy Sales (Public Domain). No license has yet been chosen for the author's own work (report, model and documentation). Until one is added, all rights are reserved by the author.*

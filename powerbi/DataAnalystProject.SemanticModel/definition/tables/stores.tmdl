@@ -1,0 +1,66 @@
+table stores
+	lineageTag: 93ad0c53-f158-493c-8e98-f6b06709519f
+
+	column Store_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: fd55fe15-3392-499c-9ebd-5a50c5d0c186
+		summarizeBy: none
+		sourceColumn: Store_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Store_Name
+		dataType: string
+		lineageTag: d508454c-12fe-44bf-9a8c-5c25728a986d
+		summarizeBy: none
+		sourceColumn: Store_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Store_City
+		dataType: string
+		lineageTag: d520ab39-d7b6-4454-9b02-a7bcd194de7f
+		summarizeBy: none
+		sourceColumn: Store_City
+
+		annotation SummarizationSetBy = Automatic
+
+	column Store_Location
+		dataType: string
+		lineageTag: 92d2385d-89b1-4171-b91f-97553e10d8ba
+		summarizeBy: none
+		sourceColumn: Store_Location
+
+		annotation SummarizationSetBy = Automatic
+
+	column Store_Open_Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8fa4e990-debf-4446-8f6f-89523b8748aa
+		summarizeBy: none
+		sourceColumn: Store_Open_Date
+
+		variation Variation
+			isDefault
+			relationship: 40a4c0a4-8516-43f1-a31b-60695e76cd5a
+			defaultHierarchy: LocalDateTable_b4816a4f-3ca5-42d6-bb21-34ad19bb062f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition stores = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "stores.csv"),[Delimiter=",", Columns=5, Encoding=1255, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Store_ID", Int64.Type}, {"Store_Name", type text}, {"Store_City", type text}, {"Store_Location", type text}, {"Store_Open_Date", type date}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

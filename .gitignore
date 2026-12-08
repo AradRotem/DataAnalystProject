@@ -1,0 +1,63 @@
+# ------------------------------------------------------------
+# Power BI Project (PBIP) – local / generated files
+# (rules carried over from the original project .gitignore)
+# ------------------------------------------------------------
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# Other Power BI local artifacts
+*.pbix.bak
+*.pbip.bak
+**/.pbi/*.abf
+~$*.pbix
+
+# ------------------------------------------------------------
+# Course / third-party material not intended for redistribution
+# ------------------------------------------------------------
+*Final Project.pdf
+
+# ------------------------------------------------------------
+# Temporary & backup files
+# ------------------------------------------------------------
+*.tmp
+*.log
+*.temp
+*.bak
+*.backup
+*.swp
+*~
+~$*
+
+# ------------------------------------------------------------
+# Operating system files
+# ------------------------------------------------------------
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+._*
+
+# ------------------------------------------------------------
+# IDE / editor settings
+# ------------------------------------------------------------
+.vscode/
+.idea/
+*.code-workspace
+*.suo
+*.user
+
+# ------------------------------------------------------------
+# Environment files, credentials and secrets
+# ------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+secrets.*
+credentials.*
+*.credentials.json

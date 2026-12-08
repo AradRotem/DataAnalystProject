@@ -1,0 +1,82 @@
+table calendar
+	lineageTag: 2aa230cc-1ae0-450e-a5f1-8e59c93b3c25
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 05bebb6b-8b9c-4cab-897c-533897b5d224
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: 422106d8-ff73-476b-b571-444babdf9710
+			defaultHierarchy: LocalDateTable_62b04ed9-154f-42e5-a12a-095c79d2f6df.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year = YEAR('Calendar'[Date])
+		formatString: 0
+		lineageTag: 979d335c-4459-4f0c-8e9b-2af3f0bfcd8f
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number' = MONTH('Calendar'[Date])
+		formatString: 0
+		lineageTag: 63fbf6e2-416f-4e10-8562-4df964df8318
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Name' = FORMAT('Calendar'[Date], "MMM")
+		lineageTag: 61019b8d-33bd-4c6b-8ec4-427575e55931
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter = "Q" & QUARTER('Calendar'[Date])
+		lineageTag: e4b36435-d25a-40cd-9c2f-429377abdf50
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Month' = FORMAT('Calendar'[Date], "YYYY-MM")
+		lineageTag: 8085d0e4-0e70-4e66-9d49-34fb32878e3a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Month Sort' =
+			
+			YEAR('Calendar'[Date]) * 100
+			    + MONTH('Calendar'[Date])
+		formatString: 0
+		lineageTag: 79f26822-f002-4d76-b2f4-70cde9ca2466
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition calendar = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "calendar.csv"),[Delimiter=",", Columns=1, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Column1", "Date"}}),
+				    #"Removed Duplicates" = Table.Distinct(#"Renamed Columns"),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Removed Duplicates",{{"Date", type text}}),
+				    #"Removed Duplicates1" = Table.Distinct(#"Changed Type1"),
+				    #"Changed Type with Locale" = Table.TransformColumnTypes(#"Removed Duplicates1", {{"Date", type text}}, "en-GB"),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Changed Type with Locale",{{"Date", type text}}),
+				    #"Changed Type with Locale1" = Table.TransformColumnTypes(#"Changed Type2", {{"Date", type date}}, "en-US"),
+				    #"Removed Errors" = Table.RemoveRowsWithErrors(#"Changed Type with Locale1", {"Date"})
+				in
+				    #"Removed Errors"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
