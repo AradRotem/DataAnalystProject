@@ -10,9 +10,13 @@ It tracks revenue, gross profit, margin, store performance and inventory availab
 
 Built as the final project of the **Data Analyst Program at the Hebrew University of Jerusalem**.
 
-> ### ⬇️ [Download the Power BI report (.pbix, ~10 MB)](https://github.com/AradRotem/DataAnalystProject/releases/latest/download/DataAnalystProject.pbix)
-> A single file with the data already inside. Open it in the free [Power BI Desktop](https://aka.ms/pbidesktopstore) (Windows) to explore the dashboard: no setup and no other files needed.
-> Want to refresh or edit the data model? See [Getting Started](#getting-started).
+> ### ⬇️ [Download the dashboard + data (.zip, ~13 MB)](https://github.com/AradRotem/DataAnalystProject/releases/latest/download/DataAnalystProject.zip)
+> One download with the Power BI report **and** all 6 source tables (CSV).
+> 1. Extract the ZIP to `C:\`. This creates `C:\DataAnalystProject\`.
+> 2. Double-click **`DataAnalystProject.pbix`**. The dashboard opens in the free [Power BI Desktop](https://aka.ms/pbidesktopstore) (Windows), with the data already loaded.
+> 3. *Optional:* **Home → Refresh** reloads the data from the included CSVs, with no setup needed.
+>
+> Only want to look? [Download just the report (.pbix, ~10 MB)](https://github.com/AradRotem/DataAnalystProject/releases/latest/download/DataAnalystProject.pbix). To edit the data model with version control, see [Getting Started](#getting-started).
 
 ---
 
