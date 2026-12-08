@@ -10,6 +10,10 @@ It tracks revenue, gross profit, margin, store performance and inventory availab
 
 Built as the final project of the **Data Analyst Program at the Hebrew University of Jerusalem**.
 
+> ### ⬇️ [Download the Power BI report (.pbix, ~10 MB)](https://github.com/AradRotem/DataAnalystProject/releases/latest/download/DataAnalystProject.pbix)
+> A single file with the data already inside. Open it in the free [Power BI Desktop](https://aka.ms/pbidesktopstore) (Windows) to explore the dashboard: no setup and no other files needed.
+> Want to refresh or edit the data model? See [Getting Started](#getting-started).
+
 ---
 
 ## Table of Contents
@@ -224,7 +228,7 @@ DataAnalystProject/
 │       └── stores.csv
 │
 ├── powerbi/
-│   ├── DataAnalystProject.pbix            # Original report (binary snapshot, data included)
+│   ├── DataAnalystProject.pbix            # Ready-to-open report (data included), saved from the PBIP
 │   ├── DataAnalystProject.pbip            # Power BI Project entry point (open this to edit/refresh)
 │   ├── DataAnalystProject.Report/         # Report definition (PBIR, JSON)
 │   └── DataAnalystProject.SemanticModel/  # Semantic model: tables, M queries, DAX (TMDL)
@@ -289,7 +293,7 @@ There are two ways to open the project:
 
 | File | Best for | Notes |
 |---|---|---|
-| `powerbi\DataAnalystProject.pbix` | **Just exploring** the dashboard | Data is already inside the file. Double-click to open, no setup. Do not refresh it (see below). |
+| `powerbi\DataAnalystProject.pbix` (also on the [Releases page](https://github.com/AradRotem/DataAnalystProject/releases/latest)) | **Just exploring** the dashboard | Data is already inside the file. Double-click to open, no setup. Can also be refreshed, using the same `DataFolder` parameter as the PBIP. |
 | `powerbi\DataAnalystProject.pbip` | **Refreshing, editing, version control** | Opens the text-based project (report + semantic model folders). Reads the CSVs through the `DataFolder` parameter. |
 
 If you open the `.pbip` and the visuals are empty or show errors, refresh the data ([Step 3](#how-to-refresh-the-data)). The cached data model is deliberately not stored in Git.
@@ -327,8 +331,9 @@ No credentials are needed. If Power BI asks for **privacy levels** for the local
 
 To use **new data**, replace the CSV files in `data\raw\` with files that have the **same names and columns**, then refresh.
 
-> **About the `.pbix` file:** it is the original snapshot saved before the project was made portable. Its queries still point to the author's original local folder, so **refreshing the PBIX on another computer will fail**.
-> Use it for viewing only. To refresh, use the `.pbip`. If you need a refreshable `.pbix`, open the `.pbip` and use **File → Save as → Power BI file (*.pbix)**.
+> **About the `.pbix` file:** it was saved from the PBIP after a successful refresh, so it contains the same model, data and `DataFolder` parameter.
+> You can refresh it the same way: set `DataFolder` in *Transform data → Edit parameters*, then click **Refresh**.
+> The `.pbip` remains the source of truth for version control. After changing the PBIP, regenerate the PBIX with **File → Save as → Power BI file (*.pbix)**.
 
 ## How to Modify the Project
 
@@ -349,7 +354,6 @@ Avoid *Publish to web* unless you intend everything in the model to be public.
 
 ## Limitations
 
-- **Currency label in the PBIX:** the PBIP model uses USD ($) formatting, matching the source data. The original `.pbix` snapshot still shows a **₪** symbol, a display-only issue that disappears when the PBIX is re-saved from the PBIP.
 - **Partial year:** 2023 covers Jan–Sep only. Full-year comparisons (e.g. the year lines in visual 2) overstate the decline.
 - **Static prices:** each product has one cost and price, with no history, discounts or returns.
 - **Inventory** is an undated snapshot, so it cannot be analysed over time.

@@ -19,7 +19,7 @@ Source = Csv.Document(File.Contents(DataFolder & "sales.csv"), [...])
 ```
 
 No transformation step was changed, so analytical results are unchanged.
-The `.pbix` file is the original snapshot and still uses the old absolute paths (see README → *Data Refresh*).
+The `.pbix` file was re-saved from the PBIP, so it uses the same `DataFolder` parameter.
 
 ## Summary by table
 

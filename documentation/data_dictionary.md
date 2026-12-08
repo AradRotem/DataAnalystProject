@@ -6,7 +6,7 @@ Column descriptions come from the dataset's own `data_dictionary.csv`. Data type
 
 > **Currency note:** the source dictionary states that `Product_Cost` and `Product_Price` are in **USD**.
 > The PBIP model formats these columns and the monetary measures as **USD ($, en-US)**.
-> The original model used a **₪ (ILS)** format string; this was corrected in the PBIP (display only, values unchanged). The `.pbix` snapshot still shows ₪.
+> The original model used a **₪ (ILS)** format string; this was corrected in the PBIP (display only, values unchanged). The `.pbix` was re-saved from the PBIP and also uses USD.
 
 ## Overview
 

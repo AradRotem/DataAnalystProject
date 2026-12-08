@@ -30,7 +30,7 @@ with the same logic (units × list price / cost). These values are useful for ch
 | 17 | Out of Stock Records | Inventory | Whole number | No | 77 |
 | 18 | Out of Stock Rate | Inventory | General number | No | 0.0483 (4.83%) |
 
-Currency format strings were changed from ₪ to USD in the PBIP to match the source data (display only; the `.pbix` snapshot still shows ₪).
+Currency format strings were changed from ₪ to USD in the PBIP to match the source data (display only; the `.pbix`, re-saved from the PBIP, uses USD too).
 
 ---
 
