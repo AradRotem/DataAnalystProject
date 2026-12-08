@@ -162,13 +162,13 @@ The page has no slicers.
 
 ## Dashboard Screenshots
 
-> 📸 **Screenshots pending.** No screenshots were included with the original project, and they cannot be generated without Power BI Desktop.
-> When they are captured, save them in `screenshots/` and uncomment the block below.
-
-<!--
 ### Main dashboard
-![Main dashboard](screenshots/dashboard.png)
 
+![Main dashboard: monthly gross profit, revenue by month and year, margin by category, revenue vs profit by category, store stock/sales/profit matrix, profit per store by location](screenshots/dashboard.png)
+
+*Captured in Power BI Desktop after refreshing the PBIP from `data/raw/` (canvas at 55% zoom). Matrix totals: 29,742 stock units, 1,090,565 units sold, 4,014,029.00 gross profit.*
+
+<!-- Additional screenshots to add later:
 ### Data model
 ![Data model](screenshots/data_model.png)
 
@@ -228,6 +228,9 @@ DataAnalystProject/
 │   ├── DataAnalystProject.pbip            # Power BI Project entry point (open this to edit/refresh)
 │   ├── DataAnalystProject.Report/         # Report definition (PBIR, JSON)
 │   └── DataAnalystProject.SemanticModel/  # Semantic model: tables, M queries, DAX (TMDL)
+│
+├── screenshots/
+│   └── dashboard.png                      # Report page captured in Power BI Desktop
 │
 ├── documentation/
 │   ├── data_dictionary.md
@@ -356,7 +359,8 @@ Avoid *Publish to web* unless you intend everything in the model to be public.
 
 ## Future Improvements
 
-- Add dashboard screenshots to the README.
+- Add screenshots of the data model and Power Query steps.
+- Add visual titles to the three top-row charts, and sort the *revenue by month* line chart by `Month Number` (it is currently sorted by revenue, so months appear out of calendar order).
 - Apply percentage formats to ratio measures.
 - Add KPI cards (Revenue, Profit, Margin, YoY growth) and slicers (Year, Category, City, Location).
 - Mark `calendar` as a date table, set `Month Name` to sort by `Month Number`, and turn off *Auto date/time*.
