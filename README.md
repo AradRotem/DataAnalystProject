@@ -2,11 +2,11 @@
 
 ![Power BI](https://img.shields.io/badge/Power%20BI-Desktop-F2C811?logo=powerbi&logoColor=black)
 ![Power Query](https://img.shields.io/badge/Power%20Query-M-217346)
-![DAX](https://img.shields.io/badge/DAX-18%20measures-0078D4)
+![DAX](https://img.shields.io/badge/DAX-64%20measures-0078D4)
 ![Format](https://img.shields.io/badge/Format-PBIP%20%2B%20PBIX-6E6E6E)
 
-A one-page Power BI dashboard on **829,262 sales transactions** from **50 toy stores** across **29 Mexican cities** (Jan 2022 – Sep 2023).
-It tracks revenue, gross profit, margin, store performance and inventory availability.
+A two-page Power BI dashboard on **829,262 sales transactions** from **50 toy stores** across **29 Mexican cities** (Jan 2022 – Sep 2023).
+It tracks revenue, gross profit, margin, store performance and inventory availability. A dedicated **Location** page compares store formats and cities, Jan–Sep 2022 vs Jan–Sep 2023.
 
 Built as the final project of the **Data Analyst Program at the Hebrew University of Jerusalem**.
 
@@ -66,6 +66,7 @@ data loading and cleaning in **Power Query** → **star-schema** modeling → **
 3. Which store location types generate the highest profit per store?
 4. Which stores hold the most stock relative to what they sell and earn?
 5. Where are stock-outs concentrated?
+6. Which store formats and cities drive growth, and which stores underperform their local market? *(Location page)*
 
 ## Dataset
 
@@ -103,6 +104,8 @@ All preparation is done in Power Query:
 - Promoted headers and set explicit data types (integers, dates, fixed-decimal currency).
 - **Products:** stripped the `$` symbol from cost and price text (`"$9.99 "`), then converted to a currency type.
 - **Calendar:** parsed `M/d/yyyy` text dates with the **en-US** locale (independent of regional settings), removed duplicates, and removed the error row created by the un-promoted header.
+- **Stores:** corrected the city name spelling `Cuidad de Mexico` → `Ciudad de Mexico`, and added a `Format Label` column (e.g. *Airport (3 stores)*) for chart axes.
+- **Calendar:** `Month Name` is sorted by `Month Number`, so months appear in calendar order.
 - **Portability:** every source query reads from one `DataFolder` parameter instead of a hard-coded path.
 - Validation on the raw data: no blank rows, duplicate sale IDs, orphan keys, non-positive units or dates outside the calendar.
 
@@ -121,7 +124,7 @@ Profiling of the raw data:
 ## Data Modeling
 
 A **star schema**: two fact tables (`sales`, `inventory`) share the `products` and `stores` dimensions, and `sales` is linked to a dedicated `calendar` table.
-All relationships are **many-to-one** with **single-direction** filtering. Measures are kept in a separate `MeasuresData` table.
+All relationships are **many-to-one** with **single-direction** filtering. Measures are kept in a separate `MeasuresData` table; the Location page uses its own `Location Measures` table (46 measures), so the two pages can be edited independently.
 
 ```
               calendar
@@ -152,9 +155,27 @@ Details: [documentation/data_model.md](documentation/data_model.md)
 
 All 18 measures, with formulas and explanations: [documentation/dax_measures.md](documentation/dax_measures.md)
 
+**Location page measures** (`Location Measures` table, grouped in display folders):
+
+| KPI | Measure | Logic |
+|---|---|---|
+| Revenue Jan–Sep | `Revenue 2022 (Jan-Sep)`, `Revenue 2023 (Jan-Sep)` | `CALCULATE([Total Revenue], 'calendar'[Year] = …, KEEPFILTERS('calendar'[Month Number] <= 9))` |
+| Growth | `Revenue YoY %`, `Revenue YoY $` | 2023 vs 2022, same months |
+| Store efficiency (main KPI) | `Revenue per Store 2023` | Revenue ÷ number of stores in the selection |
+| Network breadth | `% Stores Grew` | Share of stores whose 2023 revenue is above 2022 |
+| Local market | `City YoY %` | Growth of the store's whole city, to tell a store problem from a market problem |
+| Outliers | `Watchlist Group` | Top 3 stores by 2023 revenue + every store with negative YoY |
+| Dynamic text | `Filter Context Text`, `Bottom Line Text`, card and chart subtitles | Text measures that update with the slicers |
+
+Source: [`Location Measures.tmdl`](powerbi/DataAnalystProject.SemanticModel/definition/tables/Location%20Measures.tmdl)
+
 ## Dashboard Features
 
-One report page (1920 × 1080) with six visuals:
+Two report pages (1920 × 1080).
+
+### Page 1 – Sales & Profitability
+
+Six visuals:
 
 | # | Visual | Type | Fields |
 |---|---|---|---|
@@ -166,7 +187,23 @@ One report page (1920 × 1080) with six visuals:
 | 6 | Profit per store by location | Pie chart | `Profit per Store` by `Store_Location` |
 
 Interactivity: cross-filtering between visuals (click a category, store or location to filter the page) and drill-down from store to product in the matrix.
-The page has no slicers.
+Page 1 has no slicers.
+
+### Page 2 – Location (Network & Geographic Performance)
+
+Compares **Jan–Sep 2022 with Jan–Sep 2023** (a hidden page filter keeps only months 1–9, since 2023 ends in September).
+
+| # | Visual | Type | What it answers |
+|---|---|---|---|
+| 1–4 | KPI cards | Card | Avg. revenue per store (main KPI), % of stores that grew, highest-yield format, top revenue city |
+| 5 | Bottom line | Card (dynamic text) | One-sentence summary that updates with the filters |
+| 6 | Total revenue by store format | Column + line combo | 2022 vs 2023 revenue per format, with YoY % line |
+| 7 | Efficiency | Clustered bar | Revenue per store by format, 2022 vs 2023 |
+| 8 | Every store: size vs growth | Scatter | All 50 stores: 2023 revenue (x) vs YoY % (y), colored by format |
+| 9 | Top 6 cities | Column + line combo | 2022 vs 2023 revenue, with revenue per store as a line |
+| 10 | Store outlier watchlist | Table | Top 3 stores by revenue and all declining stores, with their city's growth |
+
+Interactivity: slicers for **Product Category**, **Month** and **Store Location**, a **Reset Filters** button, and a *Showing:* line that states the active filters.
 
 ## Dashboard Screenshots
 
@@ -207,6 +244,15 @@ Calculated from the raw data with the same logic as the DAX measures. Values are
 
 Full analysis with supporting tables: [documentation/key_insights.md](documentation/key_insights.md)
 
+### Location findings (Jan–Sep 2023 vs Jan–Sep 2022)
+
+1. **Like-for-like growth.** No store has opened since 2016, so the growth comes from the same 50 stores. Avg. revenue per store rose **+30.9%**, from $106.4K to **$139.2K**.
+2. **Broad-based.** **47 of 50 stores (94%)** grew; only 3 declined.
+3. **Downtown is the backbone:** 29 stores, 57% of revenue, +$1.00M.
+4. **Airport is the most productive format:** **$213.2K per store**, 1.65× Commercial ($129.4K), and the fastest growth (**+37.5%**). This rests on only 3 stores.
+5. **Cities.** Ciudad de Mexico leads in total revenue ($785.8K) and revenue per store ($196.5K). **Puebla (+37.7%)** and **Guanajuato (+34.2%)** grow fastest among the top 6.
+6. **Decliners are store-level issues.** **Monterrey 1 (−16.6%)** and **Guadalajara 4 (−4.2%)** fell while their cities grew (+29.2% and +20.6%). Aguascalientes 1 (−2.6%) is its city's only store.
+
 ## Business Recommendations
 
 1. Investigate and recover the **Electronics** decline, the biggest lever on overall margin.
@@ -216,6 +262,8 @@ Full analysis with supporting tables: [documentation/key_insights.md](documentat
 5. Prioritise replenishment for **Toys** and **Residential** stores.
 6. Evaluate the **Airport** format for expansion, after validating it on a larger sample.
 7. Plan stock and staffing around the **Q4 / December** peak.
+8. Review the management and operations of **Monterrey 1** and **Guadalajara 4**, which declined inside growing cities.
+9. Treat **Puebla** and **Guanajuato** as growth markets; Puebla still has the lowest revenue per store of the top 6 cities, so the existing stores have room to grow.
 
 ## Repository Structure
 
@@ -362,6 +410,7 @@ Avoid *Publish to web* unless you intend everything in the model to be public.
 - **Static prices:** each product has one cost and price, with no history, discounts or returns.
 - **Inventory** is an undated snapshot, so it cannot be analysed over time.
 - **Pie chart of an average:** visual 6 shows *Profit per Store* (an average) as pie slices. The slice proportions compare averages, not shares of a total.
+- **Location page compares revenue only:** the data has no rent, staff or other store operating costs, so revenue per store is not profit per store.
 - **Windows only:** Power BI Desktop does not run on macOS or Linux without a Windows virtual machine.
 - No customer, marketing or store-size data, so findings are descriptive, not causal.
 
@@ -370,8 +419,8 @@ Avoid *Publish to web* unless you intend everything in the model to be public.
 - Add screenshots of the data model and Power Query steps.
 - Add visual titles to the three top-row charts, and sort the *revenue by month* line chart by `Month Number` (it is currently sorted by revenue, so months appear out of calendar order).
 - Apply percentage formats to ratio measures.
-- Add KPI cards (Revenue, Profit, Margin, YoY growth) and slicers (Year, Category, City, Location).
-- Mark `calendar` as a date table, set `Month Name` to sort by `Month Number`, and turn off *Auto date/time*.
+- Add KPI cards (Revenue, Profit, Margin, YoY growth) and slicers (Year, Category, City, Location) to page 1.
+- Mark `calendar` as a date table and turn off *Auto date/time*.
 - Add a second page for inventory analysis (out-of-stock rate by category and store, days of cover).
 - Publish to Power BI Service with scheduled refresh.
 
@@ -381,6 +430,8 @@ Avoid *Publish to web* unless you intend everything in the model to be public.
 Data Analyst Program, Hebrew University of Jerusalem
 
 - GitHub: [@AradRotem](https://github.com/AradRotem)
+
+**Location page:** [@BarAyash](https://github.com/BarAyash)
 
 ---
 
