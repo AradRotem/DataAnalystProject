@@ -89,7 +89,13 @@ table 'Location Measures'
 		lineageTag: 6a77837b-a288-4800-88dd-3bdae110e607
 
 	measure 'Watchlist Group' =
-			VAR R = RANKX ( ALLSELECTED ( stores[Store_Name] ), [Revenue 2023 (Jan-Sep)], , DESC )
+			VAR Cur = [Revenue 2023 (Jan-Sep)]
+			VAR AllStores =
+			    CALCULATETABLE (
+			        ADDCOLUMNS ( VALUES ( stores[Store_Name] ), "@rev", [Revenue 2023 (Jan-Sep)] ),
+			        ALLSELECTED ( stores )
+			    )
+			VAR R = COUNTROWS ( FILTER ( AllStores, [@rev] > Cur ) ) + 1
 			RETURN
 			    IF (
 			        HASONEVALUE ( stores[Store_Name] ),
@@ -302,12 +308,12 @@ table 'Location Measures'
 	measure 'Bottom Line Text' =
 			VAR Higher = [Top Format vs Lowest (x)] - 1
 			RETURN
-			    "BOTTOM LINE  ·  " & [Like-for-Like Text] & "Growth is broad-based across " & FORMAT ( [% Stores Grew], "0%" ) & " of stores ("
+			    [Like-for-Like Text] & FORMAT ( [% Stores Grew], "0%" ) & " of stores grew ("
 			        & FORMAT ( [Stores Grew], "0" ) & "/" & FORMAT ( [Stores in Selection], "0" ) & "). "
-			        & [Top Format] & " locations generate " & FORMAT ( Higher, "0%" ) & " higher revenue per store ("
-			        & FORMAT ( [Top Format Revenue per Store] / 1e3, "$0" ) & "K) than the lowest-yield format, while "
-			        & [Worst Store] & " (" & FORMAT ( [Worst Store YoY %], "+0.0%;-0.0%" ) & ") stands out in a city growing "
-			        & FORMAT ( [Worst Store City YoY %], "+0.0%;-0.0%" ) & "."
+			        & [Top Format] & " earns " & FORMAT ( Higher, "0%" ) & " more per store ("
+			        & FORMAT ( [Top Format Revenue per Store] / 1e3, "$0" ) & "K) than the weakest format, while "
+			        & [Worst Store] & " (" & FORMAT ( [Worst Store YoY %], "+0.0%;-0.0%" ) & ") lags its city ("
+			        & FORMAT ( [Worst Store City YoY %], "+0.0%;-0.0%" ) & ")."
 		displayFolder: 5 Text
 		lineageTag: a6474d30-ca78-4681-80c9-bbba45ed76eb
 
@@ -318,7 +324,7 @@ table 'Location Measures'
 	measure 'Like-for-Like Text' =
 			VAR LastOpen = MAX ( stores[Store_Open_Date] )
 			RETURN
-			    IF ( YEAR ( LastOpen ) < 2022, "No store opened since " & YEAR ( LastOpen ) & ", so this is like-for-like growth. " )
+			    IF ( YEAR ( LastOpen ) < 2022, "No new stores since " & YEAR ( LastOpen ) & ", so this is like-for-like growth: " )
 		displayFolder: 5 Text
 		lineageTag: dc5a2d68-14df-4013-bea6-f6fa1563e0b2
 
