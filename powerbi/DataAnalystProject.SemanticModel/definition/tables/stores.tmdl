@@ -50,15 +50,23 @@ table stores
 
 		annotation UnderlyingDateTimeDataType = Date
 
+	column 'Format Label' = stores[Store_Location] & " (" & FORMAT ( CALCULATE ( COUNTROWS ( stores ), ALLEXCEPT ( stores, stores[Store_Location] ) ), "0" ) & " stores)"
+		dataType: string
+		lineageTag: f6102e41-f4d1-40d1-b28b-7365e2b6a72d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	partition stores = m
 		mode: import
 		source =
 				let
 				    Source = Csv.Document(File.Contents(DataFolder & "stores.csv"),[Delimiter=",", Columns=5, Encoding=1255, QuoteStyle=QuoteStyle.None]),
 				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Store_ID", Int64.Type}, {"Store_Name", type text}, {"Store_City", type text}, {"Store_Location", type text}, {"Store_Open_Date", type date}})
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Store_ID", Int64.Type}, {"Store_Name", type text}, {"Store_City", type text}, {"Store_Location", type text}, {"Store_Open_Date", type date}}),
+				    #"Fixed City Spelling" = Table.ReplaceValue(#"Changed Type", "Cuidad de Mexico", "Ciudad de Mexico", Replacer.ReplaceText, {"Store_City"})
 				in
-				    #"Changed Type"
+				    #"Fixed City Spelling"
 
 	annotation PBI_NavigationStepName = Navigation
 
