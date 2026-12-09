@@ -1,0 +1,370 @@
+table 'Location Measures'
+	lineageTag: 80977977-4343-4aa3-8e82-14aaeed65b2d
+
+	measure 'Revenue 2022 (Jan-Sep)' =
+			CALCULATE (
+			    [Total Revenue],
+			    'calendar'[Year] = 2022,
+			    KEEPFILTERS ( 'calendar'[Month Number] <= 9 )
+			)
+		formatString: \$#,0
+		displayFolder: 1 YoY
+		lineageTag: 266b11ce-46b6-40a9-946c-101ef151ceba
+
+	measure 'Revenue 2023 (Jan-Sep)' =
+			CALCULATE (
+			    [Total Revenue],
+			    'calendar'[Year] = 2023,
+			    KEEPFILTERS ( 'calendar'[Month Number] <= 9 )
+			)
+		formatString: \$#,0
+		displayFolder: 1 YoY
+		lineageTag: 8f2590a1-5d4e-4c17-920e-fcf2ede5993e
+
+	measure 'Revenue YoY $' = [Revenue 2023 (Jan-Sep)] - [Revenue 2022 (Jan-Sep)]
+		formatString: +\$#,0;-\$#,0;\$#,0
+		displayFolder: 1 YoY
+		lineageTag: 5dd57b4d-931c-403f-9daa-0b4400195078
+
+	measure 'Revenue YoY %' = DIVIDE ( [Revenue YoY $], [Revenue 2022 (Jan-Sep)] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 1 YoY
+		lineageTag: b91b0fb5-48a3-4ed6-abf6-361a39b9108b
+
+	measure 'Stores in Selection' = COUNTROWS ( VALUES ( stores[Store_ID] ) )
+		formatString: 0
+		displayFolder: 2 Stores
+		lineageTag: e4e9525a-d727-40a7-aa37-4ae1015817e6
+
+	measure 'Revenue per Store 2022' = DIVIDE ( [Revenue 2022 (Jan-Sep)], [Stores in Selection] )
+		formatString: \$#,0
+		displayFolder: 2 Stores
+		lineageTag: 10f20522-a172-4925-93d5-4b861771f3d0
+
+	measure 'Revenue per Store 2023' = DIVIDE ( [Revenue 2023 (Jan-Sep)], [Stores in Selection] )
+		formatString: \$#,0
+		displayFolder: 2 Stores
+		lineageTag: 10365228-56fe-44c1-8962-48c365dbf029
+
+	measure 'Revenue per Store YoY %' = DIVIDE ( [Revenue per Store 2023] - [Revenue per Store 2022], [Revenue per Store 2022] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 2 Stores
+		lineageTag: fd75c313-5400-4902-a008-9143add54f6b
+
+	measure 'Stores Grew' =
+			COUNTROWS (
+			    FILTER (
+			        VALUES ( stores[Store_ID] ),
+			        [Revenue 2023 (Jan-Sep)] > [Revenue 2022 (Jan-Sep)]
+			    )
+			)
+		formatString: 0
+		displayFolder: 2 Stores
+		lineageTag: 4e6c0971-db1c-41aa-ac3b-bc8e0aacdc77
+
+	measure '% Stores Grew' = DIVIDE ( [Stores Grew], [Stores in Selection] )
+		formatString: 0.0%
+		displayFolder: 2 Stores
+		lineageTag: 62a6c6bd-78a7-4f4d-9caa-ba102d345066
+
+	measure 'Top Format' =
+			VAR TopRow =
+			    TOPN ( 1, VALUES ( stores[Store_Location] ), [Revenue per Store 2023] )
+			RETURN
+			    CONCATENATEX ( TopRow, stores[Store_Location], ", " )
+		displayFolder: 2 Stores
+		lineageTag: 91de08b5-fc1d-48a6-b2ce-3b44a82e8535
+
+	measure 'Top Format Revenue per Store' = MAXX ( VALUES ( stores[Store_Location] ), [Revenue per Store 2023] )
+		formatString: \$#,0
+		displayFolder: 2 Stores
+		lineageTag: 949703aa-b271-4e66-ae5b-dfb096889993
+
+	measure 'City YoY %' =
+			VAR C = SELECTEDVALUE ( stores[Store_City] )
+			RETURN
+			    IF ( NOT ISBLANK ( C ), CALCULATE ( [Revenue YoY %], REMOVEFILTERS ( stores ), stores[Store_City] = C ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 2 Stores
+		lineageTag: 6a77837b-a288-4800-88dd-3bdae110e607
+
+	measure 'Watchlist Group' =
+			VAR R = RANKX ( ALLSELECTED ( stores[Store_Name] ), [Revenue 2023 (Jan-Sep)], , DESC )
+			RETURN
+			    IF (
+			        HASONEVALUE ( stores[Store_Name] ),
+			        SWITCH ( TRUE (), R <= 3, "★ Top performer", [Revenue YoY %] < 0, "▼ Declining" )
+			    )
+		displayFolder: 2 Stores
+		lineageTag: eba783d5-ae83-4607-a734-4819035fbaf0
+
+	measure 'Watchlist Flag' = IF ( NOT ISBLANK ( [Watchlist Group] ), 1, 0 )
+		formatString: 0
+		displayFolder: 2 Stores
+		lineageTag: d0a5a0e2-f389-4a35-9f0d-ce5dcca62e3e
+
+	measure 'Revenue per Store YoY $' = [Revenue per Store 2023] - [Revenue per Store 2022]
+		formatString: +\$#,0;-\$#,0;\$#,0
+		displayFolder: 2 Stores
+		lineageTag: f1f5eecb-d999-4265-9fa8-490172c1d555
+
+	measure 'Stores Declined' = [Stores in Selection] - [Stores Grew]
+		formatString: 0
+		displayFolder: 2 Stores
+		lineageTag: 972a1dcc-5c8c-4d2a-8dad-5fa0daefcbce
+
+	measure 'Lowest Format Revenue per Store' = MINX ( VALUES ( stores[Store_Location] ), [Revenue per Store 2023] )
+		formatString: \$#,0
+		displayFolder: 2 Stores
+		lineageTag: 003fd99f-7871-4cc7-ab3d-f3142097ca12
+
+	measure 'Top Format YoY %' =
+			VAR F = [Top Format]
+			RETURN
+			    CALCULATE ( [Revenue YoY %], stores[Store_Location] = F )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 2 Stores
+		lineageTag: 1adac12c-1e12-4545-89cc-cef548415470
+
+	measure 'Top Format vs Lowest (x)' = DIVIDE ( [Top Format Revenue per Store], [Lowest Format Revenue per Store] )
+		formatString: 0.00
+		displayFolder: 2 Stores
+		lineageTag: 18e4edb0-c7d5-4d8d-b25e-418052ba05d1
+
+	measure 'Format Bar Color' =
+			VAR TopAll = CALCULATE ( [Top Format], ALLSELECTED ( stores ) )
+			RETURN
+			    IF ( SELECTEDVALUE ( stores[Store_Location] ) = TopAll, "#C9A227", "#1F4E79" )
+		displayFolder: 6 Formatting
+		lineageTag: d297e02a-e376-4d04-925c-bf9888759b7a
+
+	measure 'Top City' =
+			VAR TopRow =
+			    TOPN ( 1, VALUES ( stores[Store_City] ), [Revenue 2023 (Jan-Sep)] )
+			RETURN
+			    CONCATENATEX ( TopRow, stores[Store_City], ", " )
+		displayFolder: 2 Stores
+		lineageTag: 1bbe7b07-6fc4-4383-b785-8ede491b99f2
+
+	measure 'Top City Revenue 2023' = MAXX ( VALUES ( stores[Store_City] ), [Revenue 2023 (Jan-Sep)] )
+		formatString: \$#,0
+		displayFolder: 2 Stores
+		lineageTag: be66b11e-d6c3-459b-848b-ee3a17fd3902
+
+	measure 'Top City YoY %' =
+			VAR C = [Top City]
+			RETURN
+			    CALCULATE ( [Revenue YoY %], stores[Store_City] = C )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 2 Stores
+		lineageTag: 96547330-10b6-4927-b01c-2becf4faa12c
+
+	measure 'Top City Stores' =
+			VAR C = [Top City]
+			RETURN
+			    CALCULATE ( [Stores in Selection], stores[Store_City] = C )
+		formatString: 0
+		displayFolder: 2 Stores
+		lineageTag: 9aa19a96-ad35-47dd-91c7-df3936a07848
+
+	measure 'Worst Store' =
+			VAR W =
+			    TOPN ( 1, VALUES ( stores[Store_Name] ), [Revenue YoY %], ASC )
+			RETURN
+			    CONCATENATEX ( W, SUBSTITUTE ( stores[Store_Name], "Maven Toys ", "" ), ", " )
+		displayFolder: 2 Stores
+		lineageTag: 8303fc78-51cc-4d14-8529-a9c7096e19e3
+
+	measure 'Worst Store YoY %' = MINX ( VALUES ( stores[Store_Name] ), [Revenue YoY %] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 2 Stores
+		lineageTag: 6e9c696c-0040-48b8-b518-9d54bf280196
+
+	measure 'Worst Store City YoY %' =
+			VAR W =
+			    TOPN ( 1, VALUES ( stores[Store_Name] ), [Revenue YoY %], ASC )
+			VAR C = MAXX ( W, CALCULATE ( SELECTEDVALUE ( stores[Store_City] ) ) )
+			RETURN
+			    CALCULATE ( [Revenue YoY %], REMOVEFILTERS ( stores ), stores[Store_City] = C )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 2 Stores
+		lineageTag: 39e71a1f-e8b3-4e49-962c-bedbc949271e
+
+	measure 'Gross Profit 2022 (Jan-Sep)' =
+			CALCULATE (
+			    [Gross Profit],
+			    'calendar'[Year] = 2022,
+			    KEEPFILTERS ( 'calendar'[Month Number] <= 9 )
+			)
+		formatString: \$#,0
+		displayFolder: 3 Margin
+		lineageTag: b98fdb9e-5f68-4b17-a81f-64a5631e4c8b
+
+	measure 'Gross Profit 2023 (Jan-Sep)' =
+			CALCULATE (
+			    [Gross Profit],
+			    'calendar'[Year] = 2023,
+			    KEEPFILTERS ( 'calendar'[Month Number] <= 9 )
+			)
+		formatString: \$#,0
+		displayFolder: 3 Margin
+		lineageTag: af43c114-f261-4821-a926-19f320166c10
+
+	measure 'Gross Margin 2022' = DIVIDE ( [Gross Profit 2022 (Jan-Sep)], [Revenue 2022 (Jan-Sep)] )
+		formatString: 0.0%
+		displayFolder: 3 Margin
+		lineageTag: 10c09865-c4ba-4fc9-a6b5-018b7d665c82
+
+	measure 'Gross Margin 2023' = DIVIDE ( [Gross Profit 2023 (Jan-Sep)], [Revenue 2023 (Jan-Sep)] )
+		formatString: 0.0%
+		displayFolder: 3 Margin
+		lineageTag: 0e304d1e-911d-4cf2-a39b-93b7224befea
+
+	measure 'Gross Margin Change (pts)' = ( [Gross Margin 2023] - [Gross Margin 2022] ) * 100
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 3 Margin
+		lineageTag: 35613a01-6daa-4296-a565-33fc1ec18181
+
+	measure 'Stock-Out Rate' =
+			DIVIDE (
+			    CALCULATE ( COUNTROWS ( inventory ), inventory[Stock_On_Hand] = 0 ),
+			    COUNTROWS ( inventory )
+			)
+		formatString: 0.0%
+		displayFolder: 4 Inventory
+		lineageTag: 9322f910-8cb0-4dbd-be1d-6bff797d7f8d
+
+	measure 'Filter Context Text' =
+			VAR ShowList = ( 3 )
+			VAR Loc =
+			    IF (
+			        ISFILTERED ( stores[Store_Location] ),
+			        CONCATENATEX ( VALUES ( stores[Store_Location] ), stores[Store_Location], ", ", stores[Store_Location], ASC ),
+			        "All location types"
+			    )
+			VAR NCities = COUNTROWS ( VALUES ( stores[Store_City] ) )
+			VAR City =
+			    SWITCH (
+			        TRUE (),
+			        NOT ISFILTERED ( stores[Store_City] ), "All cities",
+			        NCities > ShowList, FORMAT ( NCities, "0" ) & " cities",
+			        CONCATENATEX ( VALUES ( stores[Store_City] ), stores[Store_City], ", ", stores[Store_City], ASC )
+			    )
+			VAR Cat =
+			    IF (
+			        ISFILTERED ( products[Product_Category] ),
+			        CONCATENATEX ( VALUES ( products[Product_Category] ), products[Product_Category], ", ", products[Product_Category], ASC ),
+			        "All categories"
+			    )
+			VAR Mon =
+			    IF (
+			        ISFILTERED ( 'calendar'[Month Name] ),
+			        CONCATENATEX ( VALUES ( 'calendar'[Month Name] ), 'calendar'[Month Name], ", ", CALCULATE ( MIN ( 'calendar'[Month Number] ) ), ASC ),
+			        "Jan–Sep"
+			    )
+			RETURN
+			    "Showing: " & Loc & "  ·  " & City & "  ·  " & Cat & "  ·  " & Mon
+		displayFolder: 5 Text
+		lineageTag: 5758afa7-85d2-4a38-9db2-8dbb00e334ec
+
+	measure 'Card Store Subtitle' =
+			FORMAT ( [Revenue per Store YoY %], "+0.0%;-0.0%" ) & " (" & FORMAT ( [Revenue per Store YoY $] / 1e3, "+$0.0;-$0.0" ) & "K)"
+			    & "  ·  vs " & FORMAT ( [Revenue per Store 2022] / 1e3, "$0.0" ) & "K in Jan–Sep 2022"
+		displayFolder: 5 Text
+		lineageTag: efddd217-db4e-4a3b-abaf-b2d2a972ae4c
+
+	measure 'Card Breadth Subtitle' =
+			FORMAT ( [Stores Grew], "0" ) & " / " & FORMAT ( [Stores in Selection], "0" ) & " stores grew YoY"
+			    & "  ·  only " & FORMAT ( [Stores Declined], "0" ) & " declined"
+		displayFolder: 5 Text
+		lineageTag: 64ad1fab-81e9-4b7a-8625-3f934a80fc03
+
+	measure 'Card Format Subtitle' =
+			FORMAT ( [Top Format Revenue per Store] / 1e3, "$0.0" ) & "K per store  ·  " & FORMAT ( [Top Format YoY %], "+0.0%;-0.0%" ) & " YoY"
+			    & "  ·  " & FORMAT ( [Top Format vs Lowest (x)], "0.00" ) & "× the lowest-yield format"
+		displayFolder: 5 Text
+		lineageTag: cd9ce544-6654-429d-93ed-ca09583f20b5
+
+	measure 'Card City Subtitle' =
+			FORMAT ( [Top City Revenue 2023] / 1e3, "$0.0" ) & "K  ·  " & FORMAT ( [Top City YoY %], "+0.0%;-0.0%" ) & " YoY  ·  "
+			    & FORMAT ( [Top City Stores], "0" ) & " stores  ·  "
+			    & FORMAT ( DIVIDE ( [Top City Revenue 2023], [Top City Stores] ) / 1e3, "$0.0" ) & "K per store"
+		displayFolder: 5 Text
+		lineageTag: 2e2caa43-ffc8-4f1d-93d7-334fdcaff5cb
+
+	measure 'Efficiency Subtitle' =
+			"★ " & CALCULATE ( [Top Format], ALLSELECTED ( stores ) ) & " = "
+			    & FORMAT ( CALCULATE ( [Top Format vs Lowest (x)], ALLSELECTED ( stores ) ), "0.00" )
+			    & "× the lowest-yield format  ·  revenue each store generates"
+		displayFolder: 5 Text
+		lineageTag: 75890437-fa67-4c4f-add9-b9d450f543ee
+
+	measure 'Bottom Line Text' =
+			VAR Higher = [Top Format vs Lowest (x)] - 1
+			RETURN
+			    "BOTTOM LINE  ·  " & [Like-for-Like Text] & "Growth is broad-based across " & FORMAT ( [% Stores Grew], "0%" ) & " of stores ("
+			        & FORMAT ( [Stores Grew], "0" ) & "/" & FORMAT ( [Stores in Selection], "0" ) & "). "
+			        & [Top Format] & " locations generate " & FORMAT ( Higher, "0%" ) & " higher revenue per store ("
+			        & FORMAT ( [Top Format Revenue per Store] / 1e3, "$0" ) & "K) than the lowest-yield format, while "
+			        & [Worst Store] & " (" & FORMAT ( [Worst Store YoY %], "+0.0%;-0.0%" ) & ") stands out in a city growing "
+			        & FORMAT ( [Worst Store City YoY %], "+0.0%;-0.0%" ) & "."
+		displayFolder: 5 Text
+		lineageTag: a6474d30-ca78-4681-80c9-bbba45ed76eb
+
+	measure 'YoY Color' = IF ( [Revenue YoY %] >= 0, "#2E7D32", "#C62828" )
+		displayFolder: 6 Formatting
+		lineageTag: f67170ea-3124-43ed-a80f-1649b9534cdd
+
+	measure 'Like-for-Like Text' =
+			VAR LastOpen = MAX ( stores[Store_Open_Date] )
+			RETURN
+			    IF ( YEAR ( LastOpen ) < 2022, "No store opened since " & YEAR ( LastOpen ) & ", so this is like-for-like growth. " )
+		displayFolder: 5 Text
+		lineageTag: dc5a2d68-14df-4013-bea6-f6fa1563e0b2
+
+	measure 'Format Chart Subtitle' =
+			VAR BigName = MAXX ( TOPN ( 1, VALUES ( stores[Store_Location] ), [Revenue 2023 (Jan-Sep)] ), stores[Store_Location] )
+			VAR BigStores = CALCULATE ( [Stores in Selection], stores[Store_Location] = BigName )
+			VAR BigShare = DIVIDE ( CALCULATE ( [Revenue 2023 (Jan-Sep)], stores[Store_Location] = BigName ), [Revenue 2023 (Jan-Sep)] )
+			VAR BigGain = CALCULATE ( [Revenue YoY $], stores[Store_Location] = BigName )
+			VAR Fast = MAXX ( TOPN ( 1, VALUES ( stores[Store_Location] ), [Revenue YoY %] ), stores[Store_Location] )
+			VAR FastYoY = CALCULATE ( [Revenue YoY %], stores[Store_Location] = Fast )
+			RETURN
+			    BigName & " is the backbone (" & BigStores & " stores, " & FORMAT ( BigShare, "0%" ) & " of revenue, "
+			        & FORMAT ( BigGain / 1e6, "+$0.00;-$0.00" ) & "M)  ·  " & Fast & " grows fastest ("
+			        & FORMAT ( FastYoY, "+0.0%;-0.0%" ) & ")  ·  green line = YoY %"
+		displayFolder: 5 Text
+		lineageTag: 808b6216-4b55-4fe6-85a4-364cb1007f9b
+
+	measure 'City Chart Subtitle' =
+			VAR T6 = TOPN ( 6, VALUES ( stores[Store_City] ), [Revenue 2023 (Jan-Sep)] )
+			VAR Fast2 = TOPN ( 2, T6, [Revenue YoY %] )
+			VAR BestPS = TOPN ( 1, T6, [Revenue per Store 2023] )
+			RETURN
+			    "Fastest-growing: "
+			        & CONCATENATEX ( Fast2, stores[Store_City] & " (" & FORMAT ( [Revenue YoY %], "+0.0%;-0.0%" ) & ")", " and ", [Revenue YoY %], DESC )
+			        & "  ·  most revenue per store: "
+			        & CONCATENATEX ( BestPS, stores[Store_City] & " (" & FORMAT ( [Revenue per Store 2023] / 1e3, "$0.0" ) & "K)", ", " )
+			        & "  ·  line = revenue per store"
+		displayFolder: 5 Text
+		lineageTag: cadc906a-6901-40b2-a34d-5531ea68c485
+
+	measure 'Share of Revenue 2023' = DIVIDE ( [Revenue 2023 (Jan-Sep)], CALCULATE ( [Revenue 2023 (Jan-Sep)], ALLSELECTED ( stores ) ) )
+		formatString: 0.0%
+		displayFolder: 1 YoY
+		lineageTag: feab5c4f-e855-4c15-845c-1511547d2f8d
+
+	column Column
+		isHidden
+		formatString: 0
+		lineageTag: b3b3a04c-a1c7-457a-9601-7017db3f5fad
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Location Measures' = calculated
+		mode: import
+		source = Row("Column", BLANK())
+

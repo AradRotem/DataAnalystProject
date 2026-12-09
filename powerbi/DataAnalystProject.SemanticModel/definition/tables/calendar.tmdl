@@ -34,6 +34,7 @@ table calendar
 	column 'Month Name' = FORMAT('Calendar'[Date], "MMM")
 		lineageTag: 61019b8d-33bd-4c6b-8ec4-427575e55931
 		summarizeBy: none
+		sortByColumn: 'Month Number'
 
 		annotation SummarizationSetBy = Automatic
 
