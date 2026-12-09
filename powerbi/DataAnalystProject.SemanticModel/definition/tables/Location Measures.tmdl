@@ -286,8 +286,16 @@ table 'Location Measures'
 		lineageTag: 64ad1fab-81e9-4b7a-8625-3f934a80fc03
 
 	measure 'Card Format Subtitle' =
-			FORMAT ( [Top Format Revenue per Store] / 1e3, "$0.0" ) & "K per store  ·  " & FORMAT ( [Top Format YoY %], "+0.0%;-0.0%" ) & " YoY"
-			    & "  ·  " & FORMAT ( [Top Format vs Lowest (x)], "0.00" ) & "× the lowest-yield format"
+			
+			VAR Lowest =
+			    MAXX (
+			        TOPN ( 1, VALUES ( stores[Store_Location] ), [Revenue per Store 2023], ASC ),
+			        stores[Store_Location]
+			    )
+			RETURN
+			    FORMAT ( [Top Format Revenue per Store] / 1e3, "$0.0" ) & "K per store  ·  "
+			        & FORMAT ( [Top Format YoY %], "+0.0%;-0.0%" ) & " YoY  ·  "
+			        & FORMAT ( [Top Format vs Lowest (x)], "0.00" ) & "× vs " & Lowest
 		displayFolder: 5 Text
 		lineageTag: cd9ce544-6654-429d-93ed-ca09583f20b5
 
