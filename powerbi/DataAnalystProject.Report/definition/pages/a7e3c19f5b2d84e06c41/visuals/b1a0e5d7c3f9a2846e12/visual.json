@@ -1,0 +1,180 @@
+{
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+    "name":  "b1a0e5d7c3f9a2846e12",
+    "position":  {
+                     "x":  650,
+                     "y":  680,
+                     "z":  13000,
+                     "height":  300,
+                     "width":  600,
+                     "tabOrder":  13000
+                 },
+    "visual":  {
+                   "visualType":  "clusteredBarChart",
+                   "query":  {
+                                 "queryState":  {
+                                                    "Category":  {
+                                                                     "projections":  [
+                                                                                         {
+                                                                                             "field":  {
+                                                                                                           "Column":  {
+                                                                                                                          "Expression":  {
+                                                                                                                                             "SourceRef":  {
+                                                                                                                                                               "Entity":  "products"
+                                                                                                                                                           }
+                                                                                                                                         },
+                                                                                                                          "Property":  "Product_Name"
+                                                                                                                      }
+                                                                                                       },
+                                                                                             "queryRef":  "products.Product_Name",
+                                                                                             "nativeQueryRef":  "Product_Name",
+                                                                                             "active":  true
+                                                                                         }
+                                                                                     ]
+                                                                 },
+                                                    "Y":  {
+                                                              "projections":  [
+                                                                                  {
+                                                                                      "field":  {
+                                                                                                    "Measure":  {
+                                                                                                                    "Expression":  {
+                                                                                                                                       "SourceRef":  {
+                                                                                                                                                         "Entity":  "Profit Measures"
+                                                                                                                                                     }
+                                                                                                                                   },
+                                                                                                                    "Property":  "Top 10 Products Profit 2023"
+                                                                                                                }
+                                                                                                },
+                                                                                      "queryRef":  "Profit Measures.Top 10 Products Profit 2023",
+                                                                                      "nativeQueryRef":  "Top 10 Products Profit 2023"
+                                                                                  }
+                                                                              ]
+                                                          },
+                                                    "Tooltips":  {
+                                                                     "projections":  [
+                                                                                         {
+                                                                                             "field":  {
+                                                                                                           "Measure":  {
+                                                                                                                           "Expression":  {
+                                                                                                                                              "SourceRef":  {
+                                                                                                                                                                "Entity":  "Profit Measures"
+                                                                                                                                                            }
+                                                                                                                                          },
+                                                                                                                           "Property":  "Profit Share 2023"
+                                                                                                                       }
+                                                                                                       },
+                                                                                             "queryRef":  "Profit Measures.Profit Share 2023",
+                                                                                             "nativeQueryRef":  "Profit Share 2023"
+                                                                                         },
+                                                                                         {
+                                                                                             "field":  {
+                                                                                                           "Measure":  {
+                                                                                                                           "Expression":  {
+                                                                                                                                              "SourceRef":  {
+                                                                                                                                                                "Entity":  "Location Measures"
+                                                                                                                                                            }
+                                                                                                                                          },
+                                                                                                                           "Property":  "Gross Margin 2023"
+                                                                                                                       }
+                                                                                                       },
+                                                                                             "queryRef":  "Location Measures.Gross Margin 2023",
+                                                                                             "nativeQueryRef":  "Gross Margin 2023"
+                                                                                         }
+                                                                                     ]
+                                                                 }
+                                                },
+                                 "sortDefinition":  {
+                                                        "sort":  [
+                                                                     {
+                                                                         "field":  {
+                                                                                       "Measure":  {
+                                                                                                       "Expression":  {
+                                                                                                                          "SourceRef":  {
+                                                                                                                                            "Entity":  "Profit Measures"
+                                                                                                                                        }
+                                                                                                                      },
+                                                                                                       "Property":  "Top 10 Products Profit 2023"
+                                                                                                   }
+                                                                                   },
+                                                                         "direction":  "Descending"
+                                                                     }
+                                                                 ]
+                                                    }
+                             },
+                   "objects":  {
+                                   "dataPoint":  [
+                                                     {
+                                                         "properties":  {
+                                                                            "fill":  {
+                                                                                         "solid":  {
+                                                                                                       "color":  {
+                                                                                                                     "expr":  {
+                                                                                                                                  "Literal":  {
+                                                                                                                                                  "Value":  "'#1F4E79'"
+                                                                                                                                              }
+                                                                                                                              }
+                                                                                                                 }
+                                                                                                   }
+                                                                                     }
+                                                                        }
+                                                     }
+                                                 ],
+                                   "labels":  [
+                                                  {
+                                                      "properties":  {
+                                                                         "show":  {
+                                                                                      "expr":  {
+                                                                                                   "Literal":  {
+                                                                                                                   "Value":  "true"
+                                                                                                               }
+                                                                                               }
+                                                                                  }
+                                                                     }
+                                                  }
+                                              ]
+                               },
+                   "visualContainerObjects":  {
+                                                  "title":  [
+                                                                {
+                                                                    "properties":  {
+                                                                                       "show":  {
+                                                                                                    "expr":  {
+                                                                                                                 "Literal":  {
+                                                                                                                                 "Value":  "true"
+                                                                                                                             }
+                                                                                                             }
+                                                                                                },
+                                                                                       "text":  {
+                                                                                                    "expr":  {
+                                                                                                                 "Literal":  {
+                                                                                                                                 "Value":  "'Top 10 Products by Gross Profit (2023)'"
+                                                                                                                             }
+                                                                                                             }
+                                                                                                },
+                                                                                       "titleWrap":  {
+                                                                                                         "expr":  {
+                                                                                                                      "Literal":  {
+                                                                                                                                      "Value":  "true"
+                                                                                                                                  }
+                                                                                                                  }
+                                                                                                     }
+                                                                                   }
+                                                                }
+                                                            ],
+                                                  "subTitle":  [
+                                                                   {
+                                                                       "properties":  {
+                                                                                          "show":  {
+                                                                                                       "expr":  {
+                                                                                                                    "Literal":  {
+                                                                                                                                    "Value":  "false"
+                                                                                                                                }
+                                                                                                                }
+                                                                                                   }
+                                                                                      }
+                                                                   }
+                                                               ]
+                                              },
+                   "drillFilterOtherVisuals":  true
+               }
+}

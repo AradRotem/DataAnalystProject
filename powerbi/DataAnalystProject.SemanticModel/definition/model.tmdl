@@ -24,6 +24,7 @@ ref table LocalDateTable_b4816a4f-3ca5-42d6-bb21-34ad19bb062f
 ref table LocalDateTable_62b04ed9-154f-42e5-a12a-095c79d2f6df
 ref table MeasuresData
 ref table 'Location Measures'
+ref table 'Profit Measures'
 
 ref cultureInfo en-US
 
