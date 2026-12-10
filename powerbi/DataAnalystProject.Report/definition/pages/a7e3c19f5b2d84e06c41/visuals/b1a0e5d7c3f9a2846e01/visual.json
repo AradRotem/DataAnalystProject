@@ -6,7 +6,7 @@
                      "y":  10,
                      "z":  2000,
                      "height":  50,
-                     "width":  1130,
+                     "width":  880,
                      "tabOrder":  2000
                  },
     "visual":  {
@@ -24,7 +24,7 @@
                                                                                                                                         "fontSize":  "17pt",
                                                                                                                                         "color":  "#1f3864"
                                                                                                                                     },
-                                                                                                                      "value":  "Gross Profit Performance: Where Profit Comes From (Jan–Sep 2022 vs. 2023)"
+                                                                                                                      "value":  "Gross Profit Performance: Where Profit Comes From"
                                                                                                                   }
                                                                                                               ]
                                                                                              }

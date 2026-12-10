@@ -1,0 +1,26 @@
+table Period
+	lineageTag: 5d2c8e71-0f4a-4b93-a6e8-3c71d9b2f415
+
+	column Period
+		dataType: string
+		lineageTag: 9a41e6c2-7b38-4f05-8d1e-62f0c4a7b519
+		summarizeBy: none
+		sortByColumn: Sort
+		sourceColumn: [Period]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e3f7a215-c6d9-4a80-b4f2-8d15e09c3a62
+		summarizeBy: none
+		sourceColumn: [Sort]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Period = calculated
+		mode: import
+		source = DATATABLE ( "Period", STRING, "Sort", INTEGER, { { "Jan–Sep (like-for-like)", 1 }, { "All data (Jan 2022 – Sep 2023)", 2 } } )
+

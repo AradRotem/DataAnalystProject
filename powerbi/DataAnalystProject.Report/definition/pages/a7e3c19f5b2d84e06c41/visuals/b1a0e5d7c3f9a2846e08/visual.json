@@ -4,10 +4,10 @@
     "position":  {
                      "x":  1440,
                      "y":  95,
-                     "z":  9000,
+                     "z":  10000,
                      "height":  165,
                      "width":  450,
-                     "tabOrder":  9000
+                     "tabOrder":  10000
                  },
     "visual":  {
                    "visualType":  "card",
@@ -74,8 +74,13 @@
                                                                                                 },
                                                                                        "text":  {
                                                                                                     "expr":  {
-                                                                                                                 "Literal":  {
-                                                                                                                                 "Value":  "'Top Profit Product (2023)'"
+                                                                                                                 "Measure":  {
+                                                                                                                                 "Expression":  {
+                                                                                                                                                    "SourceRef":  {
+                                                                                                                                                                      "Entity":  "Profit Measures"
+                                                                                                                                                                  }
+                                                                                                                                                },
+                                                                                                                                 "Property":  "Card Product Title"
                                                                                                                              }
                                                                                                              }
                                                                                                 },

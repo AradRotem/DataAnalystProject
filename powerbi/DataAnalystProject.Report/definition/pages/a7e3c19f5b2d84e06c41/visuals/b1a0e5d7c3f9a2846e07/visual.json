@@ -4,10 +4,10 @@
     "position":  {
                      "x":  970,
                      "y":  95,
-                     "z":  8000,
+                     "z":  9000,
                      "height":  165,
                      "width":  450,
-                     "tabOrder":  8000
+                     "tabOrder":  9000
                  },
     "visual":  {
                    "visualType":  "card",
@@ -75,7 +75,7 @@
                                                                                        "text":  {
                                                                                                     "expr":  {
                                                                                                                  "Literal":  {
-                                                                                                                                 "Value":  "'Profit Growth vs. Revenue Growth'"
+                                                                                                                                 "Value":  "'Profit Growth vs. Revenue Growth (Jan–Sep)'"
                                                                                                                              }
                                                                                                              }
                                                                                                 },

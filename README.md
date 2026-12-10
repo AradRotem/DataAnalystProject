@@ -2,11 +2,11 @@
 
 ![Power BI](https://img.shields.io/badge/Power%20BI-Desktop-F2C811?logo=powerbi&logoColor=black)
 ![Power Query](https://img.shields.io/badge/Power%20Query-M-217346)
-![DAX](https://img.shields.io/badge/DAX-82%20measures-0078D4)
+![DAX](https://img.shields.io/badge/DAX-101%20measures-0078D4)
 ![Format](https://img.shields.io/badge/Format-PBIP%20%2B%20PBIX-6E6E6E)
 
 A two-page Power BI dashboard on **829,262 sales transactions** from **50 toy stores** across **29 Mexican cities** (Jan 2022 – Sep 2023).
-Both pages compare **Jan–Sep 2022 with Jan–Sep 2023**: the **Location** page covers store formats and cities, and the **Gross Profit** page shows where profit comes from and why margin fell.
+Both pages compare **Jan–Sep 2022 with Jan–Sep 2023**: the **Location** page covers store formats and cities, and the **Gross Profit** page shows where profit comes from and why margin fell. A **Period** slicer on the Gross Profit page switches to all available data (Jan 2022 – Sep 2023), including Oct–Dec 2022.
 
 Built as the final project of the **Data Analyst Program at the Hebrew University of Jerusalem**.
 
@@ -90,7 +90,7 @@ Full field-level documentation: [documentation/data_dictionary.md](documentation
 |---|---|
 | Power BI Desktop | Data model, report and visuals |
 | Power Query (M) | Data import, cleaning, type conversion, parameterised file paths |
-| DAX | 82 measures in three measure tables (base KPIs, Location page, Gross Profit page), including YoY time intelligence, ranking and dynamic text; calculated date columns |
+| DAX | 101 measures in three measure tables (base KPIs, Location page, Gross Profit page), including YoY time intelligence, ranking and dynamic text; calculated date columns |
 | PBIP / TMDL / PBIR | Text-based project format for Git version control |
 | Git & GitHub | Version control and portfolio publishing |
 
@@ -104,7 +104,7 @@ All preparation is done in Power Query:
 - **Products:** stripped the `$` symbol from cost and price text (`"$9.99 "`), then converted to a currency type.
 - **Calendar:** parsed `M/d/yyyy` text dates with the **en-US** locale (independent of regional settings), removed duplicates, and removed the error row created by the un-promoted header.
 - **Stores:** corrected the city name spelling `Cuidad de Mexico` → `Ciudad de Mexico`, and added a `Format Label` column (e.g. *Airport (3 stores)*) for chart axes.
-- **Calendar:** `Month Name` is sorted by `Month Number`, so months appear in calendar order.
+- **Calendar:** `Month Name` is sorted by `Month Number`, so months appear in calendar order. A `Year Quarter` column (e.g. *Q1 2022*), sorted by a hidden `Year Quarter Sort`, drives the quarterly chart.
 - **Portability:** every source query reads from one `DataFolder` parameter instead of a hard-coded path.
 - Validation on the raw data: no blank rows, duplicate sale IDs, orphan keys, non-positive units or dates outside the calendar.
 
@@ -123,7 +123,7 @@ Profiling of the raw data:
 ## Data Modeling
 
 A **star schema**: two fact tables (`sales`, `inventory`) share the `products` and `stores` dimensions, and `sales` is linked to a dedicated `calendar` table.
-All relationships are **many-to-one** with **single-direction** filtering. Base measures are kept in a separate `MeasuresData` table. The Location page has its own `Location Measures` table (46 measures), and the Gross Profit page has a `Profit Measures` table (18 measures). The Gross Profit page also reuses the Jan–Sep profit and margin measures from `Location Measures`, so both pages show the same numbers. **Do not delete `Location Measures`**: the Gross Profit page depends on it.
+All relationships are **many-to-one** with **single-direction** filtering. Base measures are kept in a separate `MeasuresData` table. The Location page has its own `Location Measures` table (46 measures), and the Gross Profit page has a `Profit Measures` table (37 measures). A small disconnected `Period` table feeds the Gross Profit page's period slicer and filters nothing by itself. The Gross Profit page also reuses the Jan–Sep profit and margin measures from `Location Measures`, so both pages show the same numbers. **Do not delete `Location Measures`**: the Gross Profit page depends on it.
 
 ```
               calendar
@@ -173,7 +173,9 @@ Source: [`Location Measures.tmdl`](powerbi/DataAnalystProject.SemanticModel/defi
 | KPI | Measure | Logic |
 |---|---|---|
 | Profit growth | `Gross Profit YoY $`, `Gross Profit YoY %` | `Gross Profit 2023 (Jan-Sep)` vs `Gross Profit 2022 (Jan-Sep)` |
-| Profit bridge | `Gross Profit (Jan-Sep)` | `CALCULATE([Gross Profit], KEEPFILTERS('calendar'[Month Number] <= 9))`, split by year and category in the waterfall |
+| Period switch | `Period Is All`, `Period Max Month` | Reads the `Period` slicer: last month included is 9 (Jan–Sep) or 12 (all data) |
+| Period-aware profit | `GP 2022 (Period)`, `GP 2023 (Period)`, `GP (Period)`, `Margin (Period)` | `CALCULATE([Gross Profit], 'calendar'[Year] = …, KEEPFILTERS('calendar'[Month Number] <= [Period Max Month]))` |
+| Quarterly trend | `GP (Period Months)` | Gross profit for the months in the selected period, by quarter and category |
 | Mix | `Profit Share 2023` | Profit ÷ profit with `ALLSELECTED(products)` |
 | Store efficiency | `Gross Profit per Store 2022`, `Gross Profit per Store 2023` | Jan–Sep profit ÷ stores in the selection |
 | Products | `Top 10 Products Profit 2023`, `Top Product`, `Top Product Profit Share` | `RANKX` over `ALLSELECTED(products[Product_Name])`; `TOPN(1, …)` |
@@ -203,25 +205,30 @@ Interactivity: slicers for **Product Category**, **Month** and **Store Location*
 
 ### Page 2 – Gross Profit (Where Profit Comes From)
 
-Compares **Jan–Sep 2022 with Jan–Sep 2023**. The Jan–Sep window is built into the measures, so no page filter is needed.
+A **Period** slicer controls the time window:
+
+- **Jan–Sep (like-for-like)**, the default: compares Jan–Sep 2022 with Jan–Sep 2023.
+- **All data (Jan 2022 – Sep 2023)**: includes Oct–Dec 2022. KPI cards show totals for the whole period, with a per-year split in the subtitle. Titles state which months are included.
+
+The profit-growth card always compares Jan–Sep, because 2023 has no Oct–Dec data.
 
 | # | Visual | Type | What it answers |
 |---|---|---|---|
 | 1–4 | KPI cards | Card | Gross profit 2023 (main KPI) with YoY change, gross margin with change in points, profit growth vs revenue growth, top profit product |
 | 5 | Monthly profit and margin | Column + line combo | Gross profit per month, 2022 vs 2023 (columns), with gross margin % for each year (lines) |
-| 6 | Profit bridge | Waterfall | How each category moved total profit from 2022 to 2023 |
+| 6 | Quarterly profit by category | Line chart | How each category's profit developed quarter by quarter (Q4 2022 appears in *All data* mode) |
 | 7 | Share of profit by category | Donut | Each category's share of 2023 profit; tooltip shows margin and YoY |
 | 8 | Top 10 products | Bar chart | The ten most profitable products in 2023 |
 | 9 | Profit per store by format | Clustered bar | Gross profit per store for each location type, 2022 vs 2023 |
 | 10 | Bottom line | Card (dynamic text) | One-sentence summary that updates with the filters |
 
-Interactivity: slicers for **Product Category** and **Store Location**, a **Reset Filters** button, and cross-filtering between visuals.
+Interactivity: slicers for **Period**, **Product Category** and **Store Location**, a **Reset Filters** button (it also returns the period to Jan–Sep), and cross-filtering between visuals.
 
 ## Dashboard Screenshots
 
 ### Gross Profit page
 
-![Gross Profit page: KPI cards, monthly gross profit and margin, profit bridge by category, share of profit by category, top 10 products, profit per store by format](screenshots/gross_profit.png)
+![Gross Profit page: KPI cards, monthly gross profit and margin, quarterly profit by category, share of profit by category, top 10 products, profit per store by format](screenshots/gross_profit.png)
 
 *Captured in Power BI Desktop after refreshing the PBIP from `data/raw/` (canvas at 55% zoom, no filters).*
 
@@ -259,9 +266,10 @@ Full analysis with supporting tables: [documentation/key_insights.md](documentat
 ### Gross Profit findings (Jan–Sep 2023 vs Jan–Sep 2022)
 
 1. **Profit lags revenue.** Gross profit rose **+16.0%** (+$252K, from $1.57M to **$1.82M**) while revenue rose +30.9%, so margin fell **3.3 points to 26.2%**.
-2. **Profit bridge.** Art & Crafts added **+$336K**, Sports & Outdoors +$66K, Games +$34K and Toys +$27K. **Electronics removed −$210K**.
-3. **New profit mix.** Art & Crafts now earns the largest share of profit (**26.3%**), ahead of Toys (25.8%), Electronics (17.9%), Games (16.2%) and Sports & Outdoors (13.7%).
-4. **Top product.** *Colorbuds* is the most profitable product in 2023 (12.8% of profit, at a 53.4% margin).
+2. **Category shift.** Art & Crafts added **+$336K**, Sports & Outdoors +$66K, Games +$34K and Toys +$27K. **Electronics removed −$210K**.
+3. **When it happened.** Electronics profit fell in every quarter, from $200K in Q1 2022 to $101K in Q3 2023. Art & Crafts jumped in Q4 2022 ($54K → $128K) and stayed above $155K in every quarter of 2023.
+4. **New profit mix.** Art & Crafts now earns the largest share of profit (**26.3%**), ahead of Toys (25.8%), Electronics (17.9%), Games (16.2%) and Sports & Outdoors (13.7%).
+5. **Top product.** *Colorbuds* is the most profitable product in 2023 (12.8% of profit, at a 53.4% margin).
 
 ### Location findings (Jan–Sep 2023 vs Jan–Sep 2022)
 
@@ -372,7 +380,7 @@ If you open the `.pbip` and the visuals are empty or show errors, refresh the da
 ### Step 3 – Explore the dashboard
 
 - Use the **slicers** at the top of each page (category, location, month) to filter. **Reset Filters** clears them.
-- Click a **bar**, **donut slice** or **waterfall step** to cross-filter the other visuals on the page. Click it again to clear the filter.
+- Click a **bar**, **donut slice** or **line point** to cross-filter the other visuals on the page. Click it again to clear the filter.
 - Hover over any data point for a tooltip with exact values. On the Gross Profit donut, the tooltip also shows margin and YoY change.
 
 ## How to Configure the Data Source
@@ -425,7 +433,7 @@ Avoid *Publish to web* unless you intend everything in the model to be public.
 
 ## Limitations
 
-- **Partial year:** 2023 covers Jan–Sep only, so both pages compare Jan–Sep with Jan–Sep. Oct–Dec 2022 (including the December peak) is not shown in the report.
+- **Partial year:** 2023 covers Jan–Sep only, so year-over-year comparisons use Jan–Sep. The Gross Profit page's *All data* mode shows Oct–Dec 2022 (including the December peak), but those months have no 2023 counterpart.
 - **Static prices:** each product has one cost and price, with no history, discounts or returns.
 - **Inventory** is an undated snapshot, so it cannot be analysed over time. The report has no inventory page.
 - **Gross profit only:** profit is revenue minus product cost. There is no data on rent, staff or other operating costs, so net profit cannot be calculated.

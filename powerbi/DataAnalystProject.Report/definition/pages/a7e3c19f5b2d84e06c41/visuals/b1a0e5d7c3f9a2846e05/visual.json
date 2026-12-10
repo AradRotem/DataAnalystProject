@@ -4,10 +4,10 @@
     "position":  {
                      "x":  30,
                      "y":  95,
-                     "z":  6000,
+                     "z":  7000,
                      "height":  165,
                      "width":  450,
-                     "tabOrder":  6000
+                     "tabOrder":  7000
                  },
     "visual":  {
                    "visualType":  "card",
@@ -20,14 +20,14 @@
                                                                                                          "Measure":  {
                                                                                                                          "Expression":  {
                                                                                                                                             "SourceRef":  {
-                                                                                                                                                              "Entity":  "Location Measures"
+                                                                                                                                                              "Entity":  "Profit Measures"
                                                                                                                                                           }
                                                                                                                                         },
-                                                                                                                         "Property":  "Gross Profit 2023 (Jan-Sep)"
+                                                                                                                         "Property":  "GP (Period)"
                                                                                                                      }
                                                                                                      },
-                                                                                           "queryRef":  "Location Measures.Gross Profit 2023 (Jan-Sep)",
-                                                                                           "nativeQueryRef":  "Gross Profit 2023 (Jan-Sep)"
+                                                                                           "queryRef":  "Profit Measures.GP (Period)",
+                                                                                           "nativeQueryRef":  "GP (Period)"
                                                                                        }
                                                                                    ]
                                                                }
@@ -74,8 +74,13 @@
                                                                                                 },
                                                                                        "text":  {
                                                                                                     "expr":  {
-                                                                                                                 "Literal":  {
-                                                                                                                                 "Value":  "'Gross Profit (Jan–Sep 2023) · MAIN KPI'"
+                                                                                                                 "Measure":  {
+                                                                                                                                 "Expression":  {
+                                                                                                                                                    "SourceRef":  {
+                                                                                                                                                                      "Entity":  "Profit Measures"
+                                                                                                                                                                  }
+                                                                                                                                                },
+                                                                                                                                 "Property":  "Card Profit Title"
                                                                                                                              }
                                                                                                              }
                                                                                                 },

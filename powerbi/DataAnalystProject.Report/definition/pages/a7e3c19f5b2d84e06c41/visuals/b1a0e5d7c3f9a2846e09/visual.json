@@ -4,10 +4,10 @@
     "position":  {
                      "x":  30,
                      "y":  280,
-                     "z":  10000,
+                     "z":  11000,
                      "height":  380,
                      "width":  1130,
-                     "tabOrder":  10000
+                     "tabOrder":  11000
                  },
     "visual":  {
                    "visualType":  "lineClusteredColumnComboChart",
@@ -39,28 +39,28 @@
                                                                                                     "Measure":  {
                                                                                                                     "Expression":  {
                                                                                                                                        "SourceRef":  {
-                                                                                                                                                         "Entity":  "Location Measures"
+                                                                                                                                                         "Entity":  "Profit Measures"
                                                                                                                                                      }
                                                                                                                                    },
-                                                                                                                    "Property":  "Gross Profit 2022 (Jan-Sep)"
+                                                                                                                    "Property":  "GP 2022 (Period)"
                                                                                                                 }
                                                                                                 },
-                                                                                      "queryRef":  "Location Measures.Gross Profit 2022 (Jan-Sep)",
-                                                                                      "nativeQueryRef":  "Gross Profit 2022 (Jan-Sep)"
+                                                                                      "queryRef":  "Profit Measures.GP 2022 (Period)",
+                                                                                      "nativeQueryRef":  "GP 2022 (Period)"
                                                                                   },
                                                                                   {
                                                                                       "field":  {
                                                                                                     "Measure":  {
                                                                                                                     "Expression":  {
                                                                                                                                        "SourceRef":  {
-                                                                                                                                                         "Entity":  "Location Measures"
+                                                                                                                                                         "Entity":  "Profit Measures"
                                                                                                                                                      }
                                                                                                                                    },
-                                                                                                                    "Property":  "Gross Profit 2023 (Jan-Sep)"
+                                                                                                                    "Property":  "GP 2023 (Period)"
                                                                                                                 }
                                                                                                 },
-                                                                                      "queryRef":  "Location Measures.Gross Profit 2023 (Jan-Sep)",
-                                                                                      "nativeQueryRef":  "Gross Profit 2023 (Jan-Sep)"
+                                                                                      "queryRef":  "Profit Measures.GP 2023 (Period)",
+                                                                                      "nativeQueryRef":  "GP 2023 (Period)"
                                                                                   }
                                                                               ]
                                                           },
@@ -71,28 +71,28 @@
                                                                                                      "Measure":  {
                                                                                                                      "Expression":  {
                                                                                                                                         "SourceRef":  {
-                                                                                                                                                          "Entity":  "Location Measures"
+                                                                                                                                                          "Entity":  "Profit Measures"
                                                                                                                                                       }
                                                                                                                                     },
-                                                                                                                     "Property":  "Gross Margin 2022"
+                                                                                                                     "Property":  "Margin 2022 (Period)"
                                                                                                                  }
                                                                                                  },
-                                                                                       "queryRef":  "Location Measures.Gross Margin 2022",
-                                                                                       "nativeQueryRef":  "Gross Margin 2022"
+                                                                                       "queryRef":  "Profit Measures.Margin 2022 (Period)",
+                                                                                       "nativeQueryRef":  "Margin 2022 (Period)"
                                                                                    },
                                                                                    {
                                                                                        "field":  {
                                                                                                      "Measure":  {
                                                                                                                      "Expression":  {
                                                                                                                                         "SourceRef":  {
-                                                                                                                                                          "Entity":  "Location Measures"
+                                                                                                                                                          "Entity":  "Profit Measures"
                                                                                                                                                       }
                                                                                                                                     },
-                                                                                                                     "Property":  "Gross Margin 2023"
+                                                                                                                     "Property":  "Margin 2023 (Period)"
                                                                                                                  }
                                                                                                  },
-                                                                                       "queryRef":  "Location Measures.Gross Margin 2023",
-                                                                                       "nativeQueryRef":  "Gross Margin 2023"
+                                                                                       "queryRef":  "Profit Measures.Margin 2023 (Period)",
+                                                                                       "nativeQueryRef":  "Margin 2023 (Period)"
                                                                                    }
                                                                                ]
                                                            }
@@ -119,7 +119,7 @@
                                    "dataPoint":  [
                                                      {
                                                          "selector":  {
-                                                                          "metadata":  "Location Measures.Gross Profit 2022 (Jan-Sep)"
+                                                                          "metadata":  "Profit Measures.GP 2022 (Period)"
                                                                       },
                                                          "properties":  {
                                                                             "fill":  {
@@ -137,7 +137,7 @@
                                                      },
                                                      {
                                                          "selector":  {
-                                                                          "metadata":  "Location Measures.Gross Profit 2023 (Jan-Sep)"
+                                                                          "metadata":  "Profit Measures.GP 2023 (Period)"
                                                                       },
                                                          "properties":  {
                                                                             "fill":  {
@@ -155,7 +155,7 @@
                                                      },
                                                      {
                                                          "selector":  {
-                                                                          "metadata":  "Location Measures.Gross Margin 2022"
+                                                                          "metadata":  "Profit Measures.Margin 2022 (Period)"
                                                                       },
                                                          "properties":  {
                                                                             "fill":  {
@@ -173,7 +173,7 @@
                                                      },
                                                      {
                                                          "selector":  {
-                                                                          "metadata":  "Location Measures.Gross Margin 2023"
+                                                                          "metadata":  "Profit Measures.Margin 2023 (Period)"
                                                                       },
                                                          "properties":  {
                                                                             "fill":  {
@@ -217,8 +217,13 @@
                                                                                                 },
                                                                                        "text":  {
                                                                                                     "expr":  {
-                                                                                                                 "Literal":  {
-                                                                                                                                 "Value":  "'Monthly Gross Profit (columns) and Gross Margin % (lines): 2022 vs 2023'"
+                                                                                                                 "Measure":  {
+                                                                                                                                 "Expression":  {
+                                                                                                                                                    "SourceRef":  {
+                                                                                                                                                                      "Entity":  "Profit Measures"
+                                                                                                                                                                  }
+                                                                                                                                                },
+                                                                                                                                 "Property":  "Monthly Chart Title"
                                                                                                                              }
                                                                                                              }
                                                                                                 },

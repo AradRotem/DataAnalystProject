@@ -4,10 +4,10 @@
     "position":  {
                      "x":  1270,
                      "y":  680,
-                     "z":  14000,
+                     "z":  15000,
                      "height":  300,
                      "width":  620,
-                     "tabOrder":  14000
+                     "tabOrder":  15000
                  },
     "visual":  {
                    "visualType":  "clusteredBarChart",
@@ -149,8 +149,13 @@
                                                                                                 },
                                                                                        "text":  {
                                                                                                     "expr":  {
-                                                                                                                 "Literal":  {
-                                                                                                                                 "Value":  "'Gross Profit per Store by Format: 2022 vs 2023'"
+                                                                                                                 "Measure":  {
+                                                                                                                                 "Expression":  {
+                                                                                                                                                    "SourceRef":  {
+                                                                                                                                                                      "Entity":  "Profit Measures"
+                                                                                                                                                                  }
+                                                                                                                                                },
+                                                                                                                                 "Property":  "Store Chart Title"
                                                                                                                              }
                                                                                                              }
                                                                                                 },

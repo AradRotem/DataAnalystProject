@@ -4,13 +4,13 @@
     "position":  {
                      "x":  1180,
                      "y":  280,
-                     "z":  11000,
+                     "z":  12000,
                      "height":  380,
                      "width":  710,
-                     "tabOrder":  11000
+                     "tabOrder":  12000
                  },
     "visual":  {
-                   "visualType":  "waterfallChart",
+                   "visualType":  "lineChart",
                    "query":  {
                                  "queryState":  {
                                                     "Category":  {
@@ -23,34 +23,34 @@
                                                                                                                                                                "Entity":  "calendar"
                                                                                                                                                            }
                                                                                                                                          },
-                                                                                                                          "Property":  "Year"
+                                                                                                                          "Property":  "Year Quarter"
                                                                                                                       }
                                                                                                        },
-                                                                                             "queryRef":  "calendar.Year",
-                                                                                             "nativeQueryRef":  "Year",
+                                                                                             "queryRef":  "calendar.Year Quarter",
+                                                                                             "nativeQueryRef":  "Year Quarter",
                                                                                              "active":  true
                                                                                          }
                                                                                      ]
                                                                  },
-                                                    "Breakdown":  {
-                                                                      "projections":  [
-                                                                                          {
-                                                                                              "field":  {
-                                                                                                            "Column":  {
-                                                                                                                           "Expression":  {
-                                                                                                                                              "SourceRef":  {
-                                                                                                                                                                "Entity":  "products"
-                                                                                                                                                            }
-                                                                                                                                          },
-                                                                                                                           "Property":  "Product_Category"
-                                                                                                                       }
-                                                                                                        },
-                                                                                              "queryRef":  "products.Product_Category",
-                                                                                              "nativeQueryRef":  "Product_Category",
-                                                                                              "active":  true
-                                                                                          }
-                                                                                      ]
-                                                                  },
+                                                    "Series":  {
+                                                                   "projections":  [
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Column":  {
+                                                                                                                        "Expression":  {
+                                                                                                                                           "SourceRef":  {
+                                                                                                                                                             "Entity":  "products"
+                                                                                                                                                         }
+                                                                                                                                       },
+                                                                                                                        "Property":  "Product_Category"
+                                                                                                                    }
+                                                                                                     },
+                                                                                           "queryRef":  "products.Product_Category",
+                                                                                           "nativeQueryRef":  "Product_Category",
+                                                                                           "active":  true
+                                                                                       }
+                                                                                   ]
+                                                               },
                                                     "Y":  {
                                                               "projections":  [
                                                                                   {
@@ -61,18 +61,55 @@
                                                                                                                                                          "Entity":  "Profit Measures"
                                                                                                                                                      }
                                                                                                                                    },
-                                                                                                                    "Property":  "Gross Profit (Jan-Sep)"
+                                                                                                                    "Property":  "GP (Period Months)"
                                                                                                                 }
                                                                                                 },
-                                                                                      "queryRef":  "Profit Measures.Gross Profit (Jan-Sep)",
-                                                                                      "nativeQueryRef":  "Gross Profit (Jan-Sep)"
+                                                                                      "queryRef":  "Profit Measures.GP (Period Months)",
+                                                                                      "nativeQueryRef":  "GP (Period Months)"
                                                                                   }
                                                                               ]
                                                           }
-                                                }
+                                                },
+                                 "sortDefinition":  {
+                                                        "sort":  [
+                                                                     {
+                                                                         "field":  {
+                                                                                       "Column":  {
+                                                                                                      "Expression":  {
+                                                                                                                         "SourceRef":  {
+                                                                                                                                           "Entity":  "calendar"
+                                                                                                                                       }
+                                                                                                                     },
+                                                                                                      "Property":  "Year Quarter"
+                                                                                                  }
+                                                                                   },
+                                                                         "direction":  "Ascending"
+                                                                     }
+                                                                 ]
+                                                    }
                              },
                    "objects":  {
-                                   "labels":  [
+                                   "lineStyles":  [
+                                                      {
+                                                          "properties":  {
+                                                                             "strokeWidth":  {
+                                                                                                 "expr":  {
+                                                                                                              "Literal":  {
+                                                                                                                              "Value":  "3L"
+                                                                                                                          }
+                                                                                                          }
+                                                                                             },
+                                                                             "showMarker":  {
+                                                                                                "expr":  {
+                                                                                                             "Literal":  {
+                                                                                                                             "Value":  "true"
+                                                                                                                         }
+                                                                                                         }
+                                                                                            }
+                                                                         }
+                                                      }
+                                                  ],
+                                   "legend":  [
                                                   {
                                                       "properties":  {
                                                                          "show":  {
@@ -81,10 +118,30 @@
                                                                                                                    "Value":  "true"
                                                                                                                }
                                                                                                }
-                                                                                  }
+                                                                                  },
+                                                                         "position":  {
+                                                                                          "expr":  {
+                                                                                                       "Literal":  {
+                                                                                                                       "Value":  "'Top'"
+                                                                                                                   }
+                                                                                                   }
+                                                                                      }
                                                                      }
                                                   }
-                                              ]
+                                              ],
+                                   "categoryAxis":  [
+                                                        {
+                                                            "properties":  {
+                                                                               "concatenateLabels":  {
+                                                                                                         "expr":  {
+                                                                                                                      "Literal":  {
+                                                                                                                                      "Value":  "false"
+                                                                                                                                  }
+                                                                                                                  }
+                                                                                                     }
+                                                                           }
+                                                        }
+                                                    ]
                                },
                    "visualContainerObjects":  {
                                                   "title":  [
@@ -99,8 +156,13 @@
                                                                                                 },
                                                                                        "text":  {
                                                                                                     "expr":  {
-                                                                                                                 "Literal":  {
-                                                                                                                                 "Value":  "'Profit Bridge: Jan–Sep 2022 → 2023 by Category'"
+                                                                                                                 "Measure":  {
+                                                                                                                                 "Expression":  {
+                                                                                                                                                    "SourceRef":  {
+                                                                                                                                                                      "Entity":  "Profit Measures"
+                                                                                                                                                                  }
+                                                                                                                                                },
+                                                                                                                                 "Property":  "Quarterly Chart Title"
                                                                                                                              }
                                                                                                              }
                                                                                                 },

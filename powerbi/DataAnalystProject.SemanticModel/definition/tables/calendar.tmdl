@@ -60,6 +60,21 @@ table calendar
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Year Quarter Sort' = YEAR('Calendar'[Date]) * 10 + QUARTER('Calendar'[Date])
+		isHidden
+		formatString: 0
+		lineageTag: 3b7e1d9f-6a24-4c58-9e0b-7f2a4c6e8d31
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Quarter' = "Q" & QUARTER('Calendar'[Date]) & " " & YEAR('Calendar'[Date])
+		lineageTag: 8c4f2a6e-1d93-4b07-a5e8-2d6f9b1c3e42
+		summarizeBy: none
+		sortByColumn: 'Year Quarter Sort'
+
+		annotation SummarizationSetBy = Automatic
+
 	partition calendar = m
 		mode: import
 		source =

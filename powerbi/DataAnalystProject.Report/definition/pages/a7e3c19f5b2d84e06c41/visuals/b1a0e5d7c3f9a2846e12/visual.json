@@ -4,10 +4,10 @@
     "position":  {
                      "x":  650,
                      "y":  680,
-                     "z":  13000,
+                     "z":  14000,
                      "height":  300,
                      "width":  600,
-                     "tabOrder":  13000
+                     "tabOrder":  14000
                  },
     "visual":  {
                    "visualType":  "clusteredBarChart",
@@ -42,11 +42,11 @@
                                                                                                                                                          "Entity":  "Profit Measures"
                                                                                                                                                      }
                                                                                                                                    },
-                                                                                                                    "Property":  "Top 10 Products Profit 2023"
+                                                                                                                    "Property":  "Top 10 Products Profit"
                                                                                                                 }
                                                                                                 },
-                                                                                      "queryRef":  "Profit Measures.Top 10 Products Profit 2023",
-                                                                                      "nativeQueryRef":  "Top 10 Products Profit 2023"
+                                                                                      "queryRef":  "Profit Measures.Top 10 Products Profit",
+                                                                                      "nativeQueryRef":  "Top 10 Products Profit"
                                                                                   }
                                                                               ]
                                                           },
@@ -60,25 +60,25 @@
                                                                                                                                                                 "Entity":  "Profit Measures"
                                                                                                                                                             }
                                                                                                                                           },
-                                                                                                                           "Property":  "Profit Share 2023"
+                                                                                                                           "Property":  "Profit Share (Period)"
                                                                                                                        }
                                                                                                        },
-                                                                                             "queryRef":  "Profit Measures.Profit Share 2023",
-                                                                                             "nativeQueryRef":  "Profit Share 2023"
+                                                                                             "queryRef":  "Profit Measures.Profit Share (Period)",
+                                                                                             "nativeQueryRef":  "Profit Share (Period)"
                                                                                          },
                                                                                          {
                                                                                              "field":  {
                                                                                                            "Measure":  {
                                                                                                                            "Expression":  {
                                                                                                                                               "SourceRef":  {
-                                                                                                                                                                "Entity":  "Location Measures"
+                                                                                                                                                                "Entity":  "Profit Measures"
                                                                                                                                                             }
                                                                                                                                           },
-                                                                                                                           "Property":  "Gross Margin 2023"
+                                                                                                                           "Property":  "Margin (Period)"
                                                                                                                        }
                                                                                                        },
-                                                                                             "queryRef":  "Location Measures.Gross Margin 2023",
-                                                                                             "nativeQueryRef":  "Gross Margin 2023"
+                                                                                             "queryRef":  "Profit Measures.Margin (Period)",
+                                                                                             "nativeQueryRef":  "Margin (Period)"
                                                                                          }
                                                                                      ]
                                                                  }
@@ -93,7 +93,7 @@
                                                                                                                                             "Entity":  "Profit Measures"
                                                                                                                                         }
                                                                                                                       },
-                                                                                                       "Property":  "Top 10 Products Profit 2023"
+                                                                                                       "Property":  "Top 10 Products Profit"
                                                                                                    }
                                                                                    },
                                                                          "direction":  "Descending"
@@ -146,8 +146,13 @@
                                                                                                 },
                                                                                        "text":  {
                                                                                                     "expr":  {
-                                                                                                                 "Literal":  {
-                                                                                                                                 "Value":  "'Top 10 Products by Gross Profit (2023)'"
+                                                                                                                 "Measure":  {
+                                                                                                                                 "Expression":  {
+                                                                                                                                                    "SourceRef":  {
+                                                                                                                                                                      "Entity":  "Profit Measures"
+                                                                                                                                                                  }
+                                                                                                                                                },
+                                                                                                                                 "Property":  "Top 10 Title"
                                                                                                                              }
                                                                                                              }
                                                                                                 },

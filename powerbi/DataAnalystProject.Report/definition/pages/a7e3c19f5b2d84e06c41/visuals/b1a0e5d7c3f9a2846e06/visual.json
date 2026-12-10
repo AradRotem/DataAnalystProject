@@ -4,10 +4,10 @@
     "position":  {
                      "x":  500,
                      "y":  95,
-                     "z":  7000,
+                     "z":  8000,
                      "height":  165,
                      "width":  450,
-                     "tabOrder":  7000
+                     "tabOrder":  8000
                  },
     "visual":  {
                    "visualType":  "card",
@@ -20,14 +20,14 @@
                                                                                                          "Measure":  {
                                                                                                                          "Expression":  {
                                                                                                                                             "SourceRef":  {
-                                                                                                                                                              "Entity":  "Location Measures"
+                                                                                                                                                              "Entity":  "Profit Measures"
                                                                                                                                                           }
                                                                                                                                         },
-                                                                                                                         "Property":  "Gross Margin 2023"
+                                                                                                                         "Property":  "Margin (Period)"
                                                                                                                      }
                                                                                                      },
-                                                                                           "queryRef":  "Location Measures.Gross Margin 2023",
-                                                                                           "nativeQueryRef":  "Gross Margin 2023"
+                                                                                           "queryRef":  "Profit Measures.Margin (Period)",
+                                                                                           "nativeQueryRef":  "Margin (Period)"
                                                                                        }
                                                                                    ]
                                                                }
@@ -74,8 +74,13 @@
                                                                                                 },
                                                                                        "text":  {
                                                                                                     "expr":  {
-                                                                                                                 "Literal":  {
-                                                                                                                                 "Value":  "'Gross Margin (Jan–Sep 2023)'"
+                                                                                                                 "Measure":  {
+                                                                                                                                 "Expression":  {
+                                                                                                                                                    "SourceRef":  {
+                                                                                                                                                                      "Entity":  "Profit Measures"
+                                                                                                                                                                  }
+                                                                                                                                                },
+                                                                                                                                 "Property":  "Card Margin Title"
                                                                                                                              }
                                                                                                              }
                                                                                                 },
