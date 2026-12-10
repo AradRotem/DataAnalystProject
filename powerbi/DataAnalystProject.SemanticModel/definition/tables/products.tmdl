@@ -48,6 +48,56 @@ table products
 
 		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
 
+	column 'Price Tier' =
+			SWITCH (
+			    TRUE (),
+			    products[Product_Price] < 10, "Under $10",
+			    products[Product_Price] < 15, "$10 – $14.99",
+			    "$15 and up"
+			)
+		lineageTag: 4e8a1c3d-7b25-4f90-a6d1-2c9e5f8b7a14
+		summarizeBy: none
+		sortByColumn: 'Price Tier Sort'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Price Tier Sort' = IF ( products[Product_Price] < 10, 1, IF ( products[Product_Price] < 15, 2, 3 ) )
+		isHidden
+		formatString: 0
+		lineageTag: 9b3f6d2e-1a47-4c85-b0e3-7d5a2f9c1e68
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Margin %' = DIVIDE ( products[Product_Price] - products[Product_Cost], products[Product_Price] )
+		isHidden
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 2d7c9e4f-8b31-4a56-9f02-6e1b3c8d5a27
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Margin Tier' =
+			VAR m = products[Product Margin %]
+			RETURN
+			    SWITCH ( TRUE (), m < 0.25, "Low (under 25%)", m < 0.40, "Medium (25–40%)", "High (40% and up)" )
+		lineageTag: 7f1e3b5a-6c98-4d24-8e7f-1a4c6d9b2e53
+		summarizeBy: none
+		sortByColumn: 'Margin Tier Sort'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Margin Tier Sort' =
+			VAR m = products[Product Margin %]
+			RETURN
+			    IF ( m < 0.25, 1, IF ( m < 0.40, 2, 3 ) )
+		isHidden
+		formatString: 0
+		lineageTag: 5a2d8f1c-3e69-4b07-a4c5-8f9e2b6d1c34
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	partition products = m
 		mode: import
 		source =

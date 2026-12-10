@@ -8,7 +8,7 @@
 A two-page Power BI dashboard on **829,262 sales transactions** from **50 toy stores** across **29 Mexican cities** (Jan 2022 – Sep 2023).
 Both pages compare **Jan–Sep 2022 with Jan–Sep 2023**: the **Location** page covers store formats and cities, and the **Gross Profit** page shows where profit comes from and why margin fell. A **Period** slicer on the Gross Profit page switches to all available data (Jan 2022 – Sep 2023), including Oct–Dec 2022.
 
-Built as the final project of the **Data Analyst Program at the Hebrew University of Jerusalem**.
+Built by **Bar Ayash, Alex Victorov and Arad Rotem** as the final project of the **Data Analyst Program at the Hebrew University of Jerusalem**.
 
 > ### ⬇️ [Download the dashboard + data (.zip, ~13 MB)](https://github.com/AradRotem/DataAnalystProject/releases/latest/download/DataAnalystProject.zip)
 > One download with the Power BI report **and** all 6 source tables (CSV).
@@ -41,7 +41,7 @@ Built as the final project of the **Data Analyst Program at the Hebrew Universit
 18. [How to Modify the Project](#how-to-modify-the-project)
 19. [Limitations](#limitations)
 20. [Future Improvements](#future-improvements)
-21. [Author](#author)
+21. [Authors](#authors)
 
 ---
 
@@ -104,6 +104,7 @@ All preparation is done in Power Query:
 - **Products:** stripped the `$` symbol from cost and price text (`"$9.99 "`), then converted to a currency type.
 - **Calendar:** parsed `M/d/yyyy` text dates with the **en-US** locale (independent of regional settings), removed duplicates, and removed the error row created by the un-promoted header.
 - **Stores:** corrected the city name spelling `Cuidad de Mexico` → `Ciudad de Mexico`, and added a `Format Label` column (e.g. *Airport (3 stores)*) for chart axes.
+- **Products:** calculated columns group the 35 products into a **Price Tier** (*Under $10*, *$10 – $14.99*, *$15 and up*: 11 / 10 / 14 products) and a **Margin Tier** based on (price − cost) / price (*Low* under 25%, *Medium* 25–40%, *High* 40% and up: 13 / 11 / 11 products). Hidden sort columns keep the tiers in order.
 - **Calendar:** `Month Name` is sorted by `Month Number`, so months appear in calendar order. A `Year Quarter` column (e.g. *Q1 2022*), sorted by a hidden `Year Quarter Sort`, drives the quarterly chart.
 - **Portability:** every source query reads from one `DataFolder` parameter instead of a hard-coded path.
 - Validation on the raw data: no blank rows, duplicate sale IDs, orphan keys, non-positive units or dates outside the calendar.
@@ -222,9 +223,15 @@ The profit-growth card always compares Jan–Sep, because 2023 has no Oct–Dec 
 | 9 | Profit per store by format | Clustered bar | Gross profit per store for each location type, 2022 vs 2023 |
 | 10 | Bottom line | Card (dynamic text) | One-sentence summary that updates with the filters |
 
-Interactivity: slicers for **Period**, **Product Category** and **Store Location**, a **Reset Filters** button (it also returns the period to Jan–Sep), and cross-filtering between visuals.
+Interactivity: slicers for **Period**, **Product Category**, **Price Tier**, **Product Margin Tier** and **Store Location**, a **Reset Filters** button, and cross-filtering between visuals.
+
+The page's own filters are product-focused (what is sold, at what price and margin), so they don't repeat the store and city analysis of the Location page.
 
 ## Dashboard Screenshots
+
+### Location page
+
+![Location page: KPI cards, revenue by store format, revenue per store, store size vs growth scatter, top 6 cities, store outlier watchlist](screenshots/location.png)
 
 ### Gross Profit page
 
@@ -269,7 +276,8 @@ Full analysis with supporting tables: [documentation/key_insights.md](documentat
 2. **Category shift.** Art & Crafts added **+$336K**, Sports & Outdoors +$66K, Games +$34K and Toys +$27K. **Electronics removed −$210K**.
 3. **When it happened.** Electronics profit fell in every quarter, from $200K in Q1 2022 to $101K in Q3 2023. Art & Crafts jumped in Q4 2022 ($54K → $128K) and stayed above $155K in every quarter of 2023.
 4. **New profit mix.** Art & Crafts now earns the largest share of profit (**26.3%**), ahead of Toys (25.8%), Electronics (17.9%), Games (16.2%) and Sports & Outdoors (13.7%).
-5. **Top product.** *Colorbuds* is the most profitable product in 2023 (12.8% of profit, at a 53.4% margin).
+5. **Low-margin products grew fastest.** Products with a margin under 25% grew gross profit **+45.1%** (revenue +53.7%), against +16.0% for all products, at a margin of only 13.1%. Faster growth of these products is one reason overall margin fell.
+6. **Top product.** *Colorbuds* is the most profitable product in 2023 (12.8% of profit, at a 53.4% margin).
 
 ### Location findings (Jan–Sep 2023 vs Jan–Sep 2022)
 
@@ -313,6 +321,7 @@ DataAnalystProject/
 │   └── DataAnalystProject.SemanticModel/  # Semantic model: tables, M queries, DAX (TMDL)
 │
 ├── screenshots/
+│   ├── location.png                       # Location page captured in Power BI Desktop
 │   └── gross_profit.png                   # Gross Profit page captured in Power BI Desktop
 │
 ├── documentation/
@@ -443,22 +452,19 @@ Avoid *Publish to web* unless you intend everything in the model to be public.
 
 ## Future Improvements
 
-- Add screenshots of the Location page, the data model and the Power Query steps.
+- Add screenshots of the data model and the Power Query steps.
 - Apply percentage formats to the ratio measures in `MeasuresData`.
 - Mark `calendar` as a date table and turn off *Auto date/time*.
-- Add a second page for inventory analysis (out-of-stock rate by category and store, days of cover).
 - Publish to Power BI Service with scheduled refresh.
 
-## Author
+## Authors
 
-**Arad Rotem**: Data Analyst
-Data Analyst Program, Hebrew University of Jerusalem
+This project was built jointly by a team of three, as the final project of the Data Analyst Program at the Hebrew University of Jerusalem:
 
-- GitHub: [@AradRotem](https://github.com/AradRotem)
-
-**Location page:** [@BarAyash](https://github.com/BarAyash)
-**Gross Profit page:** [@AradRotem](https://github.com/AradRotem)
+- **Bar Ayash**: GitHub [@BarAyash](https://github.com/BarAyash)
+- **Alex Victorov**
+- **Arad Rotem**: GitHub [@AradRotem](https://github.com/AradRotem)
 
 ---
 
-*Dataset: Maven Analytics, Mexico Toy Sales (Public Domain). No license has yet been chosen for the author's own work (report, model and documentation). Until one is added, all rights are reserved by the author.*
+*Dataset: Maven Analytics, Mexico Toy Sales (Public Domain). No license has yet been chosen for the authors' own work (report, model and documentation). Until one is added, all rights are reserved by the authors.*

@@ -1,0 +1,87 @@
+{
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+    "name":  "b1a0e5d7c3f9a2846e16",
+    "position":  {
+                     "x":  1064,
+                     "y":  8,
+                     "z":  5000,
+                     "height":  72,
+                     "width":  220,
+                     "tabOrder":  5000
+                 },
+    "visual":  {
+                   "visualType":  "slicer",
+                   "query":  {
+                                 "queryState":  {
+                                                    "Values":  {
+                                                                   "projections":  [
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Column":  {
+                                                                                                                        "Expression":  {
+                                                                                                                                           "SourceRef":  {
+                                                                                                                                                             "Entity":  "products"
+                                                                                                                                                         }
+                                                                                                                                       },
+                                                                                                                        "Property":  "Price Tier"
+                                                                                                                    }
+                                                                                                     },
+                                                                                           "queryRef":  "products.Price Tier",
+                                                                                           "nativeQueryRef":  "Price Tier",
+                                                                                           "active":  true
+                                                                                       }
+                                                                                   ]
+                                                               }
+                                                }
+                             },
+                   "objects":  {
+                                   "header":  [
+                                                  {
+                                                      "properties":  {
+                                                                         "show":  {
+                                                                                      "expr":  {
+                                                                                                   "Literal":  {
+                                                                                                                   "Value":  "true"
+                                                                                                               }
+                                                                                               }
+                                                                                  },
+                                                                         "text":  {
+                                                                                      "expr":  {
+                                                                                                   "Literal":  {
+                                                                                                                   "Value":  "'Price Tier'"
+                                                                                                               }
+                                                                                               }
+                                                                                  }
+                                                                     }
+                                                  }
+                                              ],
+                                   "data":  [
+                                                {
+                                                    "properties":  {
+                                                                       "mode":  {
+                                                                                    "expr":  {
+                                                                                                 "Literal":  {
+                                                                                                                 "Value":  "'Dropdown'"
+                                                                                                             }
+                                                                                             }
+                                                                                }
+                                                                   }
+                                                }
+                                            ],
+                                   "items":  [
+                                                 {
+                                                     "properties":  {
+                                                                        "textSize":  {
+                                                                                         "expr":  {
+                                                                                                      "Literal":  {
+                                                                                                                      "Value":  "13D"
+                                                                                                                  }
+                                                                                                  }
+                                                                                     }
+                                                                    }
+                                                 }
+                                             ]
+                               },
+                   "drillFilterOtherVisuals":  true
+               }
+}

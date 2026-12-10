@@ -5,8 +5,8 @@
                      "x":  30,
                      "y":  10,
                      "z":  2000,
-                     "height":  50,
-                     "width":  880,
+                     "height":  70,
+                     "width":  560,
                      "tabOrder":  2000
                  },
     "visual":  {
@@ -21,7 +21,7 @@
                                                                                                                   {
                                                                                                                       "textStyle":  {
                                                                                                                                         "fontWeight":  "bold",
-                                                                                                                                        "fontSize":  "17pt",
+                                                                                                                                        "fontSize":  "16pt",
                                                                                                                                         "color":  "#1f3864"
                                                                                                                                     },
                                                                                                                       "value":  "Gross Profit Performance: Where Profit Comes From"
