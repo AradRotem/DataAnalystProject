@@ -2,11 +2,11 @@
 
 ![Power BI](https://img.shields.io/badge/Power%20BI-Desktop-F2C811?logo=powerbi&logoColor=black)
 ![Power Query](https://img.shields.io/badge/Power%20Query-M-217346)
-![DAX](https://img.shields.io/badge/DAX-64%20measures-0078D4)
+![DAX](https://img.shields.io/badge/DAX-82%20measures-0078D4)
 ![Format](https://img.shields.io/badge/Format-PBIP%20%2B%20PBIX-6E6E6E)
 
 A two-page Power BI dashboard on **829,262 sales transactions** from **50 toy stores** across **29 Mexican cities** (Jan 2022 – Sep 2023).
-It tracks revenue, gross profit, margin, store performance and inventory availability. A dedicated **Location** page compares store formats and cities, Jan–Sep 2022 vs Jan–Sep 2023.
+Both pages compare **Jan–Sep 2022 with Jan–Sep 2023**: the **Location** page covers store formats and cities, and the **Gross Profit** page shows where profit comes from and why margin fell.
 
 Built as the final project of the **Data Analyst Program at the Hebrew University of Jerusalem**.
 
@@ -61,12 +61,11 @@ data loading and cleaning in **Power Query** → **star-schema** modeling → **
 
 ## Business Questions
 
-1. How do revenue and gross profit develop month by month, and is the business growing year over year?
-2. Which product categories generate the most revenue, and which are the most profitable (margin)?
-3. Which store location types generate the highest profit per store?
-4. Which stores hold the most stock relative to what they sell and earn?
-5. Where are stock-outs concentrated?
-6. Which store formats and cities drive growth, and which stores underperform their local market? *(Location page)*
+1. How does gross profit develop month by month, and is it growing as fast as revenue? *(Gross Profit page)*
+2. Which categories added or removed profit between 2022 and 2023, and what share of profit does each category earn? *(Gross Profit page)*
+3. Which products earn the most profit, and which store location types earn the most profit per store? *(Gross Profit page)*
+4. Which store formats and cities drive growth, and which stores underperform their local market? *(Location page)*
+5. Where are stock-outs concentrated? *(analysed in [key_insights.md](documentation/key_insights.md))*
 
 ## Dataset
 
@@ -91,7 +90,7 @@ Full field-level documentation: [documentation/data_dictionary.md](documentation
 |---|---|
 | Power BI Desktop | Data model, report and visuals |
 | Power Query (M) | Data import, cleaning, type conversion, parameterised file paths |
-| DAX | 18 measures (revenue, COGS, profit, margin, YoY time intelligence, inventory KPIs), calculated date columns |
+| DAX | 82 measures in three measure tables (base KPIs, Location page, Gross Profit page), including YoY time intelligence, ranking and dynamic text; calculated date columns |
 | PBIP / TMDL / PBIR | Text-based project format for Git version control |
 | Git & GitHub | Version control and portfolio publishing |
 
@@ -124,7 +123,7 @@ Profiling of the raw data:
 ## Data Modeling
 
 A **star schema**: two fact tables (`sales`, `inventory`) share the `products` and `stores` dimensions, and `sales` is linked to a dedicated `calendar` table.
-All relationships are **many-to-one** with **single-direction** filtering. Measures are kept in a separate `MeasuresData` table; the Location page uses its own `Location Measures` table (46 measures), so the two pages can be edited independently.
+All relationships are **many-to-one** with **single-direction** filtering. Base measures are kept in a separate `MeasuresData` table. The Location page has its own `Location Measures` table (46 measures), and the Gross Profit page has a `Profit Measures` table (18 measures). The Gross Profit page also reuses the Jan–Sep profit and margin measures from `Location Measures`, so both pages show the same numbers. **Do not delete `Location Measures`**: the Gross Profit page depends on it.
 
 ```
               calendar
@@ -169,27 +168,24 @@ All 18 measures, with formulas and explanations: [documentation/dax_measures.md]
 
 Source: [`Location Measures.tmdl`](powerbi/DataAnalystProject.SemanticModel/definition/tables/Location%20Measures.tmdl)
 
+**Gross Profit page measures** (`Profit Measures` table):
+
+| KPI | Measure | Logic |
+|---|---|---|
+| Profit growth | `Gross Profit YoY $`, `Gross Profit YoY %` | `Gross Profit 2023 (Jan-Sep)` vs `Gross Profit 2022 (Jan-Sep)` |
+| Profit bridge | `Gross Profit (Jan-Sep)` | `CALCULATE([Gross Profit], KEEPFILTERS('calendar'[Month Number] <= 9))`, split by year and category in the waterfall |
+| Mix | `Profit Share 2023` | Profit ÷ profit with `ALLSELECTED(products)` |
+| Store efficiency | `Gross Profit per Store 2022`, `Gross Profit per Store 2023` | Jan–Sep profit ÷ stores in the selection |
+| Products | `Top 10 Products Profit 2023`, `Top Product`, `Top Product Profit Share` | `RANKX` over `ALLSELECTED(products[Product_Name])`; `TOPN(1, …)` |
+| Dynamic text | `Profit Bottom Line Text`, card and chart subtitles | Text measures that update with the slicers |
+
+Source: [`Profit Measures.tmdl`](powerbi/DataAnalystProject.SemanticModel/definition/tables/Profit%20Measures.tmdl)
+
 ## Dashboard Features
 
 Two report pages (1920 × 1080).
 
-### Page 1 – Sales & Profitability
-
-Six visuals:
-
-| # | Visual | Type | Fields |
-|---|---|---|---|
-| 1 | Gross profit trend | Line chart | `Gross Profit` by `calendar[Year Month]` |
-| 2 | Revenue seasonality, year vs year | Line chart | `Total Revenue` by `Month Name`, one line per `Year` |
-| 3 | Margin by category | Clustered bar chart | `Gross Profit Margin` by `Product_Category` (sorted descending) |
-| 4 | Revenue vs profit by category | Clustered column chart | `Total Revenue` and `Gross Profit` by `Product_Category` |
-| 5 | Store stock vs sales | Matrix (drill-down) | `Stock Units`, `Units Sold`, `Gross Profit` by `Store_Name` → `Product_Name` |
-| 6 | Profit per store by location | Pie chart | `Profit per Store` by `Store_Location` |
-
-Interactivity: cross-filtering between visuals (click a category, store or location to filter the page) and drill-down from store to product in the matrix.
-Page 1 has no slicers.
-
-### Page 2 – Location (Network & Geographic Performance)
+### Page 1 – Location (Network & Geographic Performance)
 
 Compares **Jan–Sep 2022 with Jan–Sep 2023** (a hidden page filter keeps only months 1–9, since 2023 ends in September).
 
@@ -205,13 +201,29 @@ Compares **Jan–Sep 2022 with Jan–Sep 2023** (a hidden page filter keeps only
 
 Interactivity: slicers for **Product Category**, **Month** and **Store Location**, a **Reset Filters** button, and a *Showing:* line that states the active filters.
 
+### Page 2 – Gross Profit (Where Profit Comes From)
+
+Compares **Jan–Sep 2022 with Jan–Sep 2023**. The Jan–Sep window is built into the measures, so no page filter is needed.
+
+| # | Visual | Type | What it answers |
+|---|---|---|---|
+| 1–4 | KPI cards | Card | Gross profit 2023 (main KPI) with YoY change, gross margin with change in points, profit growth vs revenue growth, top profit product |
+| 5 | Monthly profit and margin | Column + line combo | Gross profit per month, 2022 vs 2023 (columns), with gross margin % for each year (lines) |
+| 6 | Profit bridge | Waterfall | How each category moved total profit from 2022 to 2023 |
+| 7 | Share of profit by category | Donut | Each category's share of 2023 profit; tooltip shows margin and YoY |
+| 8 | Top 10 products | Bar chart | The ten most profitable products in 2023 |
+| 9 | Profit per store by format | Clustered bar | Gross profit per store for each location type, 2022 vs 2023 |
+| 10 | Bottom line | Card (dynamic text) | One-sentence summary that updates with the filters |
+
+Interactivity: slicers for **Product Category** and **Store Location**, a **Reset Filters** button, and cross-filtering between visuals.
+
 ## Dashboard Screenshots
 
-### Main dashboard
+### Gross Profit page
 
-![Main dashboard: monthly gross profit, revenue by month and year, margin by category, revenue vs profit by category, store stock/sales/profit matrix, profit per store by location](screenshots/dashboard.png)
+![Gross Profit page: KPI cards, monthly gross profit and margin, profit bridge by category, share of profit by category, top 10 products, profit per store by format](screenshots/gross_profit.png)
 
-*Captured in Power BI Desktop after refreshing the PBIP from `data/raw/` (canvas at 55% zoom). Matrix totals: 29,742 stock units, 1,090,565 units sold, 4,014,029.00 gross profit.*
+*Captured in Power BI Desktop after refreshing the PBIP from `data/raw/` (canvas at 55% zoom, no filters).*
 
 <!-- Additional screenshots to add later:
 ### Data model
@@ -243,6 +255,13 @@ Calculated from the raw data with the same logic as the DAX measures. Values are
 7. **Stock-outs** are highest in **Toys (7.4%)** and **Residential stores (7.6%)**.
 
 Full analysis with supporting tables: [documentation/key_insights.md](documentation/key_insights.md)
+
+### Gross Profit findings (Jan–Sep 2023 vs Jan–Sep 2022)
+
+1. **Profit lags revenue.** Gross profit rose **+16.0%** (+$252K, from $1.57M to **$1.82M**) while revenue rose +30.9%, so margin fell **3.3 points to 26.2%**.
+2. **Profit bridge.** Art & Crafts added **+$336K**, Sports & Outdoors +$66K, Games +$34K and Toys +$27K. **Electronics removed −$210K**.
+3. **New profit mix.** Art & Crafts now earns the largest share of profit (**26.3%**), ahead of Toys (25.8%), Electronics (17.9%), Games (16.2%) and Sports & Outdoors (13.7%).
+4. **Top product.** *Colorbuds* is the most profitable product in 2023 (12.8% of profit, at a 53.4% margin).
 
 ### Location findings (Jan–Sep 2023 vs Jan–Sep 2022)
 
@@ -286,7 +305,7 @@ DataAnalystProject/
 │   └── DataAnalystProject.SemanticModel/  # Semantic model: tables, M queries, DAX (TMDL)
 │
 ├── screenshots/
-│   └── dashboard.png                      # Report page captured in Power BI Desktop
+│   └── gross_profit.png                   # Gross Profit page captured in Power BI Desktop
 │
 ├── documentation/
 │   ├── data_dictionary.md
@@ -352,9 +371,9 @@ If you open the `.pbip` and the visuals are empty or show errors, refresh the da
 
 ### Step 3 – Explore the dashboard
 
-- Click a **category bar**, **store row** or **pie slice** to cross-filter all other visuals. Click it again to clear the filter.
-- In the store matrix, use the **expand (+)** icons or the drill-down arrows to go from **store → product**.
-- Hover over any data point for a tooltip with exact values.
+- Use the **slicers** at the top of each page (category, location, month) to filter. **Reset Filters** clears them.
+- Click a **bar**, **donut slice** or **waterfall step** to cross-filter the other visuals on the page. Click it again to clear the filter.
+- Hover over any data point for a tooltip with exact values. On the Gross Profit donut, the tooltip also shows margin and YoY change.
 
 ## How to Configure the Data Source
 
@@ -406,20 +425,18 @@ Avoid *Publish to web* unless you intend everything in the model to be public.
 
 ## Limitations
 
-- **Partial year:** 2023 covers Jan–Sep only. Full-year comparisons (e.g. the year lines in visual 2) overstate the decline.
+- **Partial year:** 2023 covers Jan–Sep only, so both pages compare Jan–Sep with Jan–Sep. Oct–Dec 2022 (including the December peak) is not shown in the report.
 - **Static prices:** each product has one cost and price, with no history, discounts or returns.
-- **Inventory** is an undated snapshot, so it cannot be analysed over time.
-- **Pie chart of an average:** visual 6 shows *Profit per Store* (an average) as pie slices. The slice proportions compare averages, not shares of a total.
+- **Inventory** is an undated snapshot, so it cannot be analysed over time. The report has no inventory page.
+- **Gross profit only:** profit is revenue minus product cost. There is no data on rent, staff or other operating costs, so net profit cannot be calculated.
 - **Location page compares revenue only:** the data has no rent, staff or other store operating costs, so revenue per store is not profit per store.
 - **Windows only:** Power BI Desktop does not run on macOS or Linux without a Windows virtual machine.
 - No customer, marketing or store-size data, so findings are descriptive, not causal.
 
 ## Future Improvements
 
-- Add screenshots of the data model and Power Query steps.
-- Add visual titles to the three top-row charts, and sort the *revenue by month* line chart by `Month Number` (it is currently sorted by revenue, so months appear out of calendar order).
-- Apply percentage formats to ratio measures.
-- Add KPI cards (Revenue, Profit, Margin, YoY growth) and slicers (Year, Category, City, Location) to page 1.
+- Add screenshots of the Location page, the data model and the Power Query steps.
+- Apply percentage formats to the ratio measures in `MeasuresData`.
 - Mark `calendar` as a date table and turn off *Auto date/time*.
 - Add a second page for inventory analysis (out-of-stock rate by category and store, days of cover).
 - Publish to Power BI Service with scheduled refresh.
@@ -432,6 +449,7 @@ Data Analyst Program, Hebrew University of Jerusalem
 - GitHub: [@AradRotem](https://github.com/AradRotem)
 
 **Location page:** [@BarAyash](https://github.com/BarAyash)
+**Gross Profit page:** [@AradRotem](https://github.com/AradRotem)
 
 ---
 
