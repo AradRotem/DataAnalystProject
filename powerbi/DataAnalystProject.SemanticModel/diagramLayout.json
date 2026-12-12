@@ -97,6 +97,58 @@
             "width": 234
           },
           "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2122.3830500146937,
+            "y": 65.211174489961564
+          },
+          "nodeIndex": "Location Measures",
+          "nodeLineageTag": "80977977-4343-4aa3-8e82-14aaeed65b2d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2406.3830500146937,
+            "y": 65.211174489961564
+          },
+          "nodeIndex": "Profit Measures",
+          "nodeLineageTag": "3c1f7a52-8d4e-4b6a-9e21-7f0c5d9a2b11",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2690.3830500146937,
+            "y": 65.211174489961564
+          },
+          "nodeIndex": "Trend Measures",
+          "nodeLineageTag": "56d5c1f0-c8cb-4bdf-be85-071e7ddf9a3d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2974.3830500146937,
+            "y": 151.21117448996156
+          },
+          "nodeIndex": "Period",
+          "nodeLineageTag": "5d2c8e71-0f4a-4b93-a6e8-3c71d9b2f415",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "All tables",

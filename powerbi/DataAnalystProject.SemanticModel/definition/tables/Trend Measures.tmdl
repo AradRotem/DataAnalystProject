@@ -1,0 +1,178 @@
+table 'Trend Measures'
+	lineageTag: 56d5c1f0-c8cb-4bdf-be85-071e7ddf9a3d
+
+	measure 'Transactions 2022 (Jan-Sep)' = CALCULATE ( COUNTROWS ( sales ), 'calendar'[Year] = 2022, KEEPFILTERS ( 'calendar'[Month Number] <= 9 ) )
+		formatString: #,0
+		displayFolder: 1 Transactions & Basket
+		lineageTag: 463e6bb7-2316-41d3-b7bf-d27b617bef69
+
+	measure 'Transactions 2023 (Jan-Sep)' = CALCULATE ( COUNTROWS ( sales ), 'calendar'[Year] = 2023, KEEPFILTERS ( 'calendar'[Month Number] <= 9 ) )
+		formatString: #,0
+		displayFolder: 1 Transactions & Basket
+		lineageTag: aa4c9171-0bd2-4ff8-a73e-4be860e0bcb4
+
+	measure 'Transactions YoY %' = DIVIDE ( [Transactions 2023 (Jan-Sep)] - [Transactions 2022 (Jan-Sep)], [Transactions 2022 (Jan-Sep)] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 1 Transactions & Basket
+		lineageTag: 8e19ec24-ae2b-441f-8bb3-25c73c5f5b3e
+
+	measure 'Avg Transaction 2022' = DIVIDE ( [Revenue 2022 (Jan-Sep)], [Transactions 2022 (Jan-Sep)] )
+		formatString: \$#,0.00
+		displayFolder: 1 Transactions & Basket
+		lineageTag: 236a95d3-9010-4714-ae6d-55dbfd30ad12
+
+	measure 'Avg Transaction 2023' = DIVIDE ( [Revenue 2023 (Jan-Sep)], [Transactions 2023 (Jan-Sep)] )
+		formatString: \$#,0.00
+		displayFolder: 1 Transactions & Basket
+		lineageTag: 5769aae7-c3ac-4a93-a3d6-5a9b6c3d0257
+
+	measure 'Avg Transaction YoY %' = DIVIDE ( [Avg Transaction 2023] - [Avg Transaction 2022], [Avg Transaction 2022] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 1 Transactions & Basket
+		lineageTag: 05f1212e-cde0-4a66-8652-82ffea1a876f
+
+	measure 'Days 2022 (Jan-Sep)' = CALCULATE ( COUNTROWS ( 'calendar' ), 'calendar'[Year] = 2022, KEEPFILTERS ( 'calendar'[Month Number] <= 9 ) )
+		formatString: #,0
+		displayFolder: 2 Weekday
+		lineageTag: aacec3a2-3db4-4f66-901b-33ba157b79f2
+
+	measure 'Days 2023 (Jan-Sep)' = CALCULATE ( COUNTROWS ( 'calendar' ), 'calendar'[Year] = 2023, KEEPFILTERS ( 'calendar'[Month Number] <= 9 ) )
+		formatString: #,0
+		displayFolder: 2 Weekday
+		lineageTag: 5906a741-983f-4106-be99-453407ec07fb
+
+	measure 'Avg Daily Revenue 2022' = DIVIDE ( [Revenue 2022 (Jan-Sep)], [Days 2022 (Jan-Sep)] )
+		formatString: \$#,0
+		displayFolder: 2 Weekday
+		lineageTag: b19e87d9-9969-4442-9dff-bb8f51c07136
+
+	measure 'Avg Daily Revenue 2023' = DIVIDE ( [Revenue 2023 (Jan-Sep)], [Days 2023 (Jan-Sep)] )
+		formatString: \$#,0
+		displayFolder: 2 Weekday
+		lineageTag: a86d762a-4be4-4876-98da-55f197888a47
+
+	measure 'Strongest Day' =
+			VAR DayTable = ADDCOLUMNS ( VALUES ( 'calendar'[Day Name] ), "@Rev", [Avg Daily Revenue 2023] )
+			RETURN MAXX ( TOPN ( 1, DayTable, [@Rev], DESC ), 'calendar'[Day Name] )
+		displayFolder: 2 Weekday
+		lineageTag: 2db7edc8-3914-4069-84ef-7ab99b5d6c59
+
+	measure 'Strongest Day Revenue' = MAXX ( VALUES ( 'calendar'[Day Name] ), [Avg Daily Revenue 2023] )
+		formatString: \$#,0
+		displayFolder: 2 Weekday
+		lineageTag: 1a1c61cb-cd76-4ca3-b42a-82d329c0a719
+
+	measure 'Weakest Day' =
+			VAR DayTable = ADDCOLUMNS ( VALUES ( 'calendar'[Day Name] ), "@Rev", [Avg Daily Revenue 2023] )
+			RETURN MAXX ( TOPN ( 1, DayTable, [@Rev], ASC ), 'calendar'[Day Name] )
+		displayFolder: 2 Weekday
+		lineageTag: b4ea2c2f-192c-4ed7-998b-0aec036520a7
+
+	measure 'Weakest Day Revenue' = MINX ( VALUES ( 'calendar'[Day Name] ), [Avg Daily Revenue 2023] )
+		formatString: \$#,0
+		displayFolder: 2 Weekday
+		lineageTag: f001692d-f140-4454-aec2-ddee7b12fc8c
+
+	measure 'Strongest vs Weakest (x)' = DIVIDE ( [Strongest Day Revenue], [Weakest Day Revenue] )
+		formatString: 0.00
+		displayFolder: 2 Weekday
+		lineageTag: 98309e4a-b2d9-4f3f-ac78-d10f083d06e5
+
+	measure 'Months in Selection' = COUNTROWS ( FILTER ( VALUES ( 'calendar'[Month Number] ), 'calendar'[Month Number] <= 9 ) )
+		formatString: #,0
+		displayFolder: 3 Months
+		lineageTag: 894df712-6467-48eb-a0b5-9f40737d67c4
+
+	measure 'Months Beat 2022' = COUNTROWS ( FILTER ( VALUES ( 'calendar'[Month Number] ), 'calendar'[Month Number] <= 9 && [Revenue YoY %] > 0 ) )
+		formatString: #,0
+		displayFolder: 3 Months
+		lineageTag: 21511cf6-0e65-47e4-858b-d4c0297e6eea
+
+	measure 'Min Month YoY %' = MINX ( FILTER ( VALUES ( 'calendar'[Month Number] ), 'calendar'[Month Number] <= 9 ), [Revenue YoY %] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 3 Months
+		lineageTag: 9dcc2e4d-53f9-491e-9a8b-3ba204d36098
+
+	measure 'Max Month YoY %' = MAXX ( FILTER ( VALUES ( 'calendar'[Month Number] ), 'calendar'[Month Number] <= 9 ), [Revenue YoY %] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 3 Months
+		lineageTag: ff5b8fc0-eb57-45df-b794-a1c5efd51120
+
+	measure 'Card Revenue Subtitle (Trend)' =
+			VAR D = [Revenue YoY $]
+			RETURN
+			    FORMAT ( [Revenue YoY %], "+0.0%;-0.0%" ) & " (" & IF ( D >= 0, "+", "-" )
+			        & FORMAT ( ABS ( D ) / 1e6, "$0.00" ) & "M)  ·  vs "
+			        & FORMAT ( [Revenue 2022 (Jan-Sep)] / 1e6, "$0.00" ) & "M in Jan–Sep 2022"
+		displayFolder: 4 Text
+		lineageTag: ccb1ea50-3dde-4457-a5d7-39efa088aabc
+
+	measure 'Card Transactions Subtitle' =
+			FORMAT ( [Transactions YoY %], "+0.0%;-0.0%" ) & " YoY  ·  "
+			    & FORMAT ( [Transactions 2023 (Jan-Sep)] / 1e3, "0" ) & "K vs "
+			    & FORMAT ( [Transactions 2022 (Jan-Sep)] / 1e3, "0" ) & "K in Jan–Sep 2022"
+		displayFolder: 4 Text
+		lineageTag: 658b1ce7-45fe-4ae7-b78f-378bbfe29c8a
+
+	measure 'Card Avg Transaction Subtitle' =
+			FORMAT ( [Avg Transaction YoY %], "+0.0%;-0.0%" ) & "  ·  vs "
+			    & FORMAT ( [Avg Transaction 2022], "$0.00" ) & " in 2022  ·  "
+			    & IF ( [Avg Transaction YoY %] < 0, "cheaper items per basket", "bigger baskets" )
+		displayFolder: 4 Text
+		lineageTag: 7546af0e-f24a-4cf0-8267-a6ead8eb91a6
+
+	measure 'Card Day Subtitle' =
+			FORMAT ( [Strongest Day Revenue] / 1e3, "$0.0" ) & "K revenue per day  ·  "
+			    & FORMAT ( [Strongest vs Weakest (x)], "0.00" ) & "× " & [Weakest Day]
+			    & " (" & FORMAT ( [Weakest Day Revenue] / 1e3, "$0.0" ) & "K)"
+		displayFolder: 4 Text
+		lineageTag: e4f52cfa-9358-48b3-90ca-a99c6428c8be
+
+	measure 'Trend Hint Text' =
+			
+			VAR MonthTable =
+			    ADDCOLUMNS (
+			        FILTER ( VALUES ( 'calendar'[Month Name] ), CALCULATE ( MIN ( 'calendar'[Month Number] ) ) <= 9 ),
+			        "@YoY", [Revenue YoY %]
+			    )
+			VAR BestMonth = TOPN ( 1, MonthTable, [@YoY], DESC )
+			VAR WeakestMonth = TOPN ( 1, MonthTable, [@YoY], ASC )
+			RETURN
+			    [Filter Context Text]
+			        & "  ·  Best month: " & MAXX ( BestMonth, 'calendar'[Month Name] )
+			        & " (" & FORMAT ( MAXX ( BestMonth, [@YoY] ), "+0.0%;-0.0%" ) & ")"
+			        & "  ·  Weakest: " & MAXX ( WeakestMonth, 'calendar'[Month Name] )
+			        & " (" & FORMAT ( MAXX ( WeakestMonth, [@YoY] ), "+0.0%;-0.0%" ) & ")"
+		displayFolder: 4 Text
+		lineageTag: 5ce1ccd6-e720-44c6-8e5c-59e338132b78
+
+	measure 'Bottom Line Trend Text' =
+			
+			VAR Beat = [Months Beat 2022]
+			VAR N = [Months in Selection]
+			VAR Opening =
+			    IF ( Beat = N, "Every month of 2023 beat 2022",
+			        FORMAT ( Beat, "0" ) & " of " & FORMAT ( N, "0" ) & " months of 2023 beat 2022" )
+			RETURN
+			    Opening & " (" & FORMAT ( [Min Month YoY %], "+0%;-0%" ) & " to " & FORMAT ( [Max Month YoY %], "+0%;-0%" ) & "). "
+			        & "Growth came from more transactions (" & FORMAT ( [Transactions YoY %], "+0.0%;-0.0%" ) & "), while the average sale "
+			        & IF ( [Avg Transaction YoY %] < 0, "fell ", "rose " ) & FORMAT ( ABS ( [Avg Transaction YoY %] ), "0.0%" )
+			        & " to " & FORMAT ( [Avg Transaction 2023], "$0.00" ) & ". "
+			        & [Strongest Day] & " earns " & FORMAT ( [Strongest vs Weakest (x)], "0.00" ) & "× " & [Weakest Day] & "."
+		displayFolder: 4 Text
+		lineageTag: dd788bd6-1e2b-40e7-b508-023d43c7135e
+
+	column Column
+		isHidden
+		formatString: 0
+		lineageTag: fe3e6307-dbab-481b-a26b-df7933bd88a7
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Trend Measures' = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
