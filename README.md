@@ -2,11 +2,11 @@
 
 ![Power BI](https://img.shields.io/badge/Power%20BI-Desktop-F2C811?logo=powerbi&logoColor=black)
 ![Power Query](https://img.shields.io/badge/Power%20Query-M-217346)
-![DAX](https://img.shields.io/badge/DAX-101%20measures-0078D4)
+![DAX](https://img.shields.io/badge/DAX-126%20measures-0078D4)
 ![Format](https://img.shields.io/badge/Format-PBIP%20%2B%20PBIX-6E6E6E)
 
-A two-page Power BI dashboard on **829,262 sales transactions** from **50 toy stores** across **29 Mexican cities** (Jan 2022 – Sep 2023).
-Both pages compare **Jan–Sep 2022 with Jan–Sep 2023**: the **Location** page covers store formats and cities, and the **Gross Profit** page shows where profit comes from and why margin fell. A **Period** slicer on the Gross Profit page switches to all available data (Jan 2022 – Sep 2023), including Oct–Dec 2022.
+A three-page Power BI dashboard on **829,262 sales transactions** from **50 toy stores** across **29 Mexican cities** (Jan 2022 – Sep 2023).
+All pages compare **Jan–Sep 2022 with Jan–Sep 2023**: the **Location** page covers store formats and cities, the **Gross Profit** page shows where profit comes from and why margin fell, and the **Sales & Trend** page shows the monthly and weekday rhythm of sales and basket size. A **Period** slicer on the Gross Profit page switches to all available data (Jan 2022 – Sep 2023), including Oct–Dec 2022.
 
 Built by **Bar Ayash, Alex Victorov and Arad Rotem** as the final project of the **Data Analyst Program at the Hebrew University of Jerusalem**.
 
@@ -90,7 +90,7 @@ Full field-level documentation: [documentation/data_dictionary.md](documentation
 |---|---|
 | Power BI Desktop | Data model, report and visuals |
 | Power Query (M) | Data import, cleaning, type conversion, parameterised file paths |
-| DAX | 101 measures in three measure tables (base KPIs, Location page, Gross Profit page), including YoY time intelligence, ranking and dynamic text; calculated date columns |
+| DAX | 126 measures in four measure tables (base KPIs, Location page, Gross Profit page, Sales & Trend page), including YoY time intelligence, ranking and dynamic text; calculated date columns |
 | PBIP / TMDL / PBIR | Text-based project format for Git version control |
 | Git & GitHub | Version control and portfolio publishing |
 
@@ -105,7 +105,7 @@ All preparation is done in Power Query:
 - **Calendar:** parsed `M/d/yyyy` text dates with the **en-US** locale (independent of regional settings), removed duplicates, and removed the error row created by the un-promoted header.
 - **Stores:** corrected the city name spelling `Cuidad de Mexico` → `Ciudad de Mexico`, and added a `Format Label` column (e.g. *Airport (3 stores)*) for chart axes.
 - **Products:** calculated columns group the 35 products into a **Price Tier** (*Under $10*, *$10 – $14.99*, *$15 and up*: 11 / 10 / 14 products) and a **Margin Tier** based on (price − cost) / price (*Low* under 25%, *Medium* 25–40%, *High* 40% and up: 13 / 11 / 11 products). Hidden sort columns keep the tiers in order.
-- **Calendar:** `Month Name` is sorted by `Month Number`, so months appear in calendar order. A `Year Quarter` column (e.g. *Q1 2022*), sorted by a hidden `Year Quarter Sort`, drives the quarterly chart.
+- **Calendar:** `Month Name` is sorted by `Month Number`, so months appear in calendar order. A `Year Quarter` column (e.g. *Q1 2022*), sorted by a hidden `Year Quarter Sort`, drives the quarterly chart. `Day Name` (Monday–Sunday), sorted by a hidden `Day of Week`, drives the weekday chart.
 - **Portability:** every source query reads from one `DataFolder` parameter instead of a hard-coded path.
 - Validation on the raw data: no blank rows, duplicate sale IDs, orphan keys, non-positive units or dates outside the calendar.
 
@@ -124,7 +124,7 @@ Profiling of the raw data:
 ## Data Modeling
 
 A **star schema**: two fact tables (`sales`, `inventory`) share the `products` and `stores` dimensions, and `sales` is linked to a dedicated `calendar` table.
-All relationships are **many-to-one** with **single-direction** filtering. Base measures are kept in a separate `MeasuresData` table. The Location page has its own `Location Measures` table (46 measures), and the Gross Profit page has a `Profit Measures` table (37 measures). A small disconnected `Period` table feeds the Gross Profit page's period slicer and filters nothing by itself. The Gross Profit page also reuses the Jan–Sep profit and margin measures from `Location Measures`, so both pages show the same numbers. **Do not delete `Location Measures`**: the Gross Profit page depends on it.
+All relationships are **many-to-one** with **single-direction** filtering. Base measures are kept in a separate `MeasuresData` table. The Location page has its own `Location Measures` table (46 measures), the Gross Profit page has a `Profit Measures` table (37 measures), and the Sales & Trend page has a `Trend Measures` table (25 measures). A small disconnected `Period` table feeds the Gross Profit page's period slicer and filters nothing by itself. The Gross Profit page also reuses the Jan–Sep profit and margin measures from `Location Measures`, so both pages show the same numbers. The Sales & Trend page also reuses the Jan–Sep revenue measures from `Location Measures`. **Do not delete `Location Measures`**: the Gross Profit and Sales & Trend pages depend on it.
 
 ```
               calendar
@@ -226,6 +226,21 @@ The profit-growth card always compares Jan–Sep, because 2023 has no Oct–Dec 
 Interactivity: slicers for **Period**, **Product Category**, **Price Tier**, **Product Margin Tier** and **Store Location**, a **Reset Filters** button, and cross-filtering between visuals.
 
 The page's own filters are product-focused (what is sold, at what price and margin), so they don't repeat the store and city analysis of the Location page.
+
+### Page 3 – Sales & Trend (Monthly Rhythm and Year-over-Year Growth)
+
+Compares **Jan–Sep 2022 with Jan–Sep 2023** month by month and weekday by weekday.
+
+| # | Visual | Type | What it answers |
+|---|---|---|---|
+| 1–4 | KPI cards | Card | Revenue 2023 (main KPI), number of transactions, average transaction value, strongest weekday |
+| 5 | Bottom line | Card (dynamic text) | One-sentence summary that updates with the filters |
+| 6 | Monthly revenue | Column + line combo | Revenue per month, 2022 vs 2023 (columns), with YoY % (line) |
+| 7 | Average daily revenue by weekday | Clustered column | Revenue divided by the number of calendar days, for each weekday, 2022 vs 2023 |
+| 8 | Average transaction value by month | Line chart | Revenue per transaction each month, 2022 vs 2023 |
+| 9 | Revenue by category | Table | Revenue 2022 and 2023 by category, with change in $ and %, sorted by revenue change |
+
+Interactivity: slicers for **Product Category**, **Store City** and **Store Location**, a **Reset Filters** button, and cross-filtering between visuals.
 
 ## Dashboard Screenshots
 
@@ -462,7 +477,7 @@ Avoid *Publish to web* unless you intend everything in the model to be public.
 This project was built jointly by a team of three, as the final project of the Data Analyst Program at the Hebrew University of Jerusalem:
 
 - **Bar Ayash**: GitHub [@BarAyash](https://github.com/BarAyash)
-- **Alex Victorov**
+- **Alex Victorov**: GitHub [@AlexVic1](https://github.com/AlexVic1)
 - **Arad Rotem**: GitHub [@AradRotem](https://github.com/AradRotem)
 
 ---
