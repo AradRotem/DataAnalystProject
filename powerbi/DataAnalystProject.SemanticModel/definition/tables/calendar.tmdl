@@ -75,6 +75,21 @@ table calendar
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Day of Week' = WEEKDAY('Calendar'[Date], 2)
+		isHidden
+		formatString: 0
+		lineageTag: be5c6dfb-4e34-4b1b-ba99-d45743e6b3a4
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day Name' = FORMAT('Calendar'[Date], "dddd")
+		lineageTag: 2387897e-cc2c-4f9d-b26b-9a59db8a7b7d
+		summarizeBy: none
+		sortByColumn: 'Day of Week'
+
+		annotation SummarizationSetBy = Automatic
+
 	partition calendar = m
 		mode: import
 		source =

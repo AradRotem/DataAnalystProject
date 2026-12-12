@@ -26,6 +26,7 @@ ref table MeasuresData
 ref table 'Location Measures'
 ref table 'Profit Measures'
 ref table Period
+ref table 'Trend Measures'
 
 ref cultureInfo en-US
 
