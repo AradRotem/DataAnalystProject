@@ -252,6 +252,10 @@ Interactivity: slicers for **Product Category**, **Store City** and **Store Loca
 
 ![Gross Profit page: KPI cards, monthly gross profit and margin, quarterly profit by category, share of profit by category, top 10 products, profit per store by format](screenshots/gross_profit.png)
 
+### Sales & Trend page
+
+![Sales & Trend page: KPI cards, monthly revenue with YoY %, average daily revenue by weekday, average transaction value by month, revenue by category](screenshots/sales_trend.png)
+
 *Captured in Power BI Desktop after refreshing the PBIP from `data/raw/` (canvas at 55% zoom, no filters).*
 
 <!-- Additional screenshots to add later:
@@ -337,7 +341,8 @@ DataAnalystProject/
 │
 ├── screenshots/
 │   ├── location.png                       # Location page captured in Power BI Desktop
-│   └── gross_profit.png                   # Gross Profit page captured in Power BI Desktop
+│   ├── gross_profit.png                   # Gross Profit page captured in Power BI Desktop
+│   └── sales_trend.png                    # Sales & Trend page captured in Power BI Desktop
 │
 ├── documentation/
 │   ├── data_dictionary.md
