@@ -23,11 +23,11 @@
                       "Entity": "Location Measures"
                     }
                   },
-                  "Property": "Format Chart Subtitle"
+                  "Property": "Filter Context Text"
                 }
               },
-              "queryRef": "Location Measures.Format Chart Subtitle",
-              "nativeQueryRef": "Format Chart Subtitle"
+              "queryRef": "Location Measures.Filter Context Text",
+              "nativeQueryRef": "Filter Context Text"
             }
           ]
         }
