@@ -368,6 +368,62 @@ table 'Location Measures'
 		displayFolder: 1 YoY
 		lineageTag: feab5c4f-e855-4c15-845c-1511547d2f8d
 
+	measure 'Card Store Color' = IF ( [Revenue per Store YoY %] >= 0, "#2E7D32", "#C62828" )
+		displayFolder: 6 Formatting
+		lineageTag: d139df96-d6fd-4d7a-8cc8-140ba245cefc
+
+	measure 'Card Breadth Color' = IF ( [Stores Grew] >= [Stores Declined], "#2E7D32", "#C62828" )
+		displayFolder: 6 Formatting
+		lineageTag: 2c8dc7b3-0442-4089-92eb-cdbccd123c04
+
+	measure 'Card Format Color' = IF ( [Top Format YoY %] >= 0, "#2E7D32", "#C62828" )
+		displayFolder: 6 Formatting
+		lineageTag: 9cd838fe-4a53-4aa0-972c-e7905cec4f54
+
+	measure 'Card City Color' = IF ( [Top City YoY %] >= 0, "#2E7D32", "#C62828" )
+		displayFolder: 6 Formatting
+		lineageTag: 832d7120-fd70-427a-b41b-c93bb27baff4
+
+	measure 'City YoY Color' = IF ( [City YoY %] >= 0, "#2E7D32", "#C62828" )
+		displayFolder: 6 Formatting
+		lineageTag: db1ac63c-07fb-4975-b299-340442462457
+
+	measure 'Card Store Sub' = FORMAT ( [Revenue per Store YoY %], "+0.0%;-0.0%" ) & " (" & FORMAT ( [Revenue per Store YoY $] / 1e3, "+$0.0;-$0.0" ) & "K) vs Jan–Sep 2022"
+		displayFolder: 5 Text
+		lineageTag: 60efc858-3ea6-4b3e-8a6e-ac5da6c86585
+
+	measure 'Card Store Extra' = "Jan–Sep 2022: " & FORMAT ( [Revenue per Store 2022] / 1e3, "$0.0" ) & "K per store"
+		displayFolder: 5 Text
+		lineageTag: ccfa22b5-6f7a-4630-ac51-d9cb830e9a52
+
+	measure 'Card Breadth Sub' = FORMAT ( [Stores Grew], "0" ) & " / " & FORMAT ( [Stores in Selection], "0" ) & " stores grew YoY"
+		displayFolder: 5 Text
+		lineageTag: c5052455-bfa5-4f9a-99b6-15da92f21a40
+
+	measure 'Card Breadth Extra' = FORMAT ( [Stores Declined], "0" ) & IF ( [Stores Declined] = 1, " store declined", " stores declined" )
+		displayFolder: 5 Text
+		lineageTag: a05ec068-db2e-474b-9b22-83371fe4958f
+
+	measure 'Card Format Sub' = FORMAT ( [Top Format YoY %], "+0.0%;-0.0%" ) & " YoY  ·  " & FORMAT ( [Top Format Revenue per Store] / 1e3, "$0.0" ) & "K per store"
+		displayFolder: 5 Text
+		lineageTag: 1b3c7b7e-0e58-44ed-aa5c-4b948deec859
+
+	measure 'Card Format Extra' = FORMAT ( [Top Format vs Lowest (x)], "0.00" ) & "× vs " & MAXX ( TOPN ( 1, VALUES ( stores[Store_Location] ), [Revenue per Store 2023], ASC ), stores[Store_Location] ) & " (weakest format)"
+		displayFolder: 5 Text
+		lineageTag: 26115f5b-1fd2-4b62-a5f1-e4640fc4a56e
+
+	measure 'Card City Sub' = FORMAT ( [Top City YoY %], "+0.0%;-0.0%" ) & " YoY  ·  " & FORMAT ( [Top City Revenue 2023] / 1e3, "$0.0" ) & "K revenue"
+		displayFolder: 5 Text
+		lineageTag: 8f889892-255e-4d20-9773-b8692eb0d6e8
+
+	measure 'Card City Extra' = FORMAT ( [Top City Stores], "0" ) & " stores  ·  " & FORMAT ( DIVIDE ( [Top City Revenue 2023], [Top City Stores] ) / 1e3, "$0.0" ) & "K per store"
+		displayFolder: 5 Text
+		lineageTag: d4ddaad9-c9fa-4a8e-bb0f-5cf52b0ddd43
+
+	measure 'Card Declined Color' = IF ( [Stores Declined] > 0, "#C62828", "#2E7D32" )
+		displayFolder: 6 Formatting
+		lineageTag: d773e1fa-9591-49e7-b9bb-2c67354c6762
+
 	column Column
 		isHidden
 		formatString: 0

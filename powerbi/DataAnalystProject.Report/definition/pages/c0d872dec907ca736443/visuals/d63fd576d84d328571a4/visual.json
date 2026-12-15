@@ -3,10 +3,10 @@
   "name": "d63fd576d84d328571a4",
   "position": {
     "x": 30,
-    "y": 385,
+    "y": 322,
     "z": 17001,
-    "height": 315,
-    "width": 600,
+    "height": 368,
+    "width": 900,
     "tabOrder": 17001
   },
   "visual": {
@@ -42,6 +42,48 @@
                       "Entity": "Location Measures"
                     }
                   },
+                  "Property": "Revenue YoY %"
+                }
+              },
+              "queryRef": "Location Measures.Revenue YoY %",
+              "nativeQueryRef": "Revenue YoY %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Location Measures"
+                    }
+                  },
+                  "Property": "Revenue per Store 2022"
+                }
+              },
+              "queryRef": "Location Measures.Revenue per Store 2022",
+              "nativeQueryRef": "Revenue per Store 2022"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Location Measures"
+                    }
+                  },
+                  "Property": "Revenue per Store YoY %"
+                }
+              },
+              "queryRef": "Location Measures.Revenue per Store YoY %",
+              "nativeQueryRef": "Revenue per Store YoY %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Location Measures"
+                    }
+                  },
                   "Property": "Share of Revenue 2023"
                 }
               },
@@ -56,11 +98,11 @@
                       "Entity": "Location Measures"
                     }
                   },
-                  "Property": "Revenue YoY $"
+                  "Property": "Stores in Selection"
                 }
               },
-              "queryRef": "Location Measures.Revenue YoY $",
-              "nativeQueryRef": "Revenue YoY $"
+              "queryRef": "Location Measures.Stores in Selection",
+              "nativeQueryRef": "Stores in Selection"
             }
           ]
         },
@@ -106,11 +148,11 @@
                       "Entity": "Location Measures"
                     }
                   },
-                  "Property": "Revenue YoY %"
+                  "Property": "Revenue per Store 2023"
                 }
               },
-              "queryRef": "Location Measures.Revenue YoY %",
-              "nativeQueryRef": "Revenue YoY %"
+              "queryRef": "Location Measures.Revenue per Store 2023",
+              "nativeQueryRef": "Revenue per Store 2023"
             }
           ]
         }
@@ -140,10 +182,84 @@
             "show": {
               "expr": {
                 "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "showSeries": {
+              "expr": {
+                "Literal": {
                   "Value": "false"
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "Location Measures.Revenue 2022 (Jan-Sep)"
+          }
+        },
+        {
+          "properties": {
+            "showSeries": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Location Measures.Revenue 2023 (Jan-Sep)"
+          }
+        },
+        {
+          "properties": {
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#C9A227'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1000D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "1L"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Location Measures.Revenue per Store 2023"
           }
         }
       ],
@@ -191,7 +307,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#2E7D32'"
+                      "Value": "'#C9A227'"
                     }
                   }
                 }
@@ -199,7 +315,7 @@
             }
           },
           "selector": {
-            "metadata": "Location Measures.Revenue YoY %"
+            "metadata": "Location Measures.Revenue per Store 2023"
           }
         }
       ],
@@ -231,7 +347,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Total Revenue by Store Format: 2022 vs 2023'"
+                  "Value": "'Store Format: Total Revenue vs Revenue per Store 2023'"
                 }
               }
             },

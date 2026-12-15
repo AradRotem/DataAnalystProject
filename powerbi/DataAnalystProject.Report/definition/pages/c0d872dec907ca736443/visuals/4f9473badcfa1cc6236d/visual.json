@@ -5,7 +5,7 @@
     "x": 30,
     "y": 125,
     "z": 5000,
-    "height": 165,
+    "height": 185,
     "width": 460,
     "tabOrder": 5000
   },
@@ -87,7 +87,37 @@
                       "Entity": "Location Measures"
                     }
                   },
-                  "Property": "Card Store Subtitle"
+                  "Property": "Card Store Sub"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Location Measures"
+                        }
+                      },
+                      "Property": "Card Store Color"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }

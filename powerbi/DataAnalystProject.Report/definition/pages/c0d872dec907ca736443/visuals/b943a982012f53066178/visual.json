@@ -5,7 +5,7 @@
     "x": 505,
     "y": 125,
     "z": 6000,
-    "height": 165,
+    "height": 185,
     "width": 460,
     "tabOrder": 6000
   },
@@ -87,7 +87,37 @@
                       "Entity": "Location Measures"
                     }
                   },
-                  "Property": "Card Breadth Subtitle"
+                  "Property": "Card Breadth Sub"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Location Measures"
+                        }
+                      },
+                      "Property": "Card Breadth Color"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }

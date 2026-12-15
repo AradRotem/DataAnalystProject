@@ -3,9 +3,9 @@
   "name": "8ba28e4b9d9a9a1b43a6",
   "position": {
     "x": 30,
-    "y": 712,
+    "y": 702,
     "z": 20001,
-    "height": 353,
+    "height": 363,
     "width": 900,
     "tabOrder": 20001
   },
@@ -42,11 +42,25 @@
                       "Entity": "Location Measures"
                     }
                   },
-                  "Property": "Revenue YoY %"
+                  "Property": "Revenue per Store 2023"
                 }
               },
-              "queryRef": "Location Measures.Revenue YoY %",
-              "nativeQueryRef": "Revenue YoY %"
+              "queryRef": "Location Measures.Revenue per Store 2023",
+              "nativeQueryRef": "Revenue per Store 2023"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Location Measures"
+                    }
+                  },
+                  "Property": "Revenue YoY $"
+                }
+              },
+              "queryRef": "Location Measures.Revenue YoY $",
+              "nativeQueryRef": "Revenue YoY $"
             },
             {
               "field": {
@@ -106,11 +120,11 @@
                       "Entity": "Location Measures"
                     }
                   },
-                  "Property": "Revenue per Store 2023"
+                  "Property": "Revenue YoY %"
                 }
               },
-              "queryRef": "Location Measures.Revenue per Store 2023",
-              "nativeQueryRef": "Revenue per Store 2023"
+              "queryRef": "Location Measures.Revenue YoY %",
+              "nativeQueryRef": "Revenue YoY %"
             }
           ]
         }
@@ -140,10 +154,70 @@
             "show": {
               "expr": {
                 "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "showSeries": {
+              "expr": {
+                "Literal": {
                   "Value": "false"
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "Location Measures.Revenue 2022 (Jan-Sep)"
+          }
+        },
+        {
+          "properties": {
+            "showSeries": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Location Measures.Revenue 2023 (Jan-Sep)"
+          }
+        },
+        {
+          "properties": {
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#2E7D32'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Location Measures.Revenue YoY %"
           }
         }
       ],
@@ -191,7 +265,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#C9A227'"
+                      "Value": "'#2E7D32'"
                     }
                   }
                 }
@@ -199,7 +273,7 @@
             }
           },
           "selector": {
-            "metadata": "Location Measures.Revenue per Store 2023"
+            "metadata": "Location Measures.Revenue YoY %"
           }
         }
       ]
@@ -218,7 +292,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Top 6 Cities by Revenue · 2023 vs 2022, with Revenue per Store'"
+                  "Value": "'Top 6 Cities: Revenue vs YoY Growth %'"
                 }
               }
             }
