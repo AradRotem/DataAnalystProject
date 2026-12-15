@@ -57,6 +57,11 @@ table 'Profit Measures'
 		displayFolder: 1 Profit
 		lineageTag: 9e4b2d8c-1f36-4ad2-b91b-2e38e6a01f09
 
+	measure 'GP Both Years (Period)' = [GP 2022 (Period)] + [GP 2023 (Period)]
+		formatString: \$#,0
+		displayFolder: 1 Profit
+		lineageTag: e94829fb-2ff8-4a57-a248-ec947c282aba
+
 	measure 'Revenue (Period)' = IF ( [Period Is All], [Revenue 2022 (Period)] + [Revenue 2023 (Period)], [Revenue 2023 (Period)] )
 		formatString: \$#,0
 		displayFolder: 1 Profit
@@ -67,6 +72,11 @@ table 'Profit Measures'
 		displayFolder: 1 Profit
 		lineageTag: 7d2e8f4a-5c58-4cf4-9d3d-405a08c2310b
 
+	measure 'Margin Both Years (Period)' = DIVIDE ( [GP Both Years (Period)], [Revenue 2022 (Period)] + [Revenue 2023 (Period)] )
+		formatString: 0.0%
+		displayFolder: 1 Profit
+		lineageTag: 0500d28a-c207-4a5c-92ac-417cadc810b5
+
 	measure 'GP (Period Months)' =
 			VAR M = [Period Max Month]
 			RETURN
@@ -74,6 +84,11 @@ table 'Profit Measures'
 		formatString: \$#,0
 		displayFolder: 1 Profit
 		lineageTag: 6a0e4c1d-2b7f-4d38-a915-0c4e8f7b3d21
+
+	measure 'Gross Profit Change (Period)' = [GP 2023 (Period)] - [GP 2022 (Period)]
+		formatString: +\$#,0;-\$#,0;\$#,0
+		displayFolder: 1 Profit
+		lineageTag: 771de052-6794-4286-a9bd-439c21838810
 
 	measure 'Gross Profit YoY $' = [Gross Profit 2023 (Jan-Sep)] - [Gross Profit 2022 (Jan-Sep)]
 		formatString: +\$#,0;-\$#,0;\$#,0
@@ -94,6 +109,15 @@ table 'Profit Measures'
 		displayFolder: 1 Profit
 		lineageTag: 4b9c2d7e-1f53-4a68-8b06-e2d4a9c1f754
 
+	measure 'Profit Share Both Years (Period)' =
+			DIVIDE (
+			    [GP Both Years (Period)],
+			    CALCULATE ( [GP Both Years (Period)], ALLSELECTED ( products ) )
+			)
+		formatString: 0.0%
+		displayFolder: 1 Profit
+		lineageTag: 6bde9e5b-e62e-4dba-b382-8ee3c5886e83
+
 	measure 'Gross Profit per Store 2022' = DIVIDE ( [GP 2022 (Period)], [Stores in Selection] )
 		formatString: \$#,0
 		displayFolder: 2 Stores
@@ -104,18 +128,48 @@ table 'Profit Measures'
 		displayFolder: 2 Stores
 		lineageTag: 7f4d1b8a-3e62-4c95-a2d7-b6c9e0f1a876
 
-	measure 'Top 10 Products Profit' =
+	measure 'Top 10 Profit 2022' =
 			VAR Rnk =
-			    RANKX ( ALLSELECTED ( products[Product_Name] ), [GP (Period)], , DESC )
+			    RANKX ( ALLSELECTED ( products[Product_Name] ), [GP 2023 (Period)], , DESC )
 			RETURN
-			    IF ( ISINSCOPE ( products[Product_Name] ) && Rnk <= 10, [GP (Period)] )
+			    IF ( ISINSCOPE ( products[Product_Name] ) && Rnk <= 10, [GP 2022 (Period)] )
 		formatString: \$#,0
 		displayFolder: 3 Products
-		lineageTag: 5a1e9c3d-8b47-4f26-b3e8-c7d0a2f4b987
+		lineageTag: fc34a6dc-2644-4e2d-9453-e260514e93c1
+
+	measure 'Top 10 Profit 2023' =
+			VAR Rnk =
+			    RANKX ( ALLSELECTED ( products[Product_Name] ), [GP 2023 (Period)], , DESC )
+			RETURN
+			    IF ( ISINSCOPE ( products[Product_Name] ) && Rnk <= 10, [GP 2023 (Period)] )
+		formatString: \$#,0
+		displayFolder: 3 Products
+		lineageTag: 7f114add-2548-46cd-80d3-b562369507a5
+
+	measure 'Product Profit Change (Top and Bottom 5)' =
+			VAR Chg = [Gross Profit Change (Period)]
+			VAR GainRank = RANKX ( ALLSELECTED ( products[Product_Name] ), [Gross Profit Change (Period)], , DESC )
+			VAR LossRank = RANKX ( ALLSELECTED ( products[Product_Name] ), [Gross Profit Change (Period)], , ASC )
+			RETURN
+			    IF (
+			        ISINSCOPE ( products[Product_Name] )
+			            && ( ( Chg > 0 && GainRank <= 5 ) || ( Chg < 0 && LossRank <= 5 ) ),
+			        Chg
+			    )
+		formatString: +\$#,0;-\$#,0;\$#,0
+		displayFolder: 3 Products
+		lineageTag: 6ad02435-84bf-4f6f-a163-afec96364864
+
+	measure 'Product Change Color' =
+			VAR Chg = [Product Profit Change (Top and Bottom 5)]
+			RETURN
+			    IF ( NOT ISBLANK ( Chg ), IF ( Chg >= 0, "#257DE0", "#EC4647" ) )
+		displayFolder: 3 Products
+		lineageTag: ac9803b8-77c6-43db-ba9c-e6b14073e317
 
 	measure 'Top Product' =
 			MAXX (
-			    TOPN ( 1, VALUES ( products[Product_Name] ), [GP (Period)] ),
+			    TOPN ( 1, VALUES ( products[Product_Name] ), [GP Both Years (Period)] ),
 			    products[Product_Name]
 			)
 		displayFolder: 3 Products
@@ -123,8 +177,8 @@ table 'Profit Measures'
 
 	measure 'Top Product Profit Share' =
 			DIVIDE (
-			    MAXX ( VALUES ( products[Product_Name] ), [GP (Period)] ),
-			    [GP (Period)]
+			    MAXX ( VALUES ( products[Product_Name] ), [GP Both Years (Period)] ),
+			    [GP Both Years (Period)]
 			)
 		formatString: 0.0%
 		displayFolder: 3 Products
@@ -133,7 +187,7 @@ table 'Profit Measures'
 	measure 'Top Product Margin' =
 			VAR P = [Top Product]
 			RETURN
-			    CALCULATE ( [Margin (Period)], products[Product_Name] = P )
+			    CALCULATE ( [Margin Both Years (Period)], products[Product_Name] = P )
 		formatString: 0.0%
 		displayFolder: 3 Products
 		lineageTag: a8f2c5e9-1d34-4b76-9e08-f4b1c6d3e210
@@ -155,7 +209,7 @@ table 'Profit Measures'
 		lineageTag: 6b2e8d4f-0a91-4c57-b8f3-18d9f3a6b432
 
 	measure 'Card Profit Title' =
-			IF ( [Period Is All], "Gross Profit (Jan 2022 – Sep 2023) · MAIN KPI", "Gross Profit (Jan–Sep 2023) · MAIN KPI" )
+			IF ( [Period Is All], "Gross Profit (Jan 2022 – Sep 2023) · MAIN KPI", "Gross Profit (Jan–Sep 2022 + 2023) · MAIN KPI" )
 		displayFolder: 4 Text
 		lineageTag: 2a5f8c1e-3b74-4d06-9e1f-5b26c8e4a911
 
@@ -164,15 +218,15 @@ table 'Profit Measures'
 			    [Period Is All],
 			    "2022: " & FORMAT ( [GP 2022 (Period)] / 1e6, "$0.00" ) & "M  ·  2023 (Jan–Sep only): "
 			        & FORMAT ( [GP 2023 (Period)] / 1e6, "$0.00" ) & "M",
-			    FORMAT ( [Gross Profit YoY %], "+0.0%;-0.0%" ) & " ("
-			        & FORMAT ( [Gross Profit YoY $] / 1e3, "+$0;-$0" ) & "K)  ·  vs "
-			        & FORMAT ( [Gross Profit 2022 (Jan-Sep)] / 1e6, "$0.00" ) & "M in Jan–Sep 2022"
+			    "2022: " & FORMAT ( [GP 2022 (Period)] / 1e6, "$0.00" ) & "M  ·  2023: "
+			        & FORMAT ( [GP 2023 (Period)] / 1e6, "$0.00" ) & "M ("
+			        & FORMAT ( [Gross Profit YoY %], "+0.0%;-0.0%" ) & ")"
 			)
 		displayFolder: 4 Text
 		lineageTag: 9c4f0e2a-7b63-4d18-a2e5-29e0a4b7c543
 
 	measure 'Card Margin Title' =
-			IF ( [Period Is All], "Gross Margin (Jan 2022 – Sep 2023)", "Gross Margin (Jan–Sep 2023)" )
+			IF ( [Period Is All], "Gross Margin (Jan 2022 – Sep 2023)", "Gross Margin (Jan–Sep 2022 + 2023)" )
 		displayFolder: 4 Text
 		lineageTag: 5e8b2f4a-6c97-4e19-a1f2-6c37d9f5ba12
 
@@ -181,8 +235,9 @@ table 'Profit Measures'
 			    [Period Is All],
 			    "2022: " & FORMAT ( [Margin 2022 (Period)], "0.0%" ) & "  ·  2023 (Jan–Sep only): "
 			        & FORMAT ( [Margin 2023 (Period)], "0.0%" ),
-			    FORMAT ( [Gross Margin Change (pts)], "+0.0;-0.0" ) & " pts  ·  vs "
-			        & FORMAT ( [Gross Margin 2022], "0.0%" ) & " in Jan–Sep 2022"
+			    "2022: " & FORMAT ( [Margin 2022 (Period)], "0.0%" ) & "  ·  2023: "
+			        & FORMAT ( [Margin 2023 (Period)], "0.0%" ) & " ("
+			        & FORMAT ( [Gross Margin Change (pts)], "+0.0;-0.0" ) & " pts)"
 			)
 		displayFolder: 4 Text
 		lineageTag: 2e5a1f3b-8c74-4e29-b3f6-3af1b5c8d654
@@ -191,51 +246,53 @@ table 'Profit Measures'
 			"Revenue " & FORMAT ( [Revenue YoY %], "+0.0%;-0.0%" )
 			    & "  ·  profit lags by "
 			    & FORMAT ( ( [Revenue YoY %] - [Gross Profit YoY %] ) * 100, "0.0" ) & " pts"
-			    & IF ( [Period Is All], "  ·  Jan–Sep only (comparable months)" )
 		displayFolder: 4 Text
 		lineageTag: 7a3b6c9d-2f85-4a1e-9c47-4b02c6d9e765
 
 	measure 'Card Product Title' =
-			IF ( [Period Is All], "Top Profit Product (Jan 2022 – Sep 2023)", "Top Profit Product (Jan–Sep 2023)" )
+			IF ( [Period Is All], "Top Profit Product (Jan 2022 – Sep 2023)", "Top Profit Product (Jan–Sep 2022 + 2023)" )
 		displayFolder: 4 Text
 		lineageTag: 8b1c5f7d-9e2a-4f4b-a4c5-9f6a0c8bed13
 
 	measure 'Card Product Subtitle' =
-			FORMAT ( [Top Product Profit Share], "0.0%" ) & " of profit  ·  "
-			    & FORMAT ( [Top Product Margin], "0.0%" ) & " margin"
+			VAR P = [Top Product]
+			VAR P22 = CALCULATE ( [GP 2022 (Period)], products[Product_Name] = P )
+			VAR P23 = CALCULATE ( [GP 2023 (Period)], products[Product_Name] = P )
+			RETURN
+			    FORMAT ( [Top Product Profit Share], "0.0%" ) & " of profit  ·  "
+			        & IF (
+			            [Period Is All],
+			            FORMAT ( [Top Product Margin], "0.0%" ) & " margin",
+			            "2022: " & FORMAT ( P22 / 1e3, "$0" ) & "K  ·  2023: " & FORMAT ( P23 / 1e3, "$0" ) & "K"
+			        )
 		displayFolder: 4 Text
 		lineageTag: 4f8c2d1e-6a97-4b3c-8d58-5c13d7e0f876
 
 	measure 'Monthly Chart Title' =
 			IF (
 			    [Period Is All],
-			    "Monthly Gross Profit (columns) and Gross Margin % (lines): 2022 (Jan–Dec) vs 2023 (Jan–Sep)",
-			    "Monthly Gross Profit (columns) and Gross Margin % (lines): Jan–Sep 2022 vs 2023"
+			    "Monthly Gross Profit and Gross Margin %: 2022 (Jan–Dec) vs 2023 (Jan–Sep)",
+			    "Monthly Gross Profit and Gross Margin %: Jan–Sep 2022 vs 2023"
 			)
 		displayFolder: 4 Text
 		lineageTag: 1d6e9a3c-4b85-4c7d-b6e7-0a2b4d6f8e14
 
 	measure 'Donut Title' =
-			IF ( [Period Is All], "Share of Gross Profit by Category (Jan 2022 – Sep 2023)", "Share of Gross Profit by Category (Jan–Sep 2023)" )
+			IF ( [Period Is All], "Share of Gross Profit by Category (Jan 2022 – Sep 2023)", "Share of Gross Profit by Category (Jan–Sep 2022 + 2023)" )
 		displayFolder: 4 Text
 		lineageTag: 6f9a2c5e-7d18-4e8f-a9f0-1b3c5e7a9f15
 
-	measure 'Category Donut Subtitle' =
-			VAR Total = [GP (Period)]
-			VAR TopCat =
-			    MAXX (
-			        TOPN ( 1, VALUES ( products[Product_Category] ), [GP (Period)] ),
-			        products[Product_Category]
-			    )
-			VAR TopShare = DIVIDE ( CALCULATE ( [GP (Period)], products[Product_Category] = TopCat ), Total )
-			RETURN
-			    "Total " & FORMAT ( Total / 1e6, "$0.00" ) & "M  ·  largest share: " & TopCat
-			        & " (" & FORMAT ( TopShare, "0.0%" ) & ")  ·  hover for margin"
+	measure 'Gains and Losses Title' =
+			IF (
+			    [Period Is All],
+			    "Top 5 Product Profit Gains (Blue) and Losses (Red): 2023 (Jan–Sep) vs 2022 (Jan–Dec)",
+			    "Top 5 Product Profit Gains (Blue) and Losses (Red): Jan–Sep 2023 vs 2022"
+			)
 		displayFolder: 4 Text
-		lineageTag: 0b6e3f9a-4c21-4d87-9a35-e7f2c8d1b654
+		lineageTag: 4758a23b-6335-403c-97e3-e49f002cff83
 
 	measure 'Top 10 Title' =
-			IF ( [Period Is All], "Top 10 Products by Gross Profit (Jan 2022 – Sep 2023)", "Top 10 Products by Gross Profit (Jan–Sep 2023)" )
+			IF ( [Period Is All], "Top 10 Products by Gross Profit: 2022 (Jan–Dec) vs 2023 (Jan–Sep)", "Top 10 Products by Gross Profit: Jan–Sep 2022 vs 2023" )
 		displayFolder: 4 Text
 		lineageTag: 3a8c1e5f-9b27-4f90-b0a1-2c4d6f8b0a16
 

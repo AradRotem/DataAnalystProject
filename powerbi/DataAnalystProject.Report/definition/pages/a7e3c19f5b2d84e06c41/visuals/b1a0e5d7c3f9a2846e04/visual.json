@@ -4,10 +4,10 @@
     "position":  {
                      "x":  1760,
                      "y":  26,
-                     "z":  8000,
+                     "z":  7000,
                      "height":  40,
                      "width":  130,
-                     "tabOrder":  8000
+                     "tabOrder":  7000
                  },
     "visual":  {
                    "visualType":  "actionButton",
@@ -77,6 +77,13 @@
                                                                                                                  }
                                                                                                  }
                                                                                     },
+                                                                       "bold":  {
+                                                                                    "expr":  {
+                                                                                                 "Literal":  {
+                                                                                                                 "Value":  "true"
+                                                                                                             }
+                                                                                             }
+                                                                                },
                                                                        "fontColor":  {
                                                                                          "solid":  {
                                                                                                        "color":  {

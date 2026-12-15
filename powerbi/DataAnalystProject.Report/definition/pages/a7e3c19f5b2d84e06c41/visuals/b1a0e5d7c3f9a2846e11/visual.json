@@ -3,11 +3,11 @@
     "name":  "b1a0e5d7c3f9a2846e11",
     "position":  {
                      "x":  30,
-                     "y":  680,
-                     "z":  15000,
-                     "height":  300,
-                     "width":  600,
-                     "tabOrder":  15000
+                     "y":  608,
+                     "z":  14000,
+                     "height":  464,
+                     "width":  530,
+                     "tabOrder":  14000
                  },
     "visual":  {
                    "visualType":  "donutChart",
@@ -42,11 +42,11 @@
                                                                                                                                                          "Entity":  "Profit Measures"
                                                                                                                                                      }
                                                                                                                                    },
-                                                                                                                    "Property":  "GP (Period)"
+                                                                                                                    "Property":  "GP Both Years (Period)"
                                                                                                                 }
                                                                                                 },
-                                                                                      "queryRef":  "Profit Measures.GP (Period)",
-                                                                                      "nativeQueryRef":  "GP (Period)"
+                                                                                      "queryRef":  "Profit Measures.GP Both Years (Period)",
+                                                                                      "nativeQueryRef":  "GP Both Years (Period)"
                                                                                   }
                                                                               ]
                                                           },
@@ -60,11 +60,11 @@
                                                                                                                                                                 "Entity":  "Profit Measures"
                                                                                                                                                             }
                                                                                                                                           },
-                                                                                                                           "Property":  "Profit Share (Period)"
+                                                                                                                           "Property":  "Profit Share Both Years (Period)"
                                                                                                                        }
                                                                                                        },
-                                                                                             "queryRef":  "Profit Measures.Profit Share (Period)",
-                                                                                             "nativeQueryRef":  "Profit Share (Period)"
+                                                                                             "queryRef":  "Profit Measures.Profit Share Both Years (Period)",
+                                                                                             "nativeQueryRef":  "Profit Share Both Years (Period)"
                                                                                          },
                                                                                          {
                                                                                              "field":  {
@@ -74,11 +74,11 @@
                                                                                                                                                                 "Entity":  "Profit Measures"
                                                                                                                                                             }
                                                                                                                                           },
-                                                                                                                           "Property":  "Margin (Period)"
+                                                                                                                           "Property":  "Margin Both Years (Period)"
                                                                                                                        }
                                                                                                        },
-                                                                                             "queryRef":  "Profit Measures.Margin (Period)",
-                                                                                             "nativeQueryRef":  "Margin (Period)"
+                                                                                             "queryRef":  "Profit Measures.Margin Both Years (Period)",
+                                                                                             "nativeQueryRef":  "Margin Both Years (Period)"
                                                                                          }
                                                                                      ]
                                                                  }
@@ -93,7 +93,7 @@
                                                                                                                                             "Entity":  "Profit Measures"
                                                                                                                                         }
                                                                                                                       },
-                                                                                                       "Property":  "GP (Period)"
+                                                                                                       "Property":  "GP Both Years (Period)"
                                                                                                    }
                                                                                    },
                                                                          "direction":  "Descending"
@@ -122,13 +122,116 @@
                                                                          "fontSize":  {
                                                                                           "expr":  {
                                                                                                        "Literal":  {
-                                                                                                                       "Value":  "10D"
+                                                                                                                       "Value":  "12D"
                                                                                                                    }
                                                                                                    }
-                                                                                      }
+                                                                                      },
+                                                                         "bold":  {
+                                                                                      "expr":  {
+                                                                                                   "Literal":  {
+                                                                                                                   "Value":  "true"
+                                                                                                               }
+                                                                                               }
+                                                                                  },
+                                                                         "color":  {
+                                                                                       "solid":  {
+                                                                                                     "color":  {
+                                                                                                                   "expr":  {
+                                                                                                                                "Literal":  {
+                                                                                                                                                "Value":  "'#252423'"
+                                                                                                                                            }
+                                                                                                                            }
+                                                                                                               }
+                                                                                                 }
+                                                                                   },
+                                                                         "percentageLabelPrecision":  {
+                                                                                                          "expr":  {
+                                                                                                                       "Literal":  {
+                                                                                                                                       "Value":  "1L"
+                                                                                                                                   }
+                                                                                                                   }
+                                                                                                      }
                                                                      }
                                                   }
                                               ],
+                                   "slices":  [
+                                                  {
+                                                      "properties":  {
+                                                                         "innerRadiusRatio":  {
+                                                                                                  "expr":  {
+                                                                                                               "Literal":  {
+                                                                                                                               "Value":  "55L"
+                                                                                                                           }
+                                                                                                           }
+                                                                                              }
+                                                                     }
+                                                  }
+                                              ],
+                                   "centerValue":  [
+                                                       {
+                                                           "properties":  {
+                                                                              "show":  {
+                                                                                           "expr":  {
+                                                                                                        "Literal":  {
+                                                                                                                        "Value":  "true"
+                                                                                                                    }
+                                                                                                    }
+                                                                                       }
+                                                                          }
+                                                       }
+                                                   ],
+                                   "value":  [
+                                                 {
+                                                     "properties":  {
+                                                                        "show":  {
+                                                                                     "expr":  {
+                                                                                                  "Literal":  {
+                                                                                                                  "Value":  "true"
+                                                                                                              }
+                                                                                              }
+                                                                                 },
+                                                                        "fontSize":  {
+                                                                                         "expr":  {
+                                                                                                      "Literal":  {
+                                                                                                                      "Value":  "28D"
+                                                                                                                  }
+                                                                                                  }
+                                                                                     },
+                                                                        "bold":  {
+                                                                                     "expr":  {
+                                                                                                  "Literal":  {
+                                                                                                                  "Value":  "true"
+                                                                                                              }
+                                                                                              }
+                                                                                 },
+                                                                        "fontColor":  {
+                                                                                          "solid":  {
+                                                                                                        "color":  {
+                                                                                                                      "expr":  {
+                                                                                                                                   "Literal":  {
+                                                                                                                                                   "Value":  "'#1F3864'"
+                                                                                                                                               }
+                                                                                                                               }
+                                                                                                                  }
+                                                                                                    }
+                                                                                      },
+                                                                        "labelDisplayUnits":  {
+                                                                                                  "expr":  {
+                                                                                                               "Literal":  {
+                                                                                                                               "Value":  "1000000D"
+                                                                                                                           }
+                                                                                                           }
+                                                                                              },
+                                                                        "labelPrecision":  {
+                                                                                               "expr":  {
+                                                                                                            "Literal":  {
+                                                                                                                            "Value":  "2L"
+                                                                                                                        }
+                                                                                                        }
+                                                                                           }
+                                                                    }
+                                                 }
+                                             ],
                                    "legend":  [
                                                   {
                                                       "properties":  {
@@ -172,6 +275,31 @@
                                                                                                                                       "Value":  "true"
                                                                                                                                   }
                                                                                                                   }
+                                                                                                     },
+                                                                                       "fontSize":  {
+                                                                                                        "expr":  {
+                                                                                                                     "Literal":  {
+                                                                                                                                     "Value":  "16D"
+                                                                                                                                 }
+                                                                                                                 }
+                                                                                                    },
+                                                                                       "bold":  {
+                                                                                                    "expr":  {
+                                                                                                                 "Literal":  {
+                                                                                                                                 "Value":  "true"
+                                                                                                                             }
+                                                                                                             }
+                                                                                                },
+                                                                                       "fontColor":  {
+                                                                                                         "solid":  {
+                                                                                                                       "color":  {
+                                                                                                                                     "expr":  {
+                                                                                                                                                  "Literal":  {
+                                                                                                                                                                  "Value":  "'#1F3864'"
+                                                                                                                                                              }
+                                                                                                                                              }
+                                                                                                                                 }
+                                                                                                                   }
                                                                                                      }
                                                                                    }
                                                                 }
@@ -182,19 +310,7 @@
                                                                                           "show":  {
                                                                                                        "expr":  {
                                                                                                                     "Literal":  {
-                                                                                                                                    "Value":  "true"
-                                                                                                                                }
-                                                                                                                }
-                                                                                                   },
-                                                                                          "text":  {
-                                                                                                       "expr":  {
-                                                                                                                    "Measure":  {
-                                                                                                                                    "Expression":  {
-                                                                                                                                                       "SourceRef":  {
-                                                                                                                                                                         "Entity":  "Profit Measures"
-                                                                                                                                                                     }
-                                                                                                                                                   },
-                                                                                                                                    "Property":  "Category Donut Subtitle"
+                                                                                                                                    "Value":  "false"
                                                                                                                                 }
                                                                                                                 }
                                                                                                    }

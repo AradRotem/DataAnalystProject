@@ -3,11 +3,11 @@
     "name":  "b1a0e5d7c3f9a2846e10",
     "position":  {
                      "x":  1180,
-                     "y":  280,
-                     "z":  14000,
-                     "height":  380,
+                     "y":  608,
+                     "z":  13000,
+                     "height":  464,
                      "width":  710,
-                     "tabOrder":  14000
+                     "tabOrder":  13000
                  },
     "visual":  {
                    "visualType":  "lineChart",
@@ -112,26 +112,107 @@
                                    "legend":  [
                                                   {
                                                       "properties":  {
-                                                                         "show":  {
+                                                                         "fontSize":  {
+                                                                                          "expr":  {
+                                                                                                       "Literal":  {
+                                                                                                                       "Value":  "12D"
+                                                                                                                   }
+                                                                                                   }
+                                                                                      },
+                                                                         "bold":  {
                                                                                       "expr":  {
                                                                                                    "Literal":  {
                                                                                                                    "Value":  "true"
                                                                                                                }
                                                                                                }
                                                                                   },
+                                                                         "labelColor":  {
+                                                                                            "solid":  {
+                                                                                                          "color":  {
+                                                                                                                        "expr":  {
+                                                                                                                                     "Literal":  {
+                                                                                                                                                     "Value":  "'#252423'"
+                                                                                                                                                 }
+                                                                                                                                 }
+                                                                                                                    }
+                                                                                                      }
+                                                                                        },
                                                                          "position":  {
                                                                                           "expr":  {
                                                                                                        "Literal":  {
                                                                                                                        "Value":  "'Top'"
                                                                                                                    }
                                                                                                    }
-                                                                                      }
+                                                                                      },
+                                                                         "show":  {
+                                                                                      "expr":  {
+                                                                                                   "Literal":  {
+                                                                                                                   "Value":  "true"
+                                                                                                               }
+                                                                                               }
+                                                                                  }
                                                                      }
                                                   }
                                               ],
+                                   "valueAxis":  [
+                                                     {
+                                                         "properties":  {
+                                                                            "fontSize":  {
+                                                                                             "expr":  {
+                                                                                                          "Literal":  {
+                                                                                                                          "Value":  "12D"
+                                                                                                                      }
+                                                                                                      }
+                                                                                         },
+                                                                            "bold":  {
+                                                                                         "expr":  {
+                                                                                                      "Literal":  {
+                                                                                                                      "Value":  "true"
+                                                                                                                  }
+                                                                                                  }
+                                                                                     },
+                                                                            "labelColor":  {
+                                                                                               "solid":  {
+                                                                                                             "color":  {
+                                                                                                                           "expr":  {
+                                                                                                                                        "Literal":  {
+                                                                                                                                                        "Value":  "'#252423'"
+                                                                                                                                                    }
+                                                                                                                                    }
+                                                                                                                       }
+                                                                                                         }
+                                                                                           }
+                                                                        }
+                                                     }
+                                                 ],
                                    "categoryAxis":  [
                                                         {
                                                             "properties":  {
+                                                                               "fontSize":  {
+                                                                                                "expr":  {
+                                                                                                             "Literal":  {
+                                                                                                                             "Value":  "12D"
+                                                                                                                         }
+                                                                                                         }
+                                                                                            },
+                                                                               "bold":  {
+                                                                                            "expr":  {
+                                                                                                         "Literal":  {
+                                                                                                                         "Value":  "true"
+                                                                                                                     }
+                                                                                                     }
+                                                                                        },
+                                                                               "labelColor":  {
+                                                                                                  "solid":  {
+                                                                                                                "color":  {
+                                                                                                                              "expr":  {
+                                                                                                                                           "Literal":  {
+                                                                                                                                                           "Value":  "'#252423'"
+                                                                                                                                                       }
+                                                                                                                                       }
+                                                                                                                          }
+                                                                                                            }
+                                                                                              },
                                                                                "concatenateLabels":  {
                                                                                                          "expr":  {
                                                                                                                       "Literal":  {
@@ -172,6 +253,31 @@
                                                                                                                                       "Value":  "true"
                                                                                                                                   }
                                                                                                                   }
+                                                                                                     },
+                                                                                       "fontSize":  {
+                                                                                                        "expr":  {
+                                                                                                                     "Literal":  {
+                                                                                                                                     "Value":  "16D"
+                                                                                                                                 }
+                                                                                                                 }
+                                                                                                    },
+                                                                                       "bold":  {
+                                                                                                    "expr":  {
+                                                                                                                 "Literal":  {
+                                                                                                                                 "Value":  "true"
+                                                                                                                             }
+                                                                                                             }
+                                                                                                },
+                                                                                       "fontColor":  {
+                                                                                                         "solid":  {
+                                                                                                                       "color":  {
+                                                                                                                                     "expr":  {
+                                                                                                                                                  "Literal":  {
+                                                                                                                                                                  "Value":  "'#1F3864'"
+                                                                                                                                                              }
+                                                                                                                                              }
+                                                                                                                                 }
+                                                                                                                   }
                                                                                                      }
                                                                                    }
                                                                 }

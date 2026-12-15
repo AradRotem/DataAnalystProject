@@ -2,7 +2,7 @@
     "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
     "name":  "b1a0e5d7c3f9a2846e17",
     "position":  {
-                     "x":  1296,
+                     "x":  1528,
                      "y":  8,
                      "z":  6000,
                      "height":  72,
@@ -51,7 +51,32 @@
                                                                                                                    "Value":  "'Product Margin Tier'"
                                                                                                                }
                                                                                                }
-                                                                                  }
+                                                                                  },
+                                                                         "textSize":  {
+                                                                                          "expr":  {
+                                                                                                       "Literal":  {
+                                                                                                                       "Value":  "13D"
+                                                                                                                   }
+                                                                                                   }
+                                                                                      },
+                                                                         "bold":  {
+                                                                                      "expr":  {
+                                                                                                   "Literal":  {
+                                                                                                                   "Value":  "true"
+                                                                                                               }
+                                                                                               }
+                                                                                  },
+                                                                         "fontColor":  {
+                                                                                           "solid":  {
+                                                                                                         "color":  {
+                                                                                                                       "expr":  {
+                                                                                                                                    "Literal":  {
+                                                                                                                                                    "Value":  "'#252423'"
+                                                                                                                                                }
+                                                                                                                                }
+                                                                                                                   }
+                                                                                                     }
+                                                                                       }
                                                                      }
                                                   }
                                               ],
