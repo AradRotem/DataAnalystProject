@@ -129,30 +129,79 @@ table 'Profit Measures'
 		lineageTag: 7f4d1b8a-3e62-4c95-a2d7-b6c9e0f1a876
 
 	measure 'Top 10 Profit 2022' =
+			VAR Excluded = "Magic Sand"
 			VAR Rnk =
-			    RANKX ( ALLSELECTED ( products[Product_Name] ), [GP 2023 (Period)], , DESC )
+			    RANKX (
+			        FILTER ( ALLSELECTED ( products[Product_Name] ), products[Product_Name] <> Excluded ),
+			        [GP Both Years (Period)],
+			        ,
+			        DESC
+			    )
 			RETURN
-			    IF ( ISINSCOPE ( products[Product_Name] ) && Rnk <= 10, [GP 2022 (Period)] )
+			    IF (
+			        ISINSCOPE ( products[Product_Name] )
+			            && SELECTEDVALUE ( products[Product_Name] ) <> Excluded
+			            && Rnk <= 10,
+			        [GP 2022 (Period)]
+			    )
 		formatString: \$#,0
 		displayFolder: 3 Products
 		lineageTag: fc34a6dc-2644-4e2d-9453-e260514e93c1
 
 	measure 'Top 10 Profit 2023' =
+			VAR Excluded = "Magic Sand"
 			VAR Rnk =
-			    RANKX ( ALLSELECTED ( products[Product_Name] ), [GP 2023 (Period)], , DESC )
+			    RANKX (
+			        FILTER ( ALLSELECTED ( products[Product_Name] ), products[Product_Name] <> Excluded ),
+			        [GP Both Years (Period)],
+			        ,
+			        DESC
+			    )
 			RETURN
-			    IF ( ISINSCOPE ( products[Product_Name] ) && Rnk <= 10, [GP 2023 (Period)] )
+			    IF (
+			        ISINSCOPE ( products[Product_Name] )
+			            && SELECTEDVALUE ( products[Product_Name] ) <> Excluded
+			            && Rnk <= 10,
+			        [GP 2023 (Period)]
+			    )
 		formatString: \$#,0
 		displayFolder: 3 Products
 		lineageTag: 7f114add-2548-46cd-80d3-b562369507a5
 
-	measure 'Product Profit Change (Top and Bottom 5)' =
-			VAR Chg = [Gross Profit Change (Period)]
-			VAR GainRank = RANKX ( ALLSELECTED ( products[Product_Name] ), [Gross Profit Change (Period)], , DESC )
-			VAR LossRank = RANKX ( ALLSELECTED ( products[Product_Name] ), [Gross Profit Change (Period)], , ASC )
+	measure 'Top 10 Profit Both Years' =
+			VAR Excluded = "Magic Sand"
+			VAR Rnk =
+			    RANKX (
+			        FILTER ( ALLSELECTED ( products[Product_Name] ), products[Product_Name] <> Excluded ),
+			        [GP Both Years (Period)],
+			        ,
+			        DESC
+			    )
 			RETURN
 			    IF (
 			        ISINSCOPE ( products[Product_Name] )
+			            && SELECTEDVALUE ( products[Product_Name] ) <> Excluded
+			            && Rnk <= 10,
+			        [GP Both Years (Period)]
+			    )
+		formatString: \$#,0
+		displayFolder: 3 Products
+		lineageTag: 5ed99d05-1905-48ef-a510-9864cd494f62
+
+	measure 'Product Profit Change (Top and Bottom 5)' =
+			VAR Chg = [Gross Profit Change (Period)]
+			VAR SoldBothYears =
+			    FILTER (
+			        ALLSELECTED ( products[Product_Name] ),
+			        [Revenue 2022 (Period)] > 0 && [Revenue 2023 (Period)] > 0
+			    )
+			VAR IsSoldBothYears = [Revenue 2022 (Period)] > 0 && [Revenue 2023 (Period)] > 0
+			VAR GainRank = RANKX ( SoldBothYears, [Gross Profit Change (Period)], , DESC )
+			VAR LossRank = RANKX ( SoldBothYears, [Gross Profit Change (Period)], , ASC )
+			RETURN
+			    IF (
+			        ISINSCOPE ( products[Product_Name] )
+			            && IsSoldBothYears
 			            && ( ( Chg > 0 && GainRank <= 5 ) || ( Chg < 0 && LossRank <= 5 ) ),
 			        Chg
 			    )

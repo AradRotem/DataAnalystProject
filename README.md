@@ -2,7 +2,7 @@
 
 ![Power BI](https://img.shields.io/badge/Power%20BI-Desktop-F2C811?logo=powerbi&logoColor=black)
 ![Power Query](https://img.shields.io/badge/Power%20Query-M-217346)
-![DAX](https://img.shields.io/badge/DAX-133%20measures-0078D4)
+![DAX](https://img.shields.io/badge/DAX-148%20measures-0078D4)
 ![Format](https://img.shields.io/badge/Format-PBIP%20%2B%20PBIX-6E6E6E)
 
 A three-page Power BI dashboard on **829,262 sales transactions** from **50 toy stores** across **29 Mexican cities** (Jan 2022 – Sep 2023).
@@ -90,7 +90,7 @@ Full field-level documentation: [documentation/data_dictionary.md](documentation
 |---|---|
 | Power BI Desktop | Data model, report and visuals |
 | Power Query (M) | Data import, cleaning, type conversion, parameterised file paths |
-| DAX | 133 measures in four measure tables (base KPIs, Location page, Gross Profit page, Sales & Trend page), including YoY time intelligence, ranking and dynamic text; calculated date columns |
+| DAX | 148 measures in four measure tables (base KPIs, Location page, Gross Profit page, Sales & Trend page), including YoY time intelligence, ranking and dynamic text; calculated date columns |
 | PBIP / TMDL / PBIR | Text-based project format for Git version control |
 | Git & GitHub | Version control and portfolio publishing |
 
@@ -124,7 +124,7 @@ Profiling of the raw data:
 ## Data Modeling
 
 A **star schema**: two fact tables (`sales`, `inventory`) share the `products` and `stores` dimensions, and `sales` is linked to a dedicated `calendar` table.
-All relationships are **many-to-one** with **single-direction** filtering. Base measures are kept in a separate `MeasuresData` table. The Location page has its own `Location Measures` table (46 measures), the Gross Profit page has a `Profit Measures` table (44 measures), and the Sales & Trend page has a `Trend Measures` table (25 measures). A small disconnected `Period` table feeds the Gross Profit page's period slicer and filters nothing by itself. The Gross Profit page also reuses the Jan–Sep profit and margin measures from `Location Measures`, so both pages show the same numbers. The Sales & Trend page also reuses the Jan–Sep revenue measures from `Location Measures`. **Do not delete `Location Measures`**: the Gross Profit and Sales & Trend pages depend on it.
+All relationships are **many-to-one** with **single-direction** filtering. Base measures are kept in a separate `MeasuresData` table. The Location page has its own `Location Measures` table (60 measures), the Gross Profit page has a `Profit Measures` table (45 measures), and the Sales & Trend page has a `Trend Measures` table (25 measures). A small disconnected `Period` table feeds the Gross Profit page's period slicer and filters nothing by itself. The Gross Profit page also reuses the Jan–Sep profit and margin measures from `Location Measures`, so both pages show the same numbers. The Sales & Trend page also reuses the Jan–Sep revenue measures from `Location Measures`. **Do not delete `Location Measures`**: the Gross Profit and Sales & Trend pages depend on it.
 
 ```
               calendar
@@ -165,7 +165,8 @@ All 18 measures, with formulas and explanations: [documentation/dax_measures.md]
 | Network breadth | `% Stores Grew` | Share of stores whose 2023 revenue is above 2022 |
 | Local market | `City YoY %` | Growth of the store's whole city, to tell a store problem from a market problem |
 | Outliers | `Watchlist Group` | Top 3 stores by 2023 revenue + every store with negative YoY |
-| Dynamic text | `Filter Context Text`, `Bottom Line Text`, card and chart subtitles | Text measures that update with the slicers |
+| Dynamic text | `Card Store Sub`, `Card Store Extra` and the matching measures for the other cards | Card subtitles and second lines that update with the slicers |
+| Conditional colors | `Card Store Color`, `City YoY Color` and similar | Green for growth, red for decline |
 
 Source: [`Location Measures.tmdl`](powerbi/DataAnalystProject.SemanticModel/definition/tables/Location%20Measures.tmdl)
 
@@ -179,8 +180,8 @@ Source: [`Location Measures.tmdl`](powerbi/DataAnalystProject.SemanticModel/defi
 | Quarterly trend | `GP (Period Months)` | Gross profit for the months in the selected period, by quarter and category |
 | Both years together | `GP Both Years (Period)`, `Margin Both Years (Period)` | 2022 + 2023 for the months in the selected period (KPI cards and donut) |
 | Mix | `Profit Share Both Years (Period)` | Profit ÷ profit with `ALLSELECTED(products)` |
-| Products | `Top 10 Profit 2022`, `Top 10 Profit 2023`, `Top Product`, `Top Product Profit Share` | `RANKX` by 2023 profit over `ALLSELECTED(products[Product_Name])`; `TOPN(1, …)` |
-| Gains and losses | `Gross Profit Change (Period)`, `Product Profit Change (Top and Bottom 5)`, `Product Change Color` | 2023 minus 2022 profit; keeps the 5 largest gains and 5 largest losses, colored by sign |
+| Products | `Top 10 Profit 2022`, `Top 10 Profit 2023`, `Top Product`, `Top Product Profit Share` | `RANKX` by profit in both years together, excluding *Magic Sand*; `TOPN(1, …)` over all products |
+| Gains and losses | `Gross Profit Change (Period)`, `Product Profit Change (Top and Bottom 5)`, `Product Change Color` | 2023 minus 2022 profit; keeps the 5 largest gains and 5 largest losses among products sold in both years, colored by sign |
 | Dynamic text | Card and chart titles, card subtitles | Text measures that state the selected period and update with the slicers |
 
 Source: [`Profit Measures.tmdl`](powerbi/DataAnalystProject.SemanticModel/definition/tables/Profit%20Measures.tmdl)
@@ -196,14 +197,12 @@ Compares **Jan–Sep 2022 with Jan–Sep 2023** (a hidden page filter keeps only
 | # | Visual | Type | What it answers |
 |---|---|---|---|
 | 1–4 | KPI cards | Card | Avg. revenue per store (main KPI), % of stores that grew, highest-yield format, top revenue city |
-| 5 | Bottom line | Card (dynamic text) | One-sentence summary that updates with the filters |
-| 6 | Total revenue by store format | Column + line combo | 2022 vs 2023 revenue per format, with YoY % line |
-| 7 | Efficiency | Clustered bar | Revenue per store by format, 2022 vs 2023 |
-| 8 | Every store: size vs growth | Scatter | All 50 stores: 2023 revenue (x) vs YoY % (y), colored by format |
-| 9 | Top 6 cities | Column + line combo | 2022 vs 2023 revenue, with revenue per store as a line |
-| 10 | Store outlier watchlist | Table | Top 3 stores by revenue and all declining stores, with their city's growth |
+| 5 | Store format | Column + line combo | Total revenue per format, 2022 vs 2023 (columns), with revenue per store 2023 (line) |
+| 6 | Every store: size vs growth | Scatter | All 50 stores: 2023 revenue (x) vs YoY % (y), colored by format |
+| 7 | Top 6 cities | Column + line combo | Revenue per city, 2022 vs 2023 (columns), with YoY growth % (line) |
+| 8 | Store outlier watchlist | Table | Top 3 stores by revenue and all declining stores, with their city's growth; green = growth, red = decline |
 
-Interactivity: slicers for **Product Category**, **Month** and **Store Location**, and a **Reset Filters** button.
+Interactivity: slicers for **City**, **Month** and **Store Location**, and a **Reset Filters** button.
 
 ### Page 2 – Gross Profit (Where Profit Comes From)
 
@@ -218,9 +217,9 @@ The profit-growth card always compares Jan–Sep, because 2023 has no Oct–Dec 
 |---|---|---|---|
 | 1–4 | KPI cards | Card | Gross profit (main KPI) and gross margin for both years with a per-year split, profit growth vs revenue growth, top profit product |
 | 5 | Monthly profit and margin | Column + line combo | Gross profit per month, 2022 vs 2023 (columns), with gross margin % for each year (lines) |
-| 6 | Product profit gains and losses | Bar chart | The 5 products whose profit grew most (blue) and the 5 whose profit fell most (red), 2023 vs 2022 |
+| 6 | Product profit gains and losses | Bar chart | The 5 products whose profit grew most (blue) and the 5 whose profit fell most (red), 2023 vs 2022; only products sold in both years |
 | 7 | Share of profit by category | Donut | Each category's share of the two-year profit, with the total in the center; tooltip shows share and margin |
-| 8 | Top 10 products | Clustered bar | The ten most profitable products of 2023, with 2022 and 2023 side by side |
+| 8 | Top 10 products | Clustered bar | The ten most profitable products of both years together, with 2022 and 2023 side by side; *Magic Sand* (9th overall) is excluded, as the chart states |
 | 9 | Quarterly profit by category | Line chart | How each category's profit developed quarter by quarter (Q4 2022 appears in *All data* mode) |
 
 Interactivity: slicers for **Period**, **Product Category**, **Price Tier** and **Product Margin Tier**, a **Reset Filters** button, and cross-filtering between visuals.
@@ -246,7 +245,7 @@ Interactivity: slicers for **Product Category**, **Store City** and **Store Loca
 
 ### Location page
 
-![Location page: KPI cards, revenue by store format, revenue per store, store size vs growth scatter, top 6 cities, store outlier watchlist](screenshots/location.png)
+![Location page: KPI cards, total revenue and revenue per store by format, store size vs growth scatter, top 6 cities with YoY growth, store outlier watchlist](screenshots/location.png)
 
 ### Gross Profit page
 
@@ -297,7 +296,7 @@ Full analysis with supporting tables: [documentation/key_insights.md](documentat
 4. **New profit mix.** In Jan–Sep 2023, Art & Crafts earned the largest share of profit (**26.3%**), ahead of Toys (25.8%), Electronics (17.9%), Games (16.2%) and Sports & Outdoors (13.7%). Over Jan–Sep of both years together (the donut), Toys leads with 26.9%, followed by Electronics with 25.4%.
 5. **Low-margin products grew fastest.** Products with a margin under 25% grew gross profit **+45.1%** (revenue +53.7%), against +16.0% for all products, at a margin of only 13.1%. Faster growth of these products is one reason overall margin fell.
 6. **Top product, and the biggest loss.** *Colorbuds* is still the most profitable product in 2023 (12.8% of profit, at a 53.4% margin), but its profit fell from $497K to $233K (**−$264K**), the largest drop of any product.
-7. **Biggest gains.** *Barrel O' Slime* (+$112K), *Magic Sand* (+$108K) and *Etch A Sketch* (+$96K), all in Art & Crafts, added the most profit. *Etch A Sketch* had no sales in Jan–Sep 2022.
+7. **Biggest gains.** *Barrel O' Slime* (+$112K), *Magic Sand* (+$108K) and *Etch A Sketch* (+$96K), all in Art & Crafts, added the most profit. *Etch A Sketch* had no sales in Jan–Sep 2022, so the gains-and-losses chart, which only covers products sold in both years, leaves it out.
 
 ### Location findings (Jan–Sep 2023 vs Jan–Sep 2022)
 
