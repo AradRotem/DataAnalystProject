@@ -1,2 +1,158 @@
 cultureInfo en-US
 
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "profit_measures.gp_2022_period": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Profit Measures",
+			          "ConceptualProperty": "GP 2022 (Period)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Profit 2022": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "profit_measures.gp_2023_period": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Profit Measures",
+			          "ConceptualProperty": "GP 2023 (Period)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Profit 2023": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "profit_measures.margin_2022_period": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Profit Measures",
+			          "ConceptualProperty": "Margin 2022 (Period)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Margin % 2022": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "profit_measures.margin_2023_period": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Profit Measures",
+			          "ConceptualProperty": "Margin 2023 (Period)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Margin % 2023": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "profit_measures.top_10_profit_2022": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Profit Measures",
+			          "ConceptualProperty": "Top 10 Profit 2022"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "2022": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "profit_measures.top_10_profit_2023": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Profit Measures",
+			          "ConceptualProperty": "Top 10 Profit 2023"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "2023": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "profit_measures.top_10_profit_both_years": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Profit Measures",
+			          "ConceptualProperty": "Top 10 Profit Both Years"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Both years": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

@@ -1,301 +1,301 @@
 {
-    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-    "name":  "b1a0e5d7c3f9a2846e10",
-    "position":  {
-                     "x":  1180,
-                     "y":  608,
-                     "z":  13000,
-                     "height":  464,
-                     "width":  710,
-                     "tabOrder":  13000
-                 },
-    "visual":  {
-                   "visualType":  "lineChart",
-                   "query":  {
-                                 "queryState":  {
-                                                    "Category":  {
-                                                                     "projections":  [
-                                                                                         {
-                                                                                             "field":  {
-                                                                                                           "Column":  {
-                                                                                                                          "Expression":  {
-                                                                                                                                             "SourceRef":  {
-                                                                                                                                                               "Entity":  "calendar"
-                                                                                                                                                           }
-                                                                                                                                         },
-                                                                                                                          "Property":  "Year Quarter"
-                                                                                                                      }
-                                                                                                       },
-                                                                                             "queryRef":  "calendar.Year Quarter",
-                                                                                             "nativeQueryRef":  "Year Quarter",
-                                                                                             "active":  true
-                                                                                         }
-                                                                                     ]
-                                                                 },
-                                                    "Series":  {
-                                                                   "projections":  [
-                                                                                       {
-                                                                                           "field":  {
-                                                                                                         "Column":  {
-                                                                                                                        "Expression":  {
-                                                                                                                                           "SourceRef":  {
-                                                                                                                                                             "Entity":  "products"
-                                                                                                                                                         }
-                                                                                                                                       },
-                                                                                                                        "Property":  "Product_Category"
-                                                                                                                    }
-                                                                                                     },
-                                                                                           "queryRef":  "products.Product_Category",
-                                                                                           "nativeQueryRef":  "Product_Category",
-                                                                                           "active":  true
-                                                                                       }
-                                                                                   ]
-                                                               },
-                                                    "Y":  {
-                                                              "projections":  [
-                                                                                  {
-                                                                                      "field":  {
-                                                                                                    "Measure":  {
-                                                                                                                    "Expression":  {
-                                                                                                                                       "SourceRef":  {
-                                                                                                                                                         "Entity":  "Profit Measures"
-                                                                                                                                                     }
-                                                                                                                                   },
-                                                                                                                    "Property":  "GP (Period Months)"
-                                                                                                                }
-                                                                                                },
-                                                                                      "queryRef":  "Profit Measures.GP (Period Months)",
-                                                                                      "nativeQueryRef":  "GP (Period Months)"
-                                                                                  }
-                                                                              ]
-                                                          }
-                                                },
-                                 "sortDefinition":  {
-                                                        "sort":  [
-                                                                     {
-                                                                         "field":  {
-                                                                                       "Column":  {
-                                                                                                      "Expression":  {
-                                                                                                                         "SourceRef":  {
-                                                                                                                                           "Entity":  "calendar"
-                                                                                                                                       }
-                                                                                                                     },
-                                                                                                      "Property":  "Year Quarter"
-                                                                                                  }
-                                                                                   },
-                                                                         "direction":  "Ascending"
-                                                                     }
-                                                                 ]
-                                                    }
-                             },
-                   "objects":  {
-                                   "lineStyles":  [
-                                                      {
-                                                          "properties":  {
-                                                                             "strokeWidth":  {
-                                                                                                 "expr":  {
-                                                                                                              "Literal":  {
-                                                                                                                              "Value":  "3L"
-                                                                                                                          }
-                                                                                                          }
-                                                                                             },
-                                                                             "showMarker":  {
-                                                                                                "expr":  {
-                                                                                                             "Literal":  {
-                                                                                                                             "Value":  "true"
-                                                                                                                         }
-                                                                                                         }
-                                                                                            }
-                                                                         }
-                                                      }
-                                                  ],
-                                   "legend":  [
-                                                  {
-                                                      "properties":  {
-                                                                         "fontSize":  {
-                                                                                          "expr":  {
-                                                                                                       "Literal":  {
-                                                                                                                       "Value":  "12D"
-                                                                                                                   }
-                                                                                                   }
-                                                                                      },
-                                                                         "bold":  {
-                                                                                      "expr":  {
-                                                                                                   "Literal":  {
-                                                                                                                   "Value":  "true"
-                                                                                                               }
-                                                                                               }
-                                                                                  },
-                                                                         "labelColor":  {
-                                                                                            "solid":  {
-                                                                                                          "color":  {
-                                                                                                                        "expr":  {
-                                                                                                                                     "Literal":  {
-                                                                                                                                                     "Value":  "'#252423'"
-                                                                                                                                                 }
-                                                                                                                                 }
-                                                                                                                    }
-                                                                                                      }
-                                                                                        },
-                                                                         "position":  {
-                                                                                          "expr":  {
-                                                                                                       "Literal":  {
-                                                                                                                       "Value":  "'Top'"
-                                                                                                                   }
-                                                                                                   }
-                                                                                      },
-                                                                         "show":  {
-                                                                                      "expr":  {
-                                                                                                   "Literal":  {
-                                                                                                                   "Value":  "true"
-                                                                                                               }
-                                                                                               }
-                                                                                  }
-                                                                     }
-                                                  }
-                                              ],
-                                   "valueAxis":  [
-                                                     {
-                                                         "properties":  {
-                                                                            "fontSize":  {
-                                                                                             "expr":  {
-                                                                                                          "Literal":  {
-                                                                                                                          "Value":  "12D"
-                                                                                                                      }
-                                                                                                      }
-                                                                                         },
-                                                                            "bold":  {
-                                                                                         "expr":  {
-                                                                                                      "Literal":  {
-                                                                                                                      "Value":  "true"
-                                                                                                                  }
-                                                                                                  }
-                                                                                     },
-                                                                            "labelColor":  {
-                                                                                               "solid":  {
-                                                                                                             "color":  {
-                                                                                                                           "expr":  {
-                                                                                                                                        "Literal":  {
-                                                                                                                                                        "Value":  "'#252423'"
-                                                                                                                                                    }
-                                                                                                                                    }
-                                                                                                                       }
-                                                                                                         }
-                                                                                           }
-                                                                        }
-                                                     }
-                                                 ],
-                                   "categoryAxis":  [
-                                                        {
-                                                            "properties":  {
-                                                                               "fontSize":  {
-                                                                                                "expr":  {
-                                                                                                             "Literal":  {
-                                                                                                                             "Value":  "12D"
-                                                                                                                         }
-                                                                                                         }
-                                                                                            },
-                                                                               "bold":  {
-                                                                                            "expr":  {
-                                                                                                         "Literal":  {
-                                                                                                                         "Value":  "true"
-                                                                                                                     }
-                                                                                                     }
-                                                                                        },
-                                                                               "labelColor":  {
-                                                                                                  "solid":  {
-                                                                                                                "color":  {
-                                                                                                                              "expr":  {
-                                                                                                                                           "Literal":  {
-                                                                                                                                                           "Value":  "'#252423'"
-                                                                                                                                                       }
-                                                                                                                                       }
-                                                                                                                          }
-                                                                                                            }
-                                                                                              },
-                                                                               "concatenateLabels":  {
-                                                                                                         "expr":  {
-                                                                                                                      "Literal":  {
-                                                                                                                                      "Value":  "false"
-                                                                                                                                  }
-                                                                                                                  }
-                                                                                                     }
-                                                                           }
-                                                        }
-                                                    ]
-                               },
-                   "visualContainerObjects":  {
-                                                  "title":  [
-                                                                {
-                                                                    "properties":  {
-                                                                                       "show":  {
-                                                                                                    "expr":  {
-                                                                                                                 "Literal":  {
-                                                                                                                                 "Value":  "true"
-                                                                                                                             }
-                                                                                                             }
-                                                                                                },
-                                                                                       "text":  {
-                                                                                                    "expr":  {
-                                                                                                                 "Measure":  {
-                                                                                                                                 "Expression":  {
-                                                                                                                                                    "SourceRef":  {
-                                                                                                                                                                      "Entity":  "Profit Measures"
-                                                                                                                                                                  }
-                                                                                                                                                },
-                                                                                                                                 "Property":  "Quarterly Chart Title"
-                                                                                                                             }
-                                                                                                             }
-                                                                                                },
-                                                                                       "titleWrap":  {
-                                                                                                         "expr":  {
-                                                                                                                      "Literal":  {
-                                                                                                                                      "Value":  "true"
-                                                                                                                                  }
-                                                                                                                  }
-                                                                                                     },
-                                                                                       "fontSize":  {
-                                                                                                        "expr":  {
-                                                                                                                     "Literal":  {
-                                                                                                                                     "Value":  "16D"
-                                                                                                                                 }
-                                                                                                                 }
-                                                                                                    },
-                                                                                       "bold":  {
-                                                                                                    "expr":  {
-                                                                                                                 "Literal":  {
-                                                                                                                                 "Value":  "true"
-                                                                                                                             }
-                                                                                                             }
-                                                                                                },
-                                                                                       "fontColor":  {
-                                                                                                         "solid":  {
-                                                                                                                       "color":  {
-                                                                                                                                     "expr":  {
-                                                                                                                                                  "Literal":  {
-                                                                                                                                                                  "Value":  "'#1F3864'"
-                                                                                                                                                              }
-                                                                                                                                              }
-                                                                                                                                 }
-                                                                                                                   }
-                                                                                                     }
-                                                                                   }
-                                                                }
-                                                            ],
-                                                  "subTitle":  [
-                                                                   {
-                                                                       "properties":  {
-                                                                                          "show":  {
-                                                                                                       "expr":  {
-                                                                                                                    "Literal":  {
-                                                                                                                                    "Value":  "false"
-                                                                                                                                }
-                                                                                                                }
-                                                                                                   }
-                                                                                      }
-                                                                   }
-                                                               ]
-                                              },
-                   "drillFilterOtherVisuals":  true
-               }
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "b1a0e5d7c3f9a2846e10",
+  "position": {
+    "x": 1180,
+    "y": 632,
+    "z": 13000,
+    "height": 440,
+    "width": 710,
+    "tabOrder": 13000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "calendar"
+                    }
+                  },
+                  "Property": "Year Quarter"
+                }
+              },
+              "queryRef": "calendar.Year Quarter",
+              "nativeQueryRef": "Year Quarter",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "products"
+                    }
+                  },
+                  "Property": "Product_Category"
+                }
+              },
+              "queryRef": "products.Product_Category",
+              "nativeQueryRef": "Product_Category",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Profit Measures"
+                    }
+                  },
+                  "Property": "GP (Period Months)"
+                }
+              },
+              "queryRef": "Profit Measures.GP (Period Months)",
+              "nativeQueryRef": "GP (Period Months)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "calendar"
+                  }
+                },
+                "Property": "Year Quarter"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "lineStyles": [
+        {
+          "properties": {
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "3L"
+                }
+              }
+            },
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#252423'"
+                    }
+                  }
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#252423'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#252423'"
+                    }
+                  }
+                }
+              }
+            },
+            "concatenateLabels": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Profit Measures"
+                    }
+                  },
+                  "Property": "Quarterly Chart Title"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1F3864'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
 }

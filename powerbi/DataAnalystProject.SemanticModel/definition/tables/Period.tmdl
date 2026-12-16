@@ -5,8 +5,8 @@ table Period
 		dataType: string
 		lineageTag: 9a41e6c2-7b38-4f05-8d1e-62f0c4a7b519
 		summarizeBy: none
-		sortByColumn: Sort
 		sourceColumn: [Period]
+		sortByColumn: Sort
 
 		annotation SummarizationSetBy = Automatic
 

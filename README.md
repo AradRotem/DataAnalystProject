@@ -208,14 +208,14 @@ Interactivity: slicers for **City**, **Month** and **Store Location**, and a **R
 
 A **Period** slicer controls the time window:
 
-- **Jan–Sep (like-for-like)**, the default: uses only Jan–Sep of 2022 and 2023. The profit, margin and top-product cards and the donut cover both years together; the cards' subtitles show each year separately.
+- **Jan–Sep (like-for-like)**, the default: uses only Jan–Sep of 2022 and 2023. The profit, margin and top-product cards and the donut cover both years together; the line below each card's number shows each year separately.
 - **All data (Jan 2022 – Sep 2023)**: includes Oct–Dec 2022. Titles state which months are included.
 
 The profit-growth card always compares Jan–Sep, because 2023 has no Oct–Dec data. In *All data* mode, the gains-and-losses and Top 10 charts set 9 months of 2023 against 12 months of 2022, so part of a decline can come from the missing months. Use the Jan–Sep mode for a fair comparison.
 
 | # | Visual | Type | What it answers |
 |---|---|---|---|
-| 1–4 | KPI cards | Card | Gross profit (main KPI) and gross margin for both years with a per-year split, profit growth vs revenue growth, top profit product |
+| 1–4 | KPI cards | Card | Gross profit (main KPI) and gross margin for both years, profit growth vs revenue growth, top profit product. The line below each number (a separate transparent card) gives the per-year split or comparison |
 | 5 | Monthly profit and margin | Column + line combo | Gross profit per month, 2022 vs 2023 (columns), with gross margin % for each year (lines) |
 | 6 | Product profit gains and losses | Bar chart | The 5 products whose profit grew most (blue) and the 5 whose profit fell most (red), 2023 vs 2022; only products sold in both years |
 | 7 | Share of profit by category | Donut | Each category's share of the two-year profit, with the total in the center; tooltip shows share and margin |
@@ -255,7 +255,7 @@ Interactivity: slicers for **Product Category**, **Store City** and **Store Loca
 
 ![Sales & Trend page: KPI cards, monthly revenue with YoY %, average daily revenue by weekday, average transaction value by month, revenue by category](screenshots/sales_trend.png)
 
-*Captured in Power BI Desktop after refreshing the PBIP from `data/raw/` (canvas at 55% zoom, no filters).*
+*Captured in Power BI Desktop from the PBIP (canvas at 60% zoom, no filters).*
 
 <!-- Additional screenshots to add later:
 ### Data model
